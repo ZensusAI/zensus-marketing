@@ -13,7 +13,7 @@ export const meta = {
   tags: ['Accounts Receivable', 'Working Capital', 'Cash Flow', 'Guides'],
   thumbnail: '/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp',
   thumbnailAlt:
-    'Expected customer collections by week in January 2027: the DSO method spreads $116,667 evenly at about $29,200 a week, while the invoice-by-invoice forecast shows $40,000, $30,000, $5,000 and $40,000, with payroll of about $40,000 going out in weeks 1 and 3',
+    'Expected customer collections by week in January 2027: the DSO method spreads $122,312 across the month at about $27,600 a week, while the invoice-by-invoice forecast shows $40,000, $30,000, $5,000 and $40,000, with payroll of about $40,000 going out in weeks 1 and 3',
   ogImage: '/og/blog/forecast-accounts-receivable.png',
   ogTitle: 'How to Forecast Accounts Receivable',
   ogSubtitle: "Your sales forecast tells you what you'll invoice. It doesn't tell you when the money arrives.",
@@ -103,16 +103,16 @@ Take the same 8-person team we use in our <a href="/blog/payroll-forecasting" cl
 | Credit sales in the quarter (90 days) | $350,000 |
 | **DSO** | **($175,000 ÷ $350,000) × 90 = 45 days** |
 | Forecasted January sales ($1.4M ÷ 12) | $116,667 |
-| Forecasted closing AR | 45 × ($116,667 ÷ 30) = $175,000 |
-| **Expected January collections** | **$175,000 + $116,667 − $175,000 = $116,667** |
+| Forecasted closing AR | 45 × ($116,667 ÷ 31 days) = $169,355 |
+| **Expected January collections** | **$175,000 + $116,667 − $169,355 = $122,312** |
 
-The DSO method says this business will collect about $116,667 in January, the same as it bills, because its DSO is steady.
+The DSO method says this business will collect about $122,312 in January, a little more than it bills, because January's daily sales are slightly below last quarter's, so the AR balance shrinks a little.
 
 ### Where the DSO method falls short
 
 DSO is an average across all customers and all invoices. That's fine for planning a year or sizing a credit line. It breaks down for a weekly cash forecast, for three reasons:
 
-- **It can't tell you which week.** Spread evenly, $116,667 is about $29,200 a week. Real payments arrive in lumps.
+- **It can't tell you which week.** Spread evenly, $122,312 is about $27,600 a week. Real payments arrive in lumps.
 - **A few customers dominate.** If one customer is a third of your revenue and always pays a month late, the average hides it.
 - **It looks backward.** A customer who has just started paying late doesn't show up in last quarter's DSO.
 
@@ -153,13 +153,14 @@ Week by week, the two methods look very different:
 
 | Week of January 2027 | DSO method | Invoice by invoice | Payroll going out |
 | --- | --- | --- | --- |
-| Week 1 (Jan 4–8) | $29,167 | $40,000 | $40,104 on Jan 8 |
-| Week 2 (Jan 11–15) | $29,167 | $30,000 | – |
-| Week 3 (Jan 18–22) | $29,167 | **$5,000** | $39,617 on Jan 22 |
-| Week 4 (Jan 25–29) | $29,167 | $40,000 | – |
-| **January total** | **$116,667** | **$115,000** | **$79,721** |
+| Week 1 (Jan 4–8) | $27,619 | $40,000 | $40,104 on Jan 8 |
+| Week 2 (Jan 11–15) | $27,619 | $30,000 | – |
+| Week 3 (Jan 18–22) | $27,619 | **$5,000** | $39,617 on Jan 22 |
+| Week 4 (Jan 25–29) | $27,619 | $40,000 | – |
+| Jan 1 and Jan 30–31 | $11,836 | $0 | – |
+| **January total** | **$122,312** | **$115,000** | **$79,721** |
 
-The monthly totals are almost the same. The weeks are not. In week 3, the DSO method expects about $29,000 to arrive; the invoice view expects $5,000, in the same week a $39,617 payroll leaves. The largest customer's $40,000 and customer D's $20,000 aren't in January at all, even though both are due in January.
+The monthly totals are close. The weeks are not. In week 3, the DSO method expects about $27,600 to arrive; the invoice view expects $5,000, in the same week a $39,617 payroll leaves. The largest customer's $40,000 and customer D's $20,000 aren't in January at all, even though both are due in January.
 
 That's the difference between a forecast that says "January is fine" and one that says "the week of January 18 is tight, so chase customer C early or hold back a payment." It's also why our <a href="/blog/business-cash-reserves" className="font-medium text-primary underline-offset-4 hover:underline">cash reserves guide</a> adds your largest late-paying customer to your minimum cash floor.
 
@@ -200,7 +201,7 @@ To see how DSO fits with inventory and payables days, read our guide to the <a h
 
 ## How Zensus helps
 
-Zensus builds your cash flow forecast from your bank (through Plaid), QuickBooks and HubSpot. Open invoices from QuickBooks and HubSpot show up on the weeks they're expected, next to payroll and other bills, so you can see the tight weeks before they arrive. Test a scenario such as a late customer payment against your baseline, and set a cash floor: Zensus sends a Slack alert if your 30-day projection drops below it. Zensus Pro is $199 a month with a 14-day free trial.
+Zensus builds your cash flow forecast from your bank (through Plaid), QuickBooks and HubSpot. Open invoices from QuickBooks and HubSpot show up on their due dates, next to payroll and other bills, and overdue invoices are moved two weeks out so they don't inflate this week's cash. For customers you know pay late, the invoice-by-invoice method above tells you how much slack to allow. Set a cash floor, and Zensus sends a Slack alert if your 30-day projection drops below it. Zensus Pro is $199 a month with a 14-day free trial.
 
 ## The Bottom Line
 
@@ -216,5 +217,5 @@ The DSO method is a quick, standard way to forecast accounts receivable for the 
 - <a href="/blog/payroll-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">Zensus: Payroll forecasting for 2027</a>
 
 <BlogCallout title="See the Tight Weeks Before They Arrive">
-Zensus puts your open QuickBooks and HubSpot invoices on the weeks they're expected, next to payroll and other bills, and sends a Slack alert if your 30-day projection drops below your cash floor.
+Zensus puts your open QuickBooks and HubSpot invoices on their due dates, next to payroll and other bills, and sends a Slack alert if your 30-day projection drops below your cash floor.
 </BlogCallout>

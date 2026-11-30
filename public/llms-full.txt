@@ -263,12 +263,12 @@ https://zensus.finance/blog/forecast-accounts-receivable
 How to forecast accounts receivable (AR) with days sales outstanding (DSO), why a DSO average hides which week cash arrives, and how to forecast collections invoice by invoice for a weekly cash forecast. Key facts from the guide:
 
 - DSO = (accounts receivable ÷ credit sales for the period) × days in the period. Forecasted AR = DSO × (forecasted credit sales ÷ days in the period). Expected collections = opening AR + forecasted credit sales − forecasted closing AR.
-- Worked example: an 8-person team with about $1.4 million of revenue on 30-day terms has $175,000 of AR and $350,000 of quarterly credit sales, a DSO of 45 days. With $116,667 of January sales, the DSO method expects $116,667 of January collections, about $29,200 a week.
+- Worked example: an 8-person team with about $1.4 million of revenue on 30-day terms has $175,000 of AR and $350,000 of quarterly credit sales, a DSO of 45 days. With $116,667 of January sales over 31 days, forecasted closing AR is $169,355 and the DSO method expects $122,312 of January collections, about $27,600 a week.
 - Invoice by invoice: take each open invoice's due date, add how late that customer usually pays (from their last six to twelve invoices), move it to a weekday, and add up the expected payments by week.
 - The same $175,000 of open invoices gives January collections of $40,000, $30,000, $5,000 and $40,000 by week ($115,000), against payroll of $40,104 on Jan 8 and $39,617 on Jan 22, 2027. Week 3 expects $5,000 in the same week a $39,617 payroll leaves; the largest customer's $40,000 and another customer's $20,000, both due in January, arrive in February.
 - Collection rates by aging bucket are a middle path for many small customers: apply historical 30-day collection rates to each aging group. It gives a better monthly figure than DSO but still not the week.
 - Use DSO for budgets and year-end AR, aging-bucket rates for monthly collections across many small customers, and invoice by invoice for the next 13 weeks and late-payment scenarios.
-- Zensus builds a cash flow forecast from bank (Plaid), QuickBooks and HubSpot data, shows open invoices next to payroll and bills by week, and sends a Slack alert if the 30-day projection drops below a cash floor.
+- Zensus builds a cash flow forecast from bank (Plaid), QuickBooks and HubSpot data, shows open invoices on their due dates next to payroll and bills (overdue invoices moved two weeks out), and sends a Slack alert if the 30-day projection drops below a cash floor.
 
 ### What Is Overhead? Costs, Examples, Formulas & Cash Flow Impact
 https://zensus.finance/blog/what-is-overhead

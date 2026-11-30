@@ -34,7 +34,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "can-quickbooks-forecast-cash-flow": {
-    "wordCount": 3442,
+    "wordCount": 3432,
     "images": [
       "https://zensus.finance/blog/can-quickbooks-forecast-cash-flow/quickbooks-cash-flow-forecast-hero.webp"
     ],
@@ -44,7 +44,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-conversion-cycle": {
-    "wordCount": 2511,
+    "wordCount": 2536,
     "images": [
       "https://zensus.finance/blog/cash-conversion-cycle/how-cash-conversion-cycle-works.webp",
       "https://zensus.finance/blog/cash-conversion-cycle/dio-dso-dpo-where-cash-gets-stuck.webp"
@@ -85,7 +85,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "forecast-accounts-receivable": {
-    "wordCount": 1818,
+    "wordCount": 1850,
     "images": [
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp",
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-invoices.webp"
@@ -138,7 +138,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "net-working-capital": {
-    "wordCount": 3878,
+    "wordCount": 3890,
     "images": [
       "https://zensus.finance/blog/net-working-capital/net-working-capital-hero.webp",
       "https://zensus.finance/blog/net-working-capital/net-working-capital-formula.webp",
