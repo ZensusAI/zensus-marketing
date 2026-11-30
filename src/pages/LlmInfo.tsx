@@ -258,6 +258,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/forecast-accounts-receivable" className={linkCls}>
+                How to forecast accounts receivable
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/cash-flow-forecasting-for-agencies" className={linkCls}>
                 Cash flow forecasting for agencies
               </Link>

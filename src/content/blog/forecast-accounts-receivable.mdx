@@ -1,0 +1,220 @@
+export const meta = {
+  title: 'How to Forecast Accounts Receivable: The DSO Method, and When to Go Invoice by Invoice',
+  seoTitle: 'How to Forecast Accounts Receivable: DSO Method + Example',
+  description:
+    'How to forecast accounts receivable with the DSO formula, why it hides which week cash arrives, and how to forecast collections invoice by invoice.',
+  date: '2026-11-30',
+  dateModified: '2026-11-30',
+  category: 'Guide',
+  readTime: '9 min read',
+  slug: 'forecast-accounts-receivable',
+  author: 'john',
+  topic: 'working-capital',
+  tags: ['Accounts Receivable', 'Working Capital', 'Cash Flow', 'Guides'],
+  thumbnail: '/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp',
+  thumbnailAlt:
+    'Expected customer collections by week in January 2027: the DSO method spreads $116,667 evenly at about $29,200 a week, while the invoice-by-invoice forecast shows $40,000, $30,000, $5,000 and $40,000, with payroll of about $40,000 going out in weeks 1 and 3',
+  ogImage: '/og/blog/forecast-accounts-receivable.png',
+  ogTitle: 'How to Forecast Accounts Receivable',
+  ogSubtitle: "Your sales forecast tells you what you'll invoice. It doesn't tell you when the money arrives.",
+  faqs: [
+    {
+      question: 'How do you forecast accounts receivable?',
+      answer:
+        'The most common method uses days sales outstanding: forecasted AR = DSO × (forecasted credit sales ÷ days in the period). For a weekly cash forecast, forecast each open invoice separately, using its due date and how late that customer usually pays.',
+    },
+    {
+      question: 'What is the formula for forecasting accounts receivable?',
+      answer:
+        'Forecasted AR = DSO × (forecasted credit sales ÷ number of days in the period). To get expected collections, use opening AR + forecasted credit sales − forecasted closing AR.',
+    },
+    {
+      question: 'How do you forecast accounts receivable using DSO?',
+      answer:
+        'Calculate your historical DSO as (accounts receivable ÷ credit sales) × days in the period. Multiply it by your forecasted credit sales per day to get your forecasted AR balance, then work out collections from the change in AR.',
+    },
+    {
+      question: 'How do you forecast cash collections from accounts receivable?',
+      answer:
+        "For the next few weeks, list each open invoice, add the customer's usual days late to its due date, and add up the expected payments by week. For a monthly view across many customers, apply historical collection rates to each aging bucket.",
+    },
+    {
+      question: 'What is the difference between accounts receivable and accounts payable forecasting?',
+      answer:
+        "Accounts receivable forecasting predicts the cash customers will pay you. Accounts payable forecasting predicts the cash you'll pay suppliers and others. A cash flow forecast needs both, on the dates the money actually moves.",
+    },
+    {
+      question: 'How accurate is the DSO method?',
+      answer:
+        "It's reasonable for monthly and annual planning when your customers and payment habits are steady. It's less reliable week to week, or when a few large customers make up most of your receivables, because one late payment can move a large share of your cash.",
+    },
+  ],
+};
+
+import { BlogCallout } from '@/components/blog/BlogCallout';
+import { BlogFigure } from '@/components/blog/BlogFigure';
+
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Your sales forecast tells you what you'll invoice. It doesn't tell you when the money arrives. For most growing businesses, the gap between the two is where cash problems start: payroll leaves on a fixed date, and customers pay when they pay.</p>
+
+An accounts receivable forecast closes that gap. This guide covers the standard method, forecasting with days sales outstanding (DSO), then shows where it falls short for a business with a handful of large customers, and how to forecast collections invoice by invoice instead.
+
+## Quick Answer
+
+The standard way to forecast accounts receivable is the DSO method: forecasted AR = DSO × (forecasted credit sales ÷ days in the period), and expected collections = opening AR + credit sales − forecasted closing AR. It works for monthly and annual planning. For a weekly cash forecast, forecast collections invoice by invoice instead: take each open invoice's due date, add how late that customer usually pays, and place the cash in the week it's likely to arrive.
+
+## What is an accounts receivable forecast?
+
+Accounts receivable (AR) is the money customers owe you for work you've already invoiced. An AR forecast estimates two things:
+
+- **Your AR balance** at the end of a future period, which matters for balance sheet and working capital planning.
+- **Your cash collections**: how much of that AR will turn into cash, and when.
+
+The second is what matters for cash flow. A business can show $175,000 of receivables on its balance sheet and still be short in a week when none of it arrives.
+
+Accounts *payable* is the other side: the bills you owe. A cash forecast needs both, and we cover payables briefly below.
+
+## Method 1: Forecast accounts receivable using DSO
+
+Days sales outstanding measures how long, on average, it takes to collect after you invoice.
+
+**Step 1: Calculate your historical DSO.**
+
+DSO = (accounts receivable ÷ credit sales for the period) × days in the period
+
+Use your average AR for the period if your balance swings a lot.
+
+**Step 2: Forecast your credit sales** for the coming period, from your sales forecast or pipeline.
+
+**Step 3: Forecast your closing AR.**
+
+Forecasted AR = DSO × (forecasted credit sales ÷ days in the period)
+
+**Step 4: Work out expected collections.**
+
+Expected collections = opening AR + forecasted credit sales − forecasted closing AR
+
+### Worked example
+
+Take the same 8-person team we use in our <a href="/blog/payroll-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">payroll forecasting</a> and <a href="/blog/business-cash-reserves" className="font-medium text-primary underline-offset-4 hover:underline">cash reserves</a> guides: about $1.4 million a year in revenue, billed on 30-day terms.
+
+| Input | Amount |
+| --- | --- |
+| AR at the end of the quarter | $175,000 |
+| Credit sales in the quarter (90 days) | $350,000 |
+| **DSO** | **($175,000 ÷ $350,000) × 90 = 45 days** |
+| Forecasted January sales ($1.4M ÷ 12) | $116,667 |
+| Forecasted closing AR | 45 × ($116,667 ÷ 30) = $175,000 |
+| **Expected January collections** | **$175,000 + $116,667 − $175,000 = $116,667** |
+
+The DSO method says this business will collect about $116,667 in January, the same as it bills, because its DSO is steady.
+
+### Where the DSO method falls short
+
+DSO is an average across all customers and all invoices. That's fine for planning a year or sizing a credit line. It breaks down for a weekly cash forecast, for three reasons:
+
+- **It can't tell you which week.** Spread evenly, $116,667 is about $29,200 a week. Real payments arrive in lumps.
+- **A few customers dominate.** If one customer is a third of your revenue and always pays a month late, the average hides it.
+- **It looks backward.** A customer who has just started paying late doesn't show up in last quarter's DSO.
+
+## Method 2: Forecast collections invoice by invoice
+
+For the next 13 weeks, forecast each open invoice separately. You need three things for each one:
+
+1. **The amount and due date**, from your invoicing or accounting system.
+2. **How late this customer usually pays.** Look at their last six to twelve invoices and work out the average days between the due date and payment. Some tools call this "average days to pay".
+3. **The expected payment date:** due date plus the customer's usual lateness, moved to a weekday.
+
+Then add up the expected payments week by week.
+
+### The same business, invoice by invoice
+
+Here are the $175,000 of open invoices behind the example, as of December 31:
+
+| Customer | Invoice | Due | Usually pays | Expected payment |
+| --- | --- | --- | --- | --- |
+| E | $35,000 | Dec 31 | about 5 days late | Tue, Jan 5 |
+| B | $25,000 | Jan 8 | about 3 days late | Mon, Jan 11 |
+| C | $30,000 | Jan 15 | about 10 days late | Mon, Jan 25 |
+| A (largest customer) | $40,000 | Jan 14 | about a month late | Fri, Feb 12 |
+| D | $20,000 | Jan 22 | about 2 weeks late | Fri, Feb 5 |
+| Smaller customers | $25,000 | through January | on time | $5,000 to $10,000 a week |
+| **Total open AR** | **$175,000** | | | |
+
+New January invoices are on 30-day terms, so almost none of them are paid in January.
+
+<BlogFigure
+  src="/blog/forecast-accounts-receivable/forecast-accounts-receivable-invoices.webp"
+  width={1600}
+  height={854}
+  alt="Where each open invoice is expected to be paid: $35,000 on Jan 5, $25,000 on Jan 11, $30,000 on Jan 25, $20,000 on Feb 5 and the largest customer's $40,000 on Feb 12, against payroll on Jan 8 and Jan 22"
+/>
+
+Week by week, the two methods look very different:
+
+| Week of January 2027 | DSO method | Invoice by invoice | Payroll going out |
+| --- | --- | --- | --- |
+| Week 1 (Jan 4–8) | $29,167 | $40,000 | $40,104 on Jan 8 |
+| Week 2 (Jan 11–15) | $29,167 | $30,000 | – |
+| Week 3 (Jan 18–22) | $29,167 | **$5,000** | $39,617 on Jan 22 |
+| Week 4 (Jan 25–29) | $29,167 | $40,000 | – |
+| **January total** | **$116,667** | **$115,000** | **$79,721** |
+
+The monthly totals are almost the same. The weeks are not. In week 3, the DSO method expects about $29,000 to arrive; the invoice view expects $5,000, in the same week a $39,617 payroll leaves. The largest customer's $40,000 and customer D's $20,000 aren't in January at all, even though both are due in January.
+
+That's the difference between a forecast that says "January is fine" and one that says "the week of January 18 is tight, so chase customer C early or hold back a payment." It's also why our <a href="/blog/business-cash-reserves" className="font-medium text-primary underline-offset-4 hover:underline">cash reserves guide</a> adds your largest late-paying customer to your minimum cash floor.
+
+## Method 3: Collection rates by aging bucket
+
+If you have many small customers rather than a few large ones, forecasting every invoice is a lot of work. A middle path is to use your AR aging report:
+
+1. Group open invoices by age: current, 1–30 days overdue, 31–60, 61–90 and over 90.
+2. From your history, work out what share of each group you usually collect in the next 30 days. For example, 85% of current invoices but only 40% of invoices over 60 days.
+3. Multiply each group's balance by its rate and add them up.
+
+This gives a better monthly collections figure than DSO, especially when old invoices are piling up. It still won't tell you which week.
+
+## Which method should you use?
+
+| You want to know… | Use |
+| --- | --- |
+| Your AR balance at year end, for a budget or a lender | DSO method |
+| Roughly what you'll collect next month across many small customers | Aging-bucket collection rates |
+| Whether you can make payroll in a specific week | Invoice by invoice |
+| What happens if your largest customer pays late | Invoice by invoice, with a late-payment scenario |
+
+Most growing businesses with a few large customers need the invoice view for the next 13 weeks and DSO for anything longer. A <a href="/blog/what-is-a-13-week-cash-flow-forecast" className="font-medium text-primary underline-offset-4 hover:underline">13-week cash flow forecast</a> is built around exactly this.
+
+## Don't forget the other side: accounts payable
+
+Collections are only half of the forecast. Put the bills you owe on the dates you'll actually pay them: payroll on pay dates, rent and software on their billing dates, supplier invoices on the date you plan to pay, not just their due date. If you're short in a week, moving a payable is often the fastest fix, as long as it doesn't damage a supplier relationship.
+
+## How to make your AR forecast more accurate
+
+- **Update it weekly.** Mark paid invoices, add new ones and adjust any customer whose behaviour has changed.
+- **Track each large customer's actual days to pay**, not just their terms. Net 30 is a promise, not a forecast.
+- **Watch for drift.** If a customer who used to pay on time is now ten days late, move their expected dates now, not after the next month-end.
+- **Separate what's invoiced from what's expected.** Signed deals that haven't been invoiced yet belong in a separate line, with their own lag. See how to turn a <a href="/blog/hubspot-pipeline-to-cash-forecast" className="font-medium text-primary underline-offset-4 hover:underline">HubSpot pipeline into a cash forecast</a>.
+- **Run one late-payment scenario.** Ask what happens if your biggest customer pays 30 days later than usual. If that week goes below your cash floor, you know where to act.
+
+To see how DSO fits with inventory and payables days, read our guide to the <a href="/blog/cash-conversion-cycle" className="font-medium text-primary underline-offset-4 hover:underline">cash conversion cycle</a>. To lay these payments out week by week, use the free <a href="/tools/13-week-cash-flow-template" className="font-medium text-primary underline-offset-4 hover:underline">13-week cash flow template</a>.
+
+## How Zensus helps
+
+Zensus builds your cash flow forecast from your bank (through Plaid), QuickBooks and HubSpot. Open invoices from QuickBooks and HubSpot show up on the weeks they're expected, next to payroll and other bills, so you can see the tight weeks before they arrive. Test a scenario such as a late customer payment against your baseline, and set a cash floor: Zensus sends a Slack alert if your 30-day projection drops below it. Zensus Pro is $199 a month with a 14-day free trial.
+
+## The Bottom Line
+
+The DSO method is a quick, standard way to forecast accounts receivable for the month or the year. For cash, the question is which week each payment lands, and an average can't answer that. Forecast your open invoices one by one, using each customer's real payment habits, put them next to payroll and bills week by week, and test what happens when your largest customer pays late.
+
+<p><em>This guide is general information, not financial or accounting advice. The example business, customers and figures are illustrative.</em></p>
+
+### Sources
+
+- <a href="https://wallstreetprep.com/knowledge/days-sales-outstanding-dso" className="font-medium text-primary underline-offset-4 hover:underline">Wall Street Prep: Days sales outstanding (DSO)</a>
+- <a href="https://www.esker.com/blog/finance-cashflow/cash-collection-formula-calculation-methods/" className="font-medium text-primary underline-offset-4 hover:underline">Esker: Cash collection formula and calculation methods</a>
+- <a href="https://www.billtrust.com/resources/blog/ar-forecasting-challenges" className="font-medium text-primary underline-offset-4 hover:underline">Billtrust: AR forecasting challenges</a>
+- <a href="/blog/payroll-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">Zensus: Payroll forecasting for 2027</a>
+
+<BlogCallout title="See the Tight Weeks Before They Arrive">
+Zensus puts your open QuickBooks and HubSpot invoices on the weeks they're expected, next to payroll and other bills, and sends a Slack alert if your 30-day projection drops below your cash floor.
+</BlogCallout>

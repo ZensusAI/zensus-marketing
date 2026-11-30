@@ -84,6 +84,17 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 576
     }
   },
+  "forecast-accounts-receivable": {
+    "wordCount": 1818,
+    "images": [
+      "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp",
+      "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-invoices.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
   "forecasting-ai-compute-costs-for-founders": {
     "wordCount": 5042,
     "images": [
