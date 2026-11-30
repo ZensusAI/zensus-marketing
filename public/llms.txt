@@ -57,6 +57,7 @@ Businesses of any size with variable revenue, complex hiring plans, annual contr
 - [Cash Conversion Cycle](https://zensus.finance/blog/cash-conversion-cycle)
 - [What Is Overhead?](https://zensus.finance/blog/what-is-overhead)
 - [Net Working Capital](https://zensus.finance/blog/net-working-capital)
+- [How to Forecast Accounts Receivable](https://zensus.finance/blog/forecast-accounts-receivable)
 - [Can QuickBooks Forecast Cash Flow?](https://zensus.finance/blog/can-quickbooks-forecast-cash-flow)
 - [Zero Cash Date for Founders](https://zensus.finance/blog/zero-cash-date-for-founders)
 - [Why Your HubSpot Revenue Numbers Don't Tell the Whole Cash Story](https://zensus.finance/blog/hubspot-pipeline-to-cash-forecast)
