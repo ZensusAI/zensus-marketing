@@ -183,13 +183,13 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "runway-vs-burn-rate-for-founders": {
-    "wordCount": 3465,
+    "wordCount": 3641,
     "images": [
-      "https://zensus.finance/blog/runway-vs-burn-rate-for-founders/cash-reserve-burn-runway.webp"
+      "https://zensus.finance/blog/runway-vs-burn-rate-for-founders/cash-burn-rate-hero.webp"
     ],
     "thumbnail": {
-      "width": 1024,
-      "height": 576
+      "width": 1600,
+      "height": 900
     }
   },
   "what-happens-if-you-miss-payroll": {
