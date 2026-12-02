@@ -34,7 +34,13 @@ const breadcrumbs = breadcrumbSchema([
   { name: "Runway Calculator", url: PAGE_URL },
 ]);
 
-const FAQS = [
+// An FAQ answer is plain text because it also feeds the FAQPage JSON-LD.
+// A cited figure carries its source here and is linked under the answer.
+const FAQS: {
+  question: string;
+  answer: string;
+  source?: { label: string; href: string };
+}[] = [
   {
     question: "How do I calculate startup runway?",
     answer:
@@ -53,7 +59,11 @@ const FAQS = [
   {
     question: "How much runway should a startup have?",
     answer:
-      "There is no universal number. 18 to 24 months after a raise is a common rule of thumb, but the right amount depends on your stage and the next milestone you need to reach. Carta data shows the median time from seed to Series A ran over two years for startups that raised in late 2024, so a 12-month plan leaves little room for a slow fundraise.",
+      "There is no universal number. 18 to 24 months after a raise is a common rule of thumb, but the right amount depends on your stage and the next milestone you need to reach. According to Carta, startups that raised a Series A in Q4 2024 had waited a median of 774 days (about 2.1 years) since their seed round, so a 12-month plan leaves little room for a slow fundraise.",
+    source: {
+      label: "Carta, The Typical Time Between VC Rounds Is Shrinking in SaaS and Rising in Fintech",
+      href: "https://carta.com/data/time-between-VC-rounds-2024/",
+    },
   },
   {
     question: "Is this calculator accurate for lumpy revenue?",
@@ -474,7 +484,22 @@ const RunwayCalculator = () => {
               {FAQS.map((faq) => (
                 <div key={faq.question}>
                   <dt className="font-medium text-foreground mb-1">{faq.question}</dt>
-                  <dd className="text-muted-foreground leading-relaxed">{faq.answer}</dd>
+                  <dd className="text-muted-foreground leading-relaxed">
+                    {faq.answer}
+                    {faq.source && (
+                      <span className="mt-1 block text-sm">
+                        Source:{" "}
+                        <a
+                          href={faq.source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline-offset-4 hover:underline"
+                        >
+                          {faq.source.label}
+                        </a>
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

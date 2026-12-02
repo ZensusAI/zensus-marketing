@@ -388,7 +388,7 @@ const Pricing = () => (
       <meta property="og:type" content="website" />
       <meta property="og:url" content={`${SITE_URL}/pricing`} />
       <meta property="og:site_name" content="Zensus" />
-      <meta property="og:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting for Businesses" />
+      <meta property="og:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting Software" />
       <meta
         property="og:description"
         content="Zensus Pro is $199/month after a 14-day free trial, with every integration, scenario modeling, and Slack alerts. Zensus Custom is quoted for complex setups."
@@ -398,7 +398,7 @@ const Pricing = () => (
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Pricing page social preview card" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting for Businesses" />
+      <meta name="twitter:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting Software" />
       <meta
         name="twitter:description"
         content="Zensus Pro is $199/month after a 14-day free trial, with every integration, scenario modeling, and Slack alerts. Zensus Custom is quoted for complex setups."
