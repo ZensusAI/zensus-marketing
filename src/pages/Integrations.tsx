@@ -81,7 +81,7 @@ const FAQS = [
   {
     question: "Do I have to upload CSV files or spreadsheets?",
     answer:
-      "No. Zensus reads your data through each tool's own sign-in (OAuth), so there is nothing to export or upload, and Zensus does not import spreadsheets or CSV files. You can export your forecast as a CSV.",
+      "No. Plaid, QuickBooks, HubSpot and Slack connect through each tool's own sign-in (OAuth), and Bill.com connects read-only with a sync token you create in BILL, so there is nothing to export or upload. Zensus does not import spreadsheets or CSV files. You can export your forecast as a CSV.",
   },
   {
     question: "How often does Zensus update my data?",
