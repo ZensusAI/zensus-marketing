@@ -548,7 +548,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
   pageTitle: "Float alternatives for cash flow forecasting",
   metaTitle: "Best Float Alternatives (2026): 5 Cash Flow Apps Compared",
   metaDescription:
-    "Comparing 5 Float alternatives for cash flow forecasting: Pulse, Futrli, Helm, Cash Flow Frog and Zensus, by price, bank feed, CRM sync and free trial.",
+    "Comparing 5 Float alternatives for cash flow forecasting: Pulse, Cash Flow Frog, Futrli, Helm and Zensus, by price, bank feed, CRM sync and free trial.",
   lead:
     "The right Float alternative depends on why you are leaving Float: the price, the missing direct bank feed, revenue that starts in a CRM, or wanting a simpler tool.",
   disclosure:

@@ -39,6 +39,7 @@ Most businesses make million-dollar decisions (hiring, fundraising timing, contr
 - **QuickBooks**: One-click OAuth connection for accounting data
 - **Plaid**: Direct bank account connection for real-time transaction data
 - **HubSpot**: Subscription and contract revenue sync
+- **Bill.com**: Bills and invoices, including their payment status, through a sync token you create in BILL (read-only)
 
 ### Cash Flow Analysis
 - Expense categorization across 8 business categories
@@ -510,6 +511,7 @@ Free XLSX template: 13 weekly columns with inflow and outflow line items, chaine
 - QuickBooks integration: https://zensus.finance/integrations/quickbooks
 - HubSpot integration: https://zensus.finance/integrations/hubspot
 - Slack integration: https://zensus.finance/integrations/slack
+- Bill.com connection (read-only), described on Security: https://zensus.finance/security
 - Zensus vs Float: https://zensus.finance/compare/zensus-vs-float
 - Zensus vs Pulse: https://zensus.finance/compare/zensus-vs-pulse
 - Zensus vs Cash Flow Frog: https://zensus.finance/compare/zensus-vs-cash-flow-frog
