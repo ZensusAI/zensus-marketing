@@ -174,6 +174,7 @@ const LlmInfo = () => (
               </Link>{" "}
               (cash threshold alerts)
             </li>
+            <li>Bill.com (bills and invoices, read-only)</li>
           </ul>
         </section>
 

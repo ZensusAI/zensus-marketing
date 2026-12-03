@@ -618,32 +618,6 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
       ],
     },
     {
-      id: "cash-flow-frog",
-      name: "Cash Flow Frog",
-      site: "https://cashflowfrog.com",
-      sourceUrl: "https://cashflowfrog.com/pricing/",
-      price: "From $33/mo billed yearly (early-bird rate), set by revenue",
-      trial: "14 days, no card; 30-day money-back guarantee",
-      accounting: "QuickBooks Online and Desktop, Xero, Sage Intacct, Odoo, Zoho Books, FreshBooks",
-      bankFeed: "Yes, via Plaid",
-      crm: "No; vendor says no CRM connection",
-      bestFor: "small and mid-sized businesses, and the accountants and bookkeepers who advise them, that want a direct bank feed and a low entry price.",
-      summary:
-        "Cash Flow Frog is a cash flow forecasting tool with one Pro plan whose price \"is set automatically based on your annual revenue\", from $33 a month billed yearly at its early-bird rate. It connects to more accounting platforms than any other tool here and reads bank deposits and withdrawals directly through Plaid.",
-      differs: [
-        "Direct bank feed through Plaid, which Float does not have",
-        "Seven accounting platforms, including QuickBooks Desktop, against Float's two",
-        "Daily, weekly, monthly, and quarterly views, up to 36 months rolling",
-        "An MCP server connects the forecast to Claude, ChatGPT, Copilot, Gemini, and other assistants",
-      ],
-      tradeoffs: [
-        "Price rises with your revenue band",
-        "No CRM connection; HubSpot appears only as a Zapier pairing",
-        "Scenario questions go through an external AI assistant, not a built-in one",
-        "Slack or email cash alerts not found on its pages",
-      ],
-    },
-    {
       id: "futrli",
       name: "Futrli",
       site: "https://www.futrli.com",
@@ -693,6 +667,32 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
       ],
     },
     {
+      id: "cash-flow-frog",
+      name: "Cash Flow Frog",
+      site: "https://cashflowfrog.com",
+      sourceUrl: "https://cashflowfrog.com/pricing/",
+      price: "$69/mo, or $55/mo billed yearly (up to $1M revenue; rises with revenue)",
+      trial: "14 days, no card; 30-day money-back guarantee",
+      accounting: "QuickBooks Online and Desktop, Xero, Sage Intacct, Odoo, Zoho Books, FreshBooks",
+      bankFeed: "Yes, via Plaid",
+      crm: "No; vendor says no CRM connection",
+      bestFor: "small and mid-sized businesses, and the accountants and bookkeepers who advise them, that want a direct bank feed and a low entry price.",
+      summary:
+        "Cash Flow Frog is a cash flow forecasting tool with one Pro plan whose price \"is set automatically based on your annual revenue\", from $69 a month on monthly billing, or $55 a month billed yearly, for companies with up to $1M in revenue. It connects to more accounting platforms than any other tool here and reads bank deposits and withdrawals directly through Plaid.",
+      differs: [
+        "Direct bank feed through Plaid, which Float does not have",
+        "Seven accounting platforms, including QuickBooks Desktop, against Float's two",
+        "Daily, weekly, monthly, and quarterly views, up to 36 months rolling",
+        "An MCP server connects the forecast to Claude, ChatGPT, Copilot, Gemini, and other assistants",
+      ],
+      tradeoffs: [
+        "Price rises with your revenue band",
+        "No CRM connection; HubSpot appears only as a Zapier pairing",
+        "Scenario questions go through an external AI assistant, not a built-in one",
+        "Slack or email cash alerts not found on its pages",
+      ],
+    },
+    {
       id: "zensus",
       name: "Zensus",
       site: "",
@@ -724,7 +724,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
   howToChoose: [
     {
       situation: "The lowest price",
-      pick: "Pulse at $29/mo, or Cash Flow Frog from $33/mo billed yearly.",
+      pick: "Pulse at $29/mo, then Futrli at $40/mo excluding VAT.",
     },
     {
       situation: "A direct bank feed",
@@ -764,7 +764,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
     {
       question: "Is there a cheaper alternative to Float?",
       answer:
-        "Yes. Pulse starts at $29 a month, Cash Flow Frog from $33 a month billed yearly at its early-bird rate, Futrli at $40 a month excluding VAT, and Helm at $50 a month for the first connected business, in a currency its page does not state. All four start below Float Essentials at $130 a month. Zensus does not: Zensus Pro is $199 a month, more than Float Essentials but less than Float Growth at $265.",
+        "Yes. Pulse starts at $29 a month, Futrli at $40 a month excluding VAT, Helm at $50 a month for the first connected business, in a currency its page does not state, and Cash Flow Frog at $69 a month on monthly billing for companies with up to $1M in revenue. All four start below Float Essentials at $130 a month. Zensus does not: Zensus Pro is $199 a month, more than Float Essentials but less than Float Growth at $265.",
     },
     {
       question: "Which Float alternatives connect directly to a bank?",

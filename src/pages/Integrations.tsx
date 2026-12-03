@@ -76,7 +76,7 @@ const FAQS = [
   {
     question: "Which tools does Zensus connect to?",
     answer:
-      "Zensus connects to four tools: your bank through Plaid, QuickBooks Online, HubSpot and Slack. Plaid supplies bank transactions and balances, QuickBooks supplies invoices, bills, receivables and payables, HubSpot supplies invoices and subscriptions, and Slack receives cash alerts.",
+      "Zensus connects to your bank through Plaid, QuickBooks Online, HubSpot and Slack, plus a read-only Bill.com connection. Plaid supplies bank transactions and balances, QuickBooks supplies invoices, bills, receivables and payables, HubSpot supplies invoices and subscriptions, Bill.com supplies bills and invoices, and Slack receives cash alerts.",
   },
   {
     question: "Do I have to upload CSV files or spreadsheets?",
