@@ -75,7 +75,7 @@ import { BlogFigure } from '@/components/blog/BlogFigure';
 import { BlogTable } from '@/components/blog/BlogTable';
 import { blogMdxComponents } from '@/mdx-components';
 
-<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Your consulting firm has $268,000 in signed contracts, $80,000 in the bank, and a team of 15 employees delivering profitable projects.</p>
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Your consulting firm has $268,000 of client payments expected over the next 13 weeks, $80,000 in the bank, and a team of 15 employees delivering profitable projects.</p>
 
 Sound like a thriving business, right?
 
@@ -564,11 +564,13 @@ Its financial assumptions include:
   ]}
 />
 
-This firm sets a $30,000 floor.
+This firm sets a $30,000 floor (lower than the Step 7 illustration, to keep the example simple).
 
 The following table shows its projected cash flow over the next 13 weeks.
 
 All figures are in thousands of dollars. Payroll-related payments are simplified for illustration.
+
+Retainers, receivables and milestones are receipts; payroll, contractors and overhead are payments.
 
 <BlogTable
   caption="13-week cash flow forecast for a 15-person consulting firm, in thousands of dollars. The lowest closing balance is $35,000 in Week 7."
@@ -831,7 +833,7 @@ Zensus connects to bank accounts through Plaid and integrates with QuickBooks an
 
 The <a href="/integrations/hubspot" className="font-medium text-primary underline-offset-4 hover:underline">HubSpot integration</a> is particularly relevant for service firms with recurring billing arrangements and subscriptions.
 
-Instead of manually transferring billing information into a spreadsheet every week, finance teams can incorporate connected invoice and subscription data into their forecasting workflow.
+Instead of manually transferring billing information into a spreadsheet every week, finance teams can bring in HubSpot subscription billings on their payment dates, with open HubSpot invoices included in receivables.
 
 QuickBooks provides visibility into outstanding receivables and payables, while connected bank data helps establish the current cash position.
 
@@ -866,11 +868,11 @@ The problem is maintaining a reliable flow of information into the spreadsheet.
     ['Opening cash position', 'Manual entry or bank export', 'Connected bank information'],
     ['Accounts receivable', 'Manual invoice updates', 'QuickBooks integration'],
     ['Accounts payable', 'Manual bill reconciliation', 'QuickBooks integration'],
-    ['HubSpot billing information', 'Manual exports and updates', 'Connected invoice and subscription data'],
+    ['HubSpot billing information', 'Manual exports and updates', 'Subscription billings on their payment dates; open invoices in receivables'],
     ['Annual and quarterly billing', 'Manually scheduled receipts', 'Billing-term-aware projections from supported records'],
     ['Scenario planning', 'Duplicate worksheets and adjust formulas', 'Plain-English scenario modeling'],
     ['Weekly cash projections', 'Requires a maintained forecast model', 'Forward-looking cash projections'],
-    ['Minimum cash reserve monitoring', 'Formulas and manual review', 'Cash threshold alerts in Slack'],
+    ['Minimum cash reserve monitoring', 'Formulas and manual review', 'Slack alerts when the next 30 days dip below your threshold'],
     ['Forecast maintenance', 'Manual or custom-built automation', 'Connected financial data synchronization'],
     ['Custom modeling flexibility', 'Highly customizable', 'Structured forecasting workflow'],
   ]}
@@ -987,7 +989,7 @@ With Zensus, businesses can:
 - Incorporate supported HubSpot billing and subscription information.
 - Review forward-looking cash flow projections.
 - Model financial scenarios using plain-English questions.
-- Identify potential cash shortages with cash threshold alerts in Slack.
+- Identify potential cash shortages with cash threshold alerts in Slack when the next 30 days dip below your threshold.
 
 Instead of manually rebuilding a spreadsheet every time a financial assumption changes, management can evaluate scenarios against its baseline forecast.
 

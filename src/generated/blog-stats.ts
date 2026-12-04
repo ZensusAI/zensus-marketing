@@ -75,7 +75,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-forecasting-professional-services": {
-    "wordCount": 4683,
+    "wordCount": 4727,
     "images": [
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/professional-services-cash-flow-hero.webp",
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/billable-utilization-75-vs-60.webp",
