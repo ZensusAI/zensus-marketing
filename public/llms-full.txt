@@ -244,6 +244,19 @@ What the cash conversion cycle (CCC) is, how to calculate it, how to improve it,
 - A one-column Excel calculator: =AVERAGE(B3:B4)/B10*B2 for DIO, =AVERAGE(B5:B6)/B9*B2 for DSO, =AVERAGE(B7:B8)/B10*B2 for DPO, and =B12+B13-B14 for CCC.
 - For dated cash planning, pair CCC with a 13-week cash flow forecast. Zensus builds one from bank (Plaid), QuickBooks and HubSpot data, with monthly, weekly, daily and 13-week views and Slack alerts.
 
+### Cash Flow Forecasting for Professional Services Firms: A Practical 13-Week Guide
+https://zensus.finance/blog/cash-flow-forecasting-professional-services
+
+How consulting, IT, agency, architecture, engineering and accounting firms build a rolling 13-week cash flow forecast around retainers, milestone billing, unbilled work in progress and payroll. Key facts from the guide:
+
+- Service firms often pay salaries and contractors before clients pay. A $120,000 engagement with $90,000 of costs may need up to $90,000 financed before the client pays at completion, depending on when those costs are paid.
+- Work-to-cash cycle: work performed, unbilled WIP, invoice issued, accounts receivable, cash collected. In the example, work begun January 4 is paid March 25, about 11½ weeks later.
+- Billable utilization = billable hours ÷ available hours × 100. SPI Research's 2026 benchmark reports 67.6% average utilization in 2025, down from 68.9% in 2024. At 10 consultants, 1,600 hours and $150 an hour, falling from 75% to 60% cuts potential billings by $36,000 a month while payroll stays the same.
+- Worked example: a 15-person consulting firm opens with $80,000, expects $268,000 of client payments and pays out $309,000 over 13 weeks, ending at $39,000 with a low of $35,000 in Week 7 against a $30,000 reserve. If one $45,000 milestone arrives four weeks late, cash breaches the reserve in Week 4 and falls to −$10,000 in Week 7, though the Week 13 balance is unchanged.
+- Model scenarios such as delayed milestones, losing a major retainer, hiring, falling utilization, delayed pipeline, higher contractor costs and partner distributions; compare them on lowest cash balance, reserve breach and funding needed.
+- Keep signed deals, scheduled invoices and cleared deposits separate, and do not count a milestone twice as both an invoice and a scheduled payment.
+- Zensus connects bank accounts (Plaid), QuickBooks and HubSpot; it places QuickBooks invoices and bills and HubSpot subscription payments on their dates, offers plain-English scenario modeling, and sends Slack alerts when the 30-day projection dips below a set threshold.
+
 ### Net Working Capital: Formula, Calculator, and How It Impacts Cash Flow
 https://zensus.finance/blog/net-working-capital
 

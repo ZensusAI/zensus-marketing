@@ -41,6 +41,9 @@ interface BlogTableProps {
   negativeRows?: number[];
   /** The row the table builds to, e.g. the closing balance (green tint). */
   positiveRows?: number[];
+  /** Tighter horizontal padding from 760px, for tables with many short columns
+      (a week-by-week forecast) that would otherwise just overflow the column. */
+  compact?: boolean;
 }
 
 /**
@@ -48,9 +51,10 @@ interface BlogTableProps {
  * AI engines read each value against its row and column; the caption names
  * the table. Sized to fit a 360px phone; the frame scrolls only as a fallback.
  */
-export function BlogTable({ caption, columns, rows, numeric = [], nowrap = [], negativeRows = [], positiveRows = [] }: BlogTableProps) {
+export function BlogTable({ caption, columns, rows, numeric = [], nowrap = [], negativeRows = [], positiveRows = [], compact = false }: BlogTableProps) {
   const captionId = useId();
-  const cell = (i: number) => cn(TABLE_CELL, numeric.includes(i) && TABLE_NUMBER, nowrap.includes(i) && "whitespace-nowrap");
+  const tight = compact && "min-[760px]:px-2 min-[760px]:first:pl-4 min-[760px]:last:pr-4";
+  const cell = (i: number) => cn(TABLE_CELL, numeric.includes(i) && TABLE_NUMBER, nowrap.includes(i) && "whitespace-nowrap", tight);
   return (
     <figure className="not-prose my-9">
       <div className={cn(TABLE_FRAME, "my-0")}>
@@ -58,7 +62,7 @@ export function BlogTable({ caption, columns, rows, numeric = [], nowrap = [], n
           <thead>
             <tr className={TABLE_HEAD_ROW}>
               {columns.map((c, i) => (
-                <th key={c} scope="col" className={cn(TABLE_HEAD_CELL, numeric.includes(i) && "text-right")}>
+                <th key={c} scope="col" className={cn(TABLE_HEAD_CELL, numeric.includes(i) && "text-right", tight)}>
                   {c}
                 </th>
               ))}

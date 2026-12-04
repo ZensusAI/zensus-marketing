@@ -264,6 +264,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/cash-flow-forecasting-professional-services" className={linkCls}>
+                Cash flow forecasting for professional services firms
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/cash-flow-forecasting-for-agencies" className={linkCls}>
                 Cash flow forecasting for agencies
               </Link>

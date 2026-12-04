@@ -65,9 +65,22 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-forecasting-for-agencies": {
-    "wordCount": 2027,
+    "wordCount": 2048,
     "images": [
       "https://zensus.finance/blog/cash-flow-forecasting-for-agencies/agency-five-week-cash-vs-floor.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "cash-flow-forecasting-professional-services": {
+    "wordCount": 4727,
+    "images": [
+      "https://zensus.finance/blog/cash-flow-forecasting-professional-services/professional-services-cash-flow-hero.webp",
+      "https://zensus.finance/blog/cash-flow-forecasting-professional-services/billable-utilization-75-vs-60.webp",
+      "https://zensus.finance/blog/cash-flow-forecasting-professional-services/work-to-cash-timeline.webp",
+      "https://zensus.finance/blog/cash-flow-forecasting-professional-services/pipeline-vs-cash-120k-deal.webp"
     ],
     "thumbnail": {
       "width": 1600,
@@ -85,7 +98,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "forecast-accounts-receivable": {
-    "wordCount": 1850,
+    "wordCount": 1863,
     "images": [
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp",
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-invoices.webp"
@@ -203,7 +216,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "what-is-a-13-week-cash-flow-forecast": {
-    "wordCount": 2466,
+    "wordCount": 2484,
     "images": [
       "https://zensus.finance/blog/what-is-a-13-week-cash-flow-forecast/13-week-cash-flow-forecast.webp"
     ],
