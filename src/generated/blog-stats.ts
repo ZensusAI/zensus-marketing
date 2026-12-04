@@ -186,13 +186,13 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "predictive-cash-flow-forecasting": {
-    "wordCount": 2663,
+    "wordCount": 3138,
     "images": [
-      "https://zensus.finance/blog/predictive-cash-flow-forecasting/cash-flow-forecast-range-shortfall.webp"
+      "https://zensus.finance/blog/predictive-cash-flow-forecasting/predictive-cash-flow-forecasting-hero.webp"
     ],
     "thumbnail": {
       "width": 1600,
-      "height": 800
+      "height": 900
     }
   },
   "runway-vs-burn-rate-for-founders": {
