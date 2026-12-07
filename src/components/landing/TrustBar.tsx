@@ -20,7 +20,8 @@ const wordmark = "text-[15px] font-semibold leading-none tracking-[-0.01em] text
 
 /*
  * Proof strip from handoff 18-hero-v2 ("Proof strip layout", revised 4 Nov
- * 2026), below the hero's first screen. Three cells on a ruled band: the G2
+ * 2026), below the hero's first screen. Hero v4 briefly trimmed it to the G2
+ * cell; the user moved the logos back here on 7 Dec 2026. Three cells on a ruled band: the G2
  * review, the integrations, and the security statement. Phones stack them;
  * 760 to 1023px puts review | trust on one row with Works with full width
  * below; from 1024px they sit in one row at 1fr / 1.4fr / 1fr.

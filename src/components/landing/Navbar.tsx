@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { SIGN_IN_URL } from "@/lib/constants";
+import { SIGN_IN_URL, TALK_TO_US_URL } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
-import { SignupModal } from "./SignupModal";
 import zensusLogo from "@/assets/zensus-logo-64.webp";
 import plaidLogo from "@/assets/integrations/plaid.svg";
 import quickbooksLogo from "@/assets/integrations/quickbooks.svg";
@@ -223,17 +222,20 @@ const SignInLink = ({ source, className }: { source: string; className: string }
   </a>
 );
 
-const TrialButton = ({ source, className, arrow = true }: { source: string; className: string; arrow?: boolean }) => (
-  <SignupModal>
-    <button
-      type="button"
-      className={className}
-      onClick={() => trackCtaClick(source, { destination: "trial", action: "open_signup_modal" })}
-    >
-      Start
-      {arrow && <ArrowRight size={16} aria-hidden />}
-    </button>
-  </SignupModal>
+// "Chat with Founder" books the intro call (user, 7 Dec 2026). It replaced
+// "Start", which opened the signup dialog; the hero's Start free trial keeps
+// that path.
+const FounderButton = ({ source, className, arrow = true }: { source: string; className: string; arrow?: boolean }) => (
+  <a
+    href={TALK_TO_US_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={className}
+    onClick={() => trackCtaClick(source, { destination: "talk" })}
+  >
+    Chat with Founder
+    {arrow && <ArrowRight size={16} aria-hidden />}
+  </a>
 );
 
 function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
@@ -599,7 +601,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
             focusRing,
           )}
         />
-        <TrialButton
+        <FounderButton
           source="navbar_mobile"
           arrow={false}
           className={cn(
@@ -700,7 +702,7 @@ const Navbar = () => {
         <div className="flex items-center gap-3 justify-self-end">
           <div className="hidden items-center gap-3 lg:flex">
             <SignInLink source="navbar_desktop" className={cn("rounded px-3 py-2 text-sm font-medium text-foreground", focusRing)} />
-            <TrialButton
+            <FounderButton
               source="navbar_desktop"
               className={cn(
                 "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-[18px] text-sm font-semibold text-primary-foreground transition-colors hover:bg-[hsl(150_70%_41%)]",

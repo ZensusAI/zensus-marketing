@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { SITE_HOST } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { HERO_MESH } from "@/components/landing/hero-mesh";
+import { MESH_WAVES } from "@/components/landing/hero-mesh";
 import chatgptLogo from "@/assets/ai/chatgpt.svg";
 import claudeLogo from "@/assets/ai/claude.svg";
 import geminiLogo from "@/assets/ai/gemini.svg";
@@ -38,8 +38,8 @@ export function BlogBanners() {
           )}
         >
           <picture aria-hidden className="pointer-events-none absolute inset-0">
-            <source media={`(min-width: ${HERO_MESH.switchPx}px)`} srcSet={HERO_MESH.wide} />
-            <img src={HERO_MESH.narrow} alt="" aria-hidden loading="lazy" decoding="async" className="h-full w-full object-cover opacity-[.22] invert" />
+            <source media={`(min-width: ${MESH_WAVES.switchPx}px)`} srcSet={MESH_WAVES.wide} />
+            <img src={MESH_WAVES.narrow} alt="" aria-hidden loading="lazy" decoding="async" className="h-full w-full object-cover opacity-[.22] invert" />
           </picture>
           <div className="relative flex flex-col gap-2">
             <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Free 13-week cash flow template</h2>
