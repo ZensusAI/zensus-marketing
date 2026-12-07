@@ -129,6 +129,14 @@ let pendingPageview: string | null = null;
 /** True while listeners wait for the first interaction to start session replay. */
 let recordingArmed = false;
 
+/**
+ * Impressions waiting for a consent decision (trackWhenAllowed). The load
+ * flush drops pendingEvents for a visitor not yet opted in, so an event fired
+ * on mount, before the banner resolves, would otherwise never be recorded.
+ * Replayed by grantCapturing, dropped by denyCapturing.
+ */
+const awaitingConsent: Array<{ name: EventName; props?: Record<string, unknown> }> = [];
+
 /** Named events queued before load, flushed on load if opted in. */
 const pendingEvents: Array<{ name: EventName; props?: Record<string, unknown> }> =
   [];
@@ -244,6 +252,7 @@ export function grantCapturing(): void {
     ph.opt_in_capturing();
     startRecordingOnFirstInteraction();
   }
+  for (const e of awaitingConsent.splice(0)) track(e.name, e.props);
 }
 
 /** Stop capturing and clear analytics persistence (visitor declined). */
@@ -256,6 +265,7 @@ export function denyCapturing(): void {
   // captured retroactively.
   pendingPageview = null;
   pendingEvents.length = 0;
+  awaitingConsent.length = 0;
   if (ph) ph.opt_out_capturing();
 }
 
@@ -283,6 +293,21 @@ export function track(event: EventName, props?: Record<string, unknown>): void {
     return;
   }
   pendingEvents.push({ name: event, props });
+}
+
+/**
+ * Record an event a page fires on mount (an impression), even when the
+ * visitor's consent is decided after it: sent now if capturing is allowed,
+ * held until grantCapturing otherwise, and never sent for a visitor who
+ * declines.
+ */
+export function trackWhenAllowed(event: EventName, props?: Record<string, unknown>): void {
+  if (optOutRequested) return;
+  if (optInRequested) {
+    track(event, props);
+    return;
+  }
+  awaitingConsent.push({ name: event, props });
 }
 
 /** Convenience: record a CTA click with its on-page location. */

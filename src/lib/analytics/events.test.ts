@@ -170,6 +170,26 @@ describe("marketing analytics helpers", () => {
     });
   });
 
+  it("holds a mount impression until consent, then sends it once", async () => {
+    const { posthog, events } = await loadFresh();
+    await events.initAnalytics();
+    events.trackWhenAllowed("hero_view", { arm: "demo" });
+    expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
+    events.grantCapturing();
+    events.grantCapturing();
+    const calls = vi.mocked(posthog.capture).mock.calls.filter(([name]) => name === "hero_view");
+    expect(calls).toEqual([["hero_view", { arm: "demo" }]]);
+  });
+
+  it("never sends a held impression for a visitor who declines", async () => {
+    const { posthog, events } = await loadFresh();
+    await events.initAnalytics();
+    events.trackWhenAllowed("hero_view", { arm: "demo" });
+    events.denyCapturing();
+    events.grantCapturing();
+    expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
+  });
+
   it("opting out drops buffered intent and opts out on load", async () => {
     const { posthog, events } = await loadFresh();
     events.capturePageview("https://zensus.app/");

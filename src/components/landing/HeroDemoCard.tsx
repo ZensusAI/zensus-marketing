@@ -100,10 +100,17 @@ function Plot({
   let pos: CSSProperties = {};
   if (callout) {
     if (mobile) pos = { left: -(axisPad - pad - 0), right: 0 };
-    else if (anchor == null) pos = { left: 8, width: 312 };
+    else if (anchor == null) pos = { left: 8, width: 312, maxWidth: "calc(100% - 8px)" };
     else {
       const pct = ((anchor + 0.5) / n) * 100;
-      pos = anchor < n * 0.6 ? { left: `calc(${pct.toFixed(2)}% + 16px)`, width: 312 } : { right: `calc(${(100 - pct).toFixed(2)}% + 16px)`, width: 312 };
+      // Beside the selected week, but never past the plot's edge: on narrow
+      // desktop widths (760 to about 900px) a 312px callout next to a middle
+      // week would otherwise run off the card and be clipped.
+      const W = 312;
+      pos =
+        anchor < n * 0.6
+          ? { left: `max(0px, min(calc(${pct.toFixed(2)}% + 16px), calc(100% - ${W}px)))`, width: W, maxWidth: "100%" }
+          : { right: `max(0px, min(calc(${(100 - pct).toFixed(2)}% + 16px), calc(100% - ${W}px)))`, width: W, maxWidth: "100%" };
     }
   }
 

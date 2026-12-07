@@ -5,7 +5,7 @@ import { HERO_MESH } from "./hero-mesh";
 import { HeroDemoCard, type DemoSelection } from "./HeroDemoCard";
 import { SignupModal } from "./SignupModal";
 import { TALK_TO_US_URL } from "@/lib/constants";
-import { EVENTS, track, trackCtaClick } from "@/lib/analytics/events";
+import { EVENTS, track, trackCtaClick, trackWhenAllowed } from "@/lib/analytics/events";
 import { currentHeroArm } from "@/lib/hero-arm";
 import { weekLabel, type Question } from "@/lib/hero-demo";
 
@@ -73,7 +73,7 @@ const Hero = () => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    track(EVENTS.HERO_VIEW, { arm: currentHeroArm() });
+    trackWhenAllowed(EVENTS.HERO_VIEW, { arm: currentHeroArm() });
   }, []);
 
   // Pressing a selected question clears it; a week clears the question and
