@@ -25,7 +25,7 @@ describe("hero demo sample data (handoff 25-hero-v4)", () => {
   it("has 26 weeks and the lowest one below the floor", () => {
     expect(WEEKS_K).toHaveLength(DESKTOP_WEEKS);
     const min = Math.min(...WEEKS_K);
-    expect(WEEKS_K.indexOf(min)).toBe(LOW_WEEK);
+    expect((WEEKS_K as readonly number[]).indexOf(min)).toBe(LOW_WEEK);
     expect(min).toBeLessThan(FLOOR_K);
     expect(Math.min(...WEEKS_K.slice(0, MOBILE_WEEKS))).toBe(min);
   });
