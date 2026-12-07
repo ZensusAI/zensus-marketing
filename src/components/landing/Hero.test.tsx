@@ -37,16 +37,14 @@ describe("homepage hero (handoff 25-hero-v4)", () => {
     expect(markup).not.toContain("<video");
   });
 
-  it("carries both test arms, each with its own buttons and caption", () => {
+  it("offers the free trial and a chat with the founder, nothing else", () => {
     const markup = render();
-    const demo = markup.match(/<div class="hero-arm-demo[\s\S]*?No signup required for the demo\.<\/p>/)?.[0] ?? "";
-    const control = markup.match(/<div class="hero-arm-control[\s\S]*?14 days free, cancel anytime\.<\/p>/)?.[0] ?? "";
-    expect(text(demo)).toContain("Explore live demo");
-    expect(text(demo)).toContain("Start free trial");
-    expect(demo).toContain('href="#hero-demo"');
-    expect(text(control)).toContain("Start free trial");
-    expect(text(control)).toContain("Chat with Founder");
-    expect(control).toContain(`href="${TALK_TO_US_URL}"`);
+    const t = text(markup);
+    expect(t).toContain("Start free trial");
+    expect(t).toContain("Chat with Founder");
+    expect(t).toContain("14 days free, cancel anytime.");
+    expect(markup).toContain(`href="${TALK_TO_US_URL}"`);
+    expect(t).not.toContain("Explore live demo");
   });
 
   it("states only the security claims already published", () => {

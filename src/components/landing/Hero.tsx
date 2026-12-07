@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { H1_LINES, SUBHEAD } from "./hero-copy";
 import { HERO_MESH } from "./hero-mesh";
@@ -6,7 +6,6 @@ import { HeroDemoCard, type DemoSelection } from "./HeroDemoCard";
 import { SignupModal } from "./SignupModal";
 import { TALK_TO_US_URL } from "@/lib/constants";
 import { EVENTS, track, trackCtaClick } from "@/lib/analytics/events";
-import { currentHeroArm } from "@/lib/hero-arm";
 import { weekLabel, type Question } from "@/lib/hero-demo";
 
 
@@ -34,9 +33,8 @@ function StartTrial({ className }: { className: string }) {
         type="button"
         className={className}
         onClick={() => {
-          const arm = currentHeroArm();
-          track(EVENTS.HERO_START_CLICK, { arm });
-          trackCtaClick("hero", { destination: "trial", action: "open_signup_modal", arm });
+          track(EVENTS.HERO_START_CLICK);
+          trackCtaClick("hero", { destination: "trial", action: "open_signup_modal" });
         }}
       >
         Start free trial
@@ -52,28 +50,25 @@ function StartTrial({ className }: { className: string }) {
  * the demo card (HeroDemoCard), a working forecast on
  * sample data with no signup.
  *
- * The buttons are the hero_cta A/B test (lib/hero-arm.ts). Both arms are in
- * the markup; index.css shows the one index.html stamped on <html>. Until a
- * /demo page exists, "Explore live demo" scrolls to the card and opens its
- * first question, as the handoff says. The control arm's "Open the full demo"
- * card link is left out until then, so the card header reads "Live, on sample
- * data" in both arms (agreed with the user, 7 Dec 2026).
+ * Buttons: the handoff's control arm only, "Start free trial" and "Chat with
+ * Founder". The hero_cta A/B test and its "Explore live demo" arm were
+ * dropped (user, 7 Dec 2026). The card's "Open the full demo" link waits for
+ * a /demo page, so the card header reads "Live, on sample data".
  *
  * Changes from the handoff, agreed with the user: the subhead names agencies
  * and service firms (the homepage title's audience, 6 Dec 2026) rather than
  * "small businesses and finance teams"; the page title stays as it is; Start
- * free trial opens the same signup dialog the navbar used to; the control
- * arm's second button reads "Chat with Founder" and books the intro call;
+ * free trial opens the same signup dialog the navbar used to; the second
+ * button reads "Chat with Founder" and books the intro call;
  * the "Works with" logos stay in the proof strip below (TrustBar) rather
  * than the hero; and the hero is set one step smaller than the handoff
  * (H1 54px, card 920px), as if zoomed out (user, 7 Dec 2026).
  */
 const Hero = () => {
   const [sel, setSel] = useState<DemoSelection>({ q: null, w: null });
-  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    track(EVENTS.HERO_VIEW, { arm: currentHeroArm() });
+    track(EVENTS.HERO_VIEW);
   }, []);
 
   // Pressing a selected question clears it; a week clears the question and
@@ -81,20 +76,13 @@ const Hero = () => {
   const onQuestion = (q: Question, source = "chip") => {
     const next = sel.q === q && source === "chip" ? null : q;
     setSel({ q: next, w: null });
-    if (next) track(EVENTS.HERO_DEMO_QUESTION, { question: q, source, arm: currentHeroArm() });
+    if (next) track(EVENTS.HERO_DEMO_QUESTION, { question: q, source });
   };
 
   const onWeek = (w: number) => {
     const next = sel.w === w ? null : w;
     setSel({ q: null, w: next });
-    if (next != null) track(EVENTS.HERO_DEMO_WEEK, { week: weekLabel(new Date(), w), index: w, arm: currentHeroArm() });
-  };
-
-  const exploreDemo = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    cardRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    onQuestion("tight", "explore_button");
+    if (next != null) track(EVENTS.HERO_DEMO_WEEK, { week: weekLabel(new Date(), w), index: w });
   };
 
   return (
@@ -116,39 +104,23 @@ const Hero = () => {
           {SUBHEAD}
         </p>
 
-        {/* Arm "demo" (51a/51b). */}
-        <div className="hero-arm-demo contents">
-          <div className={buttonRow}>
-            <a href="#hero-demo" className={primary} onClick={exploreDemo}>
-              Explore live demo
-              <Arrow />
-            </a>
-            <StartTrial className={secondary} />
-          </div>
-          <p className={caption}>No signup required for the demo.</p>
+        <div className={buttonRow}>
+          <StartTrial className={primary} />
+          <a
+            href={TALK_TO_US_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={secondary}
+            onClick={() => {
+              track(EVENTS.HERO_TALK_CLICK);
+              trackCtaClick("hero", { destination: "talk" });
+            }}
+          >
+            Chat with Founder
+            <Arrow />
+          </a>
         </div>
-
-        {/* Arm "control" (51c). */}
-        <div className="hero-arm-control contents">
-          <div className={buttonRow}>
-            <StartTrial className={primary} />
-            <a
-              href={TALK_TO_US_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={secondary}
-              onClick={() => {
-                const arm = currentHeroArm();
-                track(EVENTS.HERO_TALK_CLICK, { arm });
-                trackCtaClick("hero", { destination: "talk", arm });
-              }}
-            >
-              Chat with Founder
-              <Arrow />
-            </a>
-          </div>
-          <p className={caption}>14 days free, cancel anytime.</p>
-        </div>
+        <p className={caption}>14 days free, cancel anytime.</p>
 
         {/* Trust line. Only claims already published on the site:
             "Encrypted, US-hosted" (proof strip, Security) and "Credentials
@@ -175,7 +147,7 @@ const Hero = () => {
 
         </div>
 
-        <HeroDemoCard ref={cardRef} sel={sel} onQuestion={(q) => onQuestion(q)} onWeek={onWeek} />
+        <HeroDemoCard sel={sel} onQuestion={(q) => onQuestion(q)} onWeek={onWeek} />
       </div>
     </section>
   );

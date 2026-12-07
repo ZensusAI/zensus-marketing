@@ -29,13 +29,6 @@
          mode, so without it the preload would not match the @font-face request. -->
     <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Homepage hero A/B test, hero_cta (src/lib/hero-arm.ts). Runs before
-         first paint so the right buttons show with no flash: reuse the
-         visitor's arm from the first-party cookie, or pick one 50/50 and keep
-         it 180 days, then stamp it on <html>. ?hero_cta= forces an arm. Skipped
-         during the prerender crawl, so the built HTML carries no arm. -->
-    <script>(function(){if(window.__PRERENDER__)return;try{var q=/[?&]hero_cta=(demo|control)\b/.exec(location.search),c=/(?:^|; )hero_cta=(demo|control)/.exec(document.cookie),a=q?q[1]:c?c[1]:(Math.random()<0.5?"demo":"control");if(!c||c[1]!==a)document.cookie="hero_cta="+a+"; path=/; max-age=15552000; samesite=lax; secure";document.documentElement.setAttribute("data-hero-cta",a)}catch(e){}})();</script>
-
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
