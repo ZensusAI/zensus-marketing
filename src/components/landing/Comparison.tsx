@@ -31,9 +31,9 @@ import { PinnedSection } from "./PinnedSection";
  * - Every mark has words, for screen readers and crawlers alike; the symbols
  *   are aria-hidden.
  * - The notes date the comparison. Re-verify vendor pages quarterly (last
- *   review: 21 September 2026; next review: December 2026) or when a
- *   competitor ships changes, and update "September 2026" in the notes.
- * Per-cell source notes live in docs/comparison-substantiation-2026-09-21.md.
+ *   review: 7 December 2026; next review: March 2027) or when a
+ *   competitor ships changes, and update "December 2026" in the notes.
+ * Per-cell source notes live in docs/comparison-substantiation-2026-12-07.md.
  * Update that file with every change to ROWS.
  */
 
@@ -72,15 +72,15 @@ const ROWS: Row[] = [
 ];
 
 const NOTES: Record<string, string> = {
-  "*": "* Not found on the vendor's public pages as of September 2026.",
+  "*": "* Not found on the vendor's public pages as of December 2026.",
   "†": "† Through an external AI assistant (Claude, ChatGPT, Copilot, or Gemini), not built in.",
   "‡": "‡ Stated on the vendor's own pages: Float does not connect directly to banks (bank data arrives through the accounting platform), and Cash Flow Frog has no CRM connection (deals can arrive through Zapier).",
-  "§": "§ Forecastr lists CRM integrations on its $10,000/year Growth plan, and a built-in AI chatbot whose scope its public pages do not describe.",
+  "§": "§ Forecastr lists CRM integrations starting from its Essentials plan ($5,000/year), and a built-in AI chatbot whose scope its public pages do not describe.",
 };
 const NOTE_ORDER = ["*", "†", "‡", "§"];
 const NOTE_ID: Record<string, string> = { "*": "compare-note-1", "†": "compare-note-2", "‡": "compare-note-3", "§": "compare-note-4" };
 const TRADEMARKS =
-  "Based on publicly available vendor pages, September 2026. Float, Cash Flow Frog, and Forecastr are trademarks of their respective owners; Zensus is not affiliated with or endorsed by them.";
+  "Based on publicly available vendor pages, December 2026. Float, Cash Flow Frog, and Forecastr are trademarks of their respective owners; Zensus is not affiliated with or endorsed by them.";
 
 // The handoff links Float and Cash Flow Frog; Pulse and Float alternatives stay
 // because the homepage must keep linking to them (internal-links.test.ts).
