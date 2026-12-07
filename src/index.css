@@ -439,6 +439,15 @@
   to { clip-path: inset(-20px 0 -20px 0); }
 }
 
+/* Hero v4 A/B test (hero_cta). The inline script in index.html stamps the
+   visitor's arm on <html> before first paint; both arms are in the markup and
+   only the stamped one shows, so there is no flash. No stamp (the prerender
+   crawl, or scripts off) shows the demo arm. */
+html[data-hero-cta="control"] .hero-arm-demo,
+html:not([data-hero-cta="control"]) .hero-arm-control {
+  display: none !important;
+}
+
 /* Hero v4 background: the mesh, flattened onto cream, as AVIF with a WebP
    fallback. The mask clears it behind the copy and brings it in toward the
    edges. 800px wide and 640px tall on phones, 1920px and 800px above 760px. */

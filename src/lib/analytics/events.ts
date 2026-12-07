@@ -97,8 +97,8 @@ export const EVENTS = {
   ABOUT_PRICING_CLICK: "about_pricing_click",
   ABOUT_LINKEDIN_CLICK: "about_linkedin_click",
 
-  // Homepage hero v4 (handoff 25-hero-v4, 7 Dec 2026). Engaged = any
-  // hero_demo_* event or a button click.
+  // Homepage hero v4 (handoff 25-hero-v4, 7 Dec 2026), every one tagged with
+  // the hero_cta test arm. Engaged = any hero_demo_* event or a button click.
   HERO_VIEW: "hero_view",
   HERO_DEMO_QUESTION: "hero_demo_question",
   HERO_DEMO_WEEK: "hero_demo_week",
