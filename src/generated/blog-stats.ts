@@ -2,7 +2,7 @@
 // Regenerate with: node scripts/generate-blog-stats.mjs
 export const blogStats: Record<string, { wordCount: number; images: string[]; thumbnail?: { width: number; height: number } }> = {
   "27-pay-periods-2026-2027": {
-    "wordCount": 2787,
+    "wordCount": 2803,
     "images": [
       "https://zensus.finance/blog/27-pay-periods-2026-2027/27-pay-dates-in-2026-biweekly-fridays.webp",
       "https://zensus.finance/blog/27-pay-periods-2026-2027/27-pay-dates-in-2027-biweekly-fridays.webp"
@@ -164,7 +164,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-forecasting": {
-    "wordCount": 2338,
+    "wordCount": 2352,
     "images": [
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-hero.webp",
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-employer-tax-chart.webp"
@@ -175,7 +175,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-tax-deadlines-2027": {
-    "wordCount": 2156,
+    "wordCount": 2168,
     "images": [
       "https://zensus.finance/blog/payroll-tax-deadlines-2027/payroll-tax-deadlines-2027-hero.webp",
       "https://zensus.finance/blog/payroll-tax-deadlines-2027/payroll-tax-deadlines-2027-cash.webp"
@@ -266,7 +266,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "year-end-payroll-checklist": {
-    "wordCount": 1571,
+    "wordCount": 1630,
     "images": [
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-hero.webp",
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-w2.webp"
