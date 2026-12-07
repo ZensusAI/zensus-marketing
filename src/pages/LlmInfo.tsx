@@ -294,6 +294,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/year-end-payroll-checklist" className={linkCls}>
+                Year-end payroll checklist 2026: what to do before your last payroll and what's due in 2027
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/business-cash-reserves" className={linkCls}>
                 How much cash reserves should a business have?
               </Link>

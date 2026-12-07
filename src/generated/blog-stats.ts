@@ -265,6 +265,17 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 893
     }
   },
+  "year-end-payroll-checklist": {
+    "wordCount": 1571,
+    "images": [
+      "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-hero.webp",
+      "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-w2.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
   "zero-cash-date-for-founders": {
     "wordCount": 2607,
     "images": [

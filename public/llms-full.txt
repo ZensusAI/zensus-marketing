@@ -391,6 +391,18 @@ Every federal payroll tax deposit and filing date for 2027, which deposit schedu
 - Worked example (8 people, $940,000 a year, paid every other Friday): the Jan 8, 2027 payroll costs $40,104.39 and leaves the bank as $27,965.00 net pay on Jan 8, a $10,954.62 federal deposit on Jan 13, $976.15 of state unemployment in late April and $208.62 of FUTA on Jan 31, 2028.
 - Zensus shows payroll and its tax payments on the dates they leave the bank, in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
 
+### Year-End Payroll Checklist 2026: What to Do Before Your Last Payroll and What's Due in 2027
+https://zensus.finance/blog/year-end-payroll-checklist
+
+What employers should check before their last 2026 payroll, the federal filing deadlines from January to March 2027, and the cash those weeks need. Key facts from the guide:
+
+- Wages count in the year they're paid, not earned. Christmas Day (Fri, Dec 25, 2026) and New Year's Day (Fri, Jan 1, 2027) are bank holidays, so Friday paydays on those dates are usually paid on Thu, Dec 24 and Thu, Dec 31, and both go on the 2026 W-2.
+- Before the last 2026 payroll: add year-end bonuses and taxable fringe benefits, check every employee's legal name, Social Security number and address, and reconcile year-to-date wages and taxes against the 2026 Form 941s.
+- A $5,000 bonus costs the employer $5,382.50 with 7.65% Social Security and Medicare, or $5,072.50 for an employee already past the Social Security wage base.
+- 2027 deadlines: Fri, Jan 15 December deposit for monthly depositors; Mon, Feb 1 Forms W-2, W-3, 1099-NEC, Q4 Form 941 and Form 940 (Jan 31, 2027 is a Sunday); Wed, Feb 10 if every deposit was on time; Feb 15 new Form W-4 from employees claiming exempt; Tue, Mar 2 Form 1095-C to employees; Wed, Mar 31 Forms 1094-C and 1095-C e-filed with the IRS.
+- For 2027, update the Social Security wage base to $192,300 (from $184,500), load the new state unemployment rate and check minimum wage changes. California's 2026 FUTA rate is 2.1%, adding up to $105 per employee to Form 940.
+- January is often the tightest month for payroll cash: payroll taxes reset, year-end balances come due Feb 1, and bonuses and renewals land in the same weeks. Zensus shows payroll on its pay dates next to expected invoices in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
+
 ### How Much Cash Reserves Should a Business Have? Set a Cash Floor That Fits
 https://zensus.finance/blog/business-cash-reserves
 
