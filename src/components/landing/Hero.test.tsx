@@ -45,7 +45,7 @@ describe("homepage hero (handoff 25-hero-v4)", () => {
     expect(text(demo)).toContain("Start free trial");
     expect(demo).toContain('href="#hero-demo"');
     expect(text(control)).toContain("Start free trial");
-    expect(text(control)).toContain("Talk to us");
+    expect(text(control)).toContain("Chat with Founder");
     expect(control).toContain(`href="${TALK_TO_US_URL}"`);
   });
 
@@ -56,9 +56,10 @@ describe("homepage hero (handoff 25-hero-v4)", () => {
     expect(t.toLowerCase()).not.toContain("read-only");
   });
 
-  it("links every integration it names", () => {
-    const markup = render();
-    for (const p of ["plaid", "quickbooks", "hubspot", "slack"]) expect(markup).toContain(`href="/integrations/${p}"`);
+  // The "Works with" logos live in the proof strip below (TrustBar), which
+  // internal-links.test.ts checks for the integration links.
+  it("leaves the integration logos to the proof strip", () => {
+    expect(render()).not.toContain("Works with");
   });
 });
 

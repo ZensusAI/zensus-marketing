@@ -216,14 +216,14 @@ export const HeroDemoCard = forwardRef<
   const [today] = useState(() => new Date());
 
   return (
-    <div ref={ref} id="hero-demo" className="mx-auto mt-6 w-full max-w-[1040px] scroll-mt-24 [filter:drop-shadow(0_-14px_34px_rgba(15,28,22,.26))] min-[760px]:mt-[22px]">
+    <div ref={ref} id="hero-demo" className="mx-auto mt-6 w-full max-w-[920px] scroll-mt-24 [filter:drop-shadow(0_-14px_34px_rgba(15,28,22,.26))] min-[760px]:mt-[22px]">
       <Squircle
         radius={{ base: 16, wide: 20 }}
         ring="#2E4237"
         role="group"
         aria-label="Interactive sample cash flow forecast"
         data-hero-chart=""
-        className={`flex h-[384px] flex-col overflow-hidden bg-[#0F1C16] text-left min-[760px]:h-[400px] ${intro ? "hero-intro" : ""}`}
+        className={`flex h-[384px] flex-col overflow-hidden bg-[#0F1C16] text-left min-[760px]:h-[352px] ${intro ? "hero-intro" : ""}`}
       >
         <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#1F3329] px-3.5 min-[760px]:h-[52px] min-[760px]:px-5">
           <div className="flex items-center gap-2.5">
@@ -243,7 +243,7 @@ export const HeroDemoCard = forwardRef<
                 type="button"
                 aria-pressed={on}
                 onClick={() => onQuestion(key)}
-                className={`h-11 shrink-0 whitespace-nowrap rounded-full border px-[15px] text-[13px] font-semibold transition-colors min-[760px]:h-10 ${focusGreen} ${
+                className={`h-11 shrink-0 whitespace-nowrap rounded-full border px-[15px] text-[13px] font-semibold transition-colors min-[760px]:h-9 ${focusGreen} ${
                   on ? "border-[#22C573] bg-[#22C573] text-[#0F1C16]" : "border-[#2E4237] bg-transparent text-[#C9D6CF] hover:border-[#3A8A60]"
                 }`}
               >
