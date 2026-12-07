@@ -101,7 +101,13 @@ const Hero = () => {
     <section id="hero" className="relative overflow-hidden bg-background">
       <div aria-hidden style={meshStyle} className="hero-mesh pointer-events-none absolute inset-x-0 top-0 bg-cover bg-center bg-no-repeat opacity-90" />
 
-      <div className="relative mx-auto flex max-w-[1280px] flex-col items-center px-5 pb-10 pt-[88px] text-center min-[760px]:px-16 min-[760px]:pb-12 min-[760px]:pt-[92px]">
+      <div className="relative mx-auto flex max-w-[1280px] flex-col items-center px-5 pb-10 pt-[88px] text-center min-[760px]:px-16 min-[760px]:pb-12 min-[760px]:pt-16">
+        {/* From 760px the copy is centred in the first screen, leaving room
+            for the top half of the demo card (176px of its 352px) above the
+            fold: 100svh less the 64px navbar, the card's 22px margin and
+            176px. Clamped so short and very tall windows stay sensible
+            (user, 7 Dec 2026). */}
+        <div className="flex w-full flex-col items-center min-[760px]:min-h-[clamp(440px,calc(100svh-262px),760px)] min-[760px]:justify-center min-[760px]:py-8">
         <h1 className="m-0 flex max-w-[780px] flex-col text-balance text-[36px] font-bold leading-[1.05] tracking-[-0.035em] text-foreground min-[760px]:text-[46px] min-[1024px]:text-[54px]">
           <span>{H1_LINES[0]}</span> <span className="text-[#0E5C3A]">{H1_LINES[1]}</span>
         </h1>
@@ -165,6 +171,8 @@ const Hero = () => {
               Credentials stay with Plaid and Intuit
             </li>
           </ul>
+        </div>
+
         </div>
 
         <HeroDemoCard ref={cardRef} sel={sel} onQuestion={(q) => onQuestion(q)} onWeek={onWeek} />
