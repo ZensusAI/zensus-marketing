@@ -272,6 +272,12 @@ export function capturePageview(url: string): void {
 
 /** Fire a named event with optional properties. Buffers until the SDK loads. */
 export function track(event: EventName, props?: Record<string, unknown>): void {
+  // Tag every event with the visitor's homepage hero_cta arm (stamped on
+  // <html> by index.html, see lib/hero-arm.ts), so the signup dialog's
+  // continue clicks and the navbar's clicks can be split by arm too, not only
+  // the hero's own events.
+  const heroCta = typeof document !== "undefined" ? document.documentElement.dataset.heroCta : undefined;
+  if (heroCta) props = { hero_cta: heroCta, ...props };
   if (ph) {
     ph.capture(event, props);
     return;

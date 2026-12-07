@@ -152,6 +152,24 @@ describe("marketing analytics helpers", () => {
     });
   });
 
+  it("tags every event with the visitor's hero_cta arm when one is stamped", async () => {
+    const { posthog, events } = await loadFresh();
+    events.grantCapturing();
+    await events.initAnalytics();
+    vi.mocked(posthog.capture).mockClear();
+    vi.stubGlobal("document", { documentElement: { dataset: { heroCta: "control" } } });
+    try {
+      events.trackCtaClick("signup_modal", { destination: "trial" });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(posthog.capture).toHaveBeenCalledWith("marketing_cta_clicked", {
+      hero_cta: "control",
+      location: "signup_modal",
+      destination: "trial",
+    });
+  });
+
   it("opting out drops buffered intent and opts out on load", async () => {
     const { posthog, events } = await loadFresh();
     events.capturePageview("https://zensus.app/");
