@@ -96,6 +96,14 @@ export const EVENTS = {
   // About page (handoff 24, 17 Nov 2026), same PostHog route as the above.
   ABOUT_PRICING_CLICK: "about_pricing_click",
   ABOUT_LINKEDIN_CLICK: "about_linkedin_click",
+
+  // Homepage hero v4 (handoff 25-hero-v4, 7 Dec 2026), every one tagged with
+  // the hero_cta test arm. Engaged = any hero_demo_* event or a button click.
+  HERO_VIEW: "hero_view",
+  HERO_DEMO_QUESTION: "hero_demo_question",
+  HERO_DEMO_WEEK: "hero_demo_week",
+  HERO_START_CLICK: "hero_start_click",
+  HERO_TALK_CLICK: "hero_talk_click",
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
@@ -279,14 +287,3 @@ export function trackCtaClick(
   track(EVENTS.CTA_CLICKED, { location, ...props });
 }
 
-/**
- * Record the hero email signup, the homepage's primary conversion. Until 21
- * Oct 2026 the hero opened the signup modal instead, recorded with action
- * "open_signup_modal"; funnels spanning that date need both actions.
- */
-export function trackHeroEmailSubmit(): void {
-  trackCtaClick("hero", {
-    destination: "trial",
-    action: "email_submit",
-  });
-}
