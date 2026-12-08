@@ -1,14 +1,17 @@
 export const meta = {
   title: 'How to Build a 13-Week Cash Flow Forecast in Excel (Free Template)',
-  seoTitle: '13-Week Cash Flow Forecast in Excel: Step by Step | Zensus',
+  seoTitle: '13-Week Cash Flow Forecast in Excel (Free Template)',
+  metaDescription:
+    'Build a 13-week cash flow forecast in Excel: the layout, the formulas, a summary block that finds your lowest week, and a free template.',
   description:
     'Build a 13-week cash flow forecast in Excel in eight steps: the layout, the six formulas, a worked example, and a free template with the formulas in place.',
   date: '2026-10-05',
-  dateModified: '2026-10-28',
+  dateModified: '2026-12-08',
   category: 'Guide',
   readTime: '16 min read',
   slug: 'how-to-build-a-13-week-cash-flow-forecast-in-excel',
   author: 'ajin',
+  updatedBy: 'john',
   topic: '13-week-forecasting',
   tags: ['Cash Flow', '13-Week Forecast', 'Guides'],
   thumbnail:
@@ -50,21 +53,25 @@ export const meta = {
       answer:
         "Yes, the Zensus template works in both. I've tested it in Sheets, though some date formats display a little differently.",
     },
+    {
+      question: 'How do I find the lowest week in a 13-week cash flow forecast?',
+      answer:
+        'Use =MIN() on the closing cash row to get the lowest balance, and =INDEX(...,MATCH(...)) on the week labels to see which week it falls in. A COUNTIF on the status row tells you how many weeks fall below your cash floor.',
+    },
   ],
 };
 
 import { BlogCallout } from '@/components/blog/BlogCallout';
+import { BlogFigure } from '@/components/blog/BlogFigure';
 import { BlogTable } from '@/components/blog/BlogTable';
 
-<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Look, I get it. When you first hear "13-week cash flow forecast," your brain probably just thinks: <em>spreadsheet hell</em>.</p>
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">A 13-week cash flow forecast is a spreadsheet that shows your bank balance week by week for the next quarter. You enter the cash you have today, the weeks you expect customers to pay and the weeks your bills are due, and Excel shows each week's closing balance. The point is to spot the week cash gets too low while there's still time to do something about it.</p>
 
-<p>If you're new to the concept, start with our guide to <a href="/blog/what-is-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">what cash flow forecasting is</a> before building your first 13-week model.</p>
+<p>If you're new to the idea, start with our guide to <a href="/blog/what-is-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">what cash flow forecasting is</a>. If you'd rather start from a finished sheet, <a href="/tools/13-week-cash-flow-template" className="font-medium text-primary underline-offset-4 hover:underline">download the free 13-week template</a>: no email needed, with the formulas and a cash floor check built in.</p>
 
-<p>We all have been there.</p>
+## Quick Answer
 
-<p>Here's the honest version: <strong>A 13-week cash flow forecast is a simple spreadsheet that tells you when your cash will run out.</strong> You enter what's in your bank today, when you expect customers to pay, when bills are due, and you get a week-by-week picture of your cash position. The end result? You'll know before it's too late if you're going to <a href="/blog/will-i-make-payroll" className="font-medium text-primary underline-offset-4 hover:underline">miss payroll</a>.</p>
-
-<p>And hey, if you'd rather skip the lesson and just jump in, <a href="/tools/13-week-cash-flow-template" className="font-medium text-primary underline-offset-4 hover:underline">download the free template</a> right now. No email needed. It's got all the formulas and a cash floor check built in.</p>
+<p>Set up 13 weekly columns with real start dates. Type your current bank balance into Week 1's opening cell, enter each receipt and payment in the week the cash actually moves, and use <code className="rounded bg-muted px-1.5 py-0.5 text-sm">=Opening + Cash in − Cash out</code> for each week's closing balance. Link each week's opening balance to the previous week's closing. Then add a cash floor and a summary block (<code className="rounded bg-muted px-1.5 py-0.5 text-sm">=MIN</code> of the closing row, plus a count of weeks below the floor) so the riskiest week shows up in one cell.</p>
 
 ## What Does a Finished Cash Flow Spreadsheet Look Like?
 
@@ -85,6 +92,8 @@ import { BlogTable } from '@/components/blog/BlogTable';
     ['21', 'Closing cash balance'],
     ['23', 'Your minimum cash buffer'],
     ['24', 'Status (OK or "BELOW FLOOR")'],
+    ['25', 'Headroom (closing cash minus the floor)'],
+    ['27–30', 'Summary block: lowest balance, lowest week, weeks below floor, largest shortfall'],
   ]}
   nowrap={[0]}
 />
@@ -95,9 +104,9 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>Each week's closing balance becomes the next week's opening balance. That's the chain that makes this actually useful.</p>
 
-<p>This isn't your P&L statement, remember? A P&L shows revenue when you earn it (accrual accounting). This forecast shows cash when it actually hits your bank. That difference can be the difference between making payroll and paying out of thin air.</p>
+<p>This isn't your P&L statement, remember? A P&L shows revenue when you earn it (accrual accounting). This forecast shows cash when it actually hits your bank. That difference can decide whether you make payroll.</p>
 
-<p><strong>Example:</strong> You might record $80k in revenue but only collect $35k from customers. Still gotta pay the team that Tuesday, even if that payment doesn't hit the bank until Friday.</p>
+<p><strong>Example:</strong> you might book $80k of revenue in a month but collect only $35k of it. Payroll still goes out on payday, whether or not the rest has arrived.</p>
 
 <p>That timing mismatch? The 13-week forecast makes it visible.</p>
 
@@ -154,6 +163,12 @@ import { BlogTable } from '@/components/blog/BlogTable';
 <p>Across B4 to N4, enter Week 1 through Week 13.</p>
 
 <p>In B5, type the Monday when your forecast starts.</p>
+
+<p>Or let Excel work it out. This formula always returns the Monday of the current week:</p>
+
+<p><code className="rounded bg-muted px-1.5 py-0.5 text-sm">=TODAY()-WEEKDAY(TODAY(),3)</code></p>
+
+<p>(Use it for a live forecast. For one you'll keep and compare later, type the date so it doesn't change.)</p>
 
 <p>Then in C5, enter this:</p>
 
@@ -234,6 +249,8 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p><strong>If you pay biweekly:</strong> Enter each payroll amount only in the weeks it actually hits. A $28k <a href="/blog/27-pay-periods-2026-2027" className="font-medium text-primary underline-offset-4 hover:underline">biweekly payroll</a> might hit in Weeks 1 and 3, leaving Weeks 2, 4, 6... with no payroll line. That's <em>the point</em>: the forecast should show you where the big cash holes are.</p>
 
+<p>Some months have three biweekly paydays instead of two. The free <a href="/tools/payroll-calendar" className="font-medium text-primary underline-offset-4 hover:underline">payroll calendar</a> shows which ones for your schedule.</p>
+
 <p><strong>Don't do this:</strong> Don't divide monthly payroll by four and enter it every week. That smooths the bumps and gives you false security.</p>
 
 <p>Watch out for one-time payments too: annual software renewals, insurance premiums, tax payments. A single year-end payment can create a cash hole in the 13-week window.</p>
@@ -307,6 +324,12 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p><em>Note:</em> The dollar signs in $B$23 are important. They lock that cell reference so the formula stays consistent when you copy it across.</p>
 
+<p>Add one more row underneath. In B25, type:</p>
+
+<p><code className="rounded bg-muted px-1.5 py-0.5 text-sm">=B21-$B$23</code></p>
+
+<p>and drag it across to N25. This is your <strong>headroom</strong>: how far above (or below) the floor each week closes. A negative number is the size of the gap you need to close that week.</p>
+
 <p>This is a warning based on <em>your policy</em>, not a mathematical certainty that you're insolvent. A negative projected balance is the more serious red flag.</p>
 
 ### Step 8: Be realistic about dates
@@ -352,6 +375,44 @@ import { BlogTable } from '@/components/blog/BlogTable';
 <p>Paste these in, link them together, and you're done. I've tested this in both Excel and Google Sheets.</p>
 
 <p>Need a reference? Microsoft's docs on <a href="https://support.microsoft.com/en-us/excel/functions/sum-function" className="font-medium text-primary underline-offset-4 hover:underline">SUM</a>, <a href="https://support.microsoft.com/en-us/excel/functions/if-function" className="font-medium text-primary underline-offset-4 hover:underline">IF</a>, and <a href="https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references" className="font-medium text-primary underline-offset-4 hover:underline">absolute vs. relative references</a> are solid.</p>
+
+## Find Your Lowest Week in One Cell
+
+<p>Thirteen columns are a lot to scan, and the number that matters most is the lowest one. Add a small summary block below the forecast so the riskiest week shows up on its own.</p>
+
+<BlogTable
+  caption="A four-cell summary block under the forecast that finds the lowest week, counts weeks below the floor, and sizes the shortfall."
+  columns={['Cell', 'Label', 'Formula', 'What it shows']}
+  rows={[
+    ['B27', 'Lowest closing cash', <code>=MIN(B21:N21)</code>, 'The lowest balance in the next 13 weeks'],
+    ['B28', 'Lowest week', <code>=INDEX(B4:N4,MATCH(B27,B21:N21,0))</code>, 'Which week that is'],
+    ['B29', 'Weeks below floor', <code>{'=COUNTIF(B24:N24,"BELOW FLOOR")'}</code>, 'How many weeks need action'],
+    ['B30', 'Largest shortfall', <code>=MAX(0,$B$23-B27)</code>, "How much cash you'd need to stay above the floor"],
+  ]}
+  nowrap={[0]}
+/>
+
+<p>For the worked example below, the summary block shows a lowest balance of $15,500 in Week 11, two weeks below the floor, and a $9,500 largest shortfall: everything you need to know without reading the grid.</p>
+
+<BlogFigure
+  src="/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-excel-summary.webp"
+  width={1600}
+  height={900}
+  alt="13-week forecast summary block showing lowest closing cash $15,500 in Week 11, 2 weeks below the $25,000 floor and a $9,500 largest shortfall, above a headroom chart where Weeks 7 and 11 fall below the floor"
+/>
+
+### Turn the bad weeks red
+
+<p>To make below-floor weeks stand out:</p>
+
+<ol>
+  <li>Select the closing cash row, B21:N21.</li>
+  <li>Go to <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>.</li>
+  <li>Choose <strong>Use a formula to determine which cells to format</strong> and enter <code>{'=B21<$B$23'}</code>.</li>
+  <li>Click <strong>Format</strong>, pick a red fill, and click <strong>OK</strong>.</li>
+</ol>
+
+<p>In Google Sheets it's <strong>Format &gt; Conditional formatting</strong>, then <strong>Custom formula is</strong> with the same formula.</p>
 
 ## Worked Example: A Quarter That Looks Fine, Has Two Bad Weeks
 
@@ -481,6 +542,20 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>You might need both.</p>
 
+## Optional: Start From a List of Transactions
+
+<p>Typing amounts into the right week works for a handful of items. Once you have dozens of invoices and bills, it's easier to keep one list of dated transactions and let Excel put each one in the right week.</p>
+
+<ol>
+  <li>Add a second sheet called <strong>Transactions</strong> with three columns: <strong>Date</strong> (A), <strong>Line item</strong> (B) and <strong>Amount</strong> (C). Use the same line item names as column A of your forecast, such as "Payroll" or "Customer collections", and enter amounts as positive numbers.</li>
+  <li>In the forecast, replace the typed number in B8 with:<br /><code className="rounded bg-muted px-1.5 py-0.5 text-sm" style={{ overflowWrap: 'anywhere', fontVariantLigatures: 'none' }}>{'=SUMIFS(Transactions!$C:$C,Transactions!$B:$B,$A8,Transactions!$A:$A,">="&B$5,Transactions!$A:$A,"<"&B$5+7)'}</code></li>
+  <li>Copy it across to column N and down every cash in and cash out row (8–10 and 13–18).</li>
+</ol>
+
+<p>Each cell now adds up every transaction for that line item dated within that week. When a customer payment moves, change its date on the Transactions sheet and the forecast moves it for you. The dollar signs matter here too: <code>$A8</code> keeps the line item column fixed and <code>B$5</code> keeps the date row fixed as you copy.</p>
+
+<p>The line item names have to match exactly. "Payroll" and "Payroll " (with a trailing space) are different to Excel.</p>
+
 ## How to Update the Forecast Every Monday
 
 <p>A forecast shouldn't live in a folder somewhere from October. It should be a living document.</p>
@@ -591,6 +666,7 @@ import { BlogTable } from '@/components/blog/BlogTable';
   <li><strong>Overwriting calculated cells.</strong> Typing a number over a formula breaks the chain. Protect your formula ranges.</li>
   <li><strong>Ignoring intraweek timing.</strong> Week 13 ends with $50k but a $40k payroll is due Tuesday. Are you really safe?</li>
   <li><strong>Not updating.</strong> A forecast from last month that you've never touched is a paperweight.</li>
+  <li><strong>Forgetting January's payroll taxes.</strong> Social Security and unemployment taxes restart on January 1, so the first payrolls of the year cost more than December's. If your 13 weeks cross the new year, see our <a href="/blog/year-end-payroll-checklist" className="font-medium text-primary underline-offset-4 hover:underline">year-end payroll checklist</a>.</li>
 </ol>
 
 ## Excel vs. Automated Forecasting Tools
@@ -609,11 +685,11 @@ import { BlogTable } from '@/components/blog/BlogTable';
 <p><strong>Automated tools like <a href="/#features" className="font-medium text-primary underline-offset-4 hover:underline">Zensus</a> handle:</strong></p>
 
 <ul>
-  <li><a href="/integrations/plaid" className="font-medium text-primary underline-offset-4 hover:underline">Bank feed syncing</a> (actuals post automatically)</li>
-  <li><a href="/quickbooks-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">Invoice-to-cash tracking</a> from your accounting system</li>
-  <li>Payroll detected from recurring bank debits and placed on its actual pay dates</li>
-  <li>Monthly, weekly, daily, and 13-week views, plus what-if scenarios</li>
-  <li><a href="/integrations/slack" className="font-medium text-primary underline-offset-4 hover:underline">Slack alerts</a> when your 30-day projection drops below your floor</li>
+  <li>Bank balances and transactions synced from your bank through <a href="/integrations/plaid" className="font-medium text-primary underline-offset-4 hover:underline">Plaid</a></li>
+  <li>Open invoices from <a href="/quickbooks-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">QuickBooks</a> placed on their due dates, with overdue invoices moved two weeks out</li>
+  <li>Monthly, weekly, daily and 13-week views</li>
+  <li>What-if scenarios for a new hire, a lost customer or a change in revenue</li>
+  <li>A <a href="/integrations/slack" className="font-medium text-primary underline-offset-4 hover:underline">Slack alert</a> when your 30-day projection drops below your floor</li>
 </ul>
 
 <p><strong>Here's my take:</strong> Start with Excel and the free template. Get comfortable with the mechanics. Once your volume of transactions grows and manual reconciliation becomes a drag, that's when you consider a connected platform.</p>
@@ -642,5 +718,5 @@ import { BlogTable } from '@/components/blog/BlogTable';
 <p>Or <a href="/" className="font-medium text-primary underline-offset-4 hover:underline">explore Zensus</a> to see how connected financial data can help you forecast with confidence.</p>
 
 <BlogCallout title="From Spreadsheet to Connected Forecast">
-Zensus builds your cash forecast from your bank, QuickBooks, and HubSpot invoices and subscriptions, with monthly, weekly, daily, and 13-week views, and sends a Slack alert when the 30-day projection drops below your floor. [Talk to us](https://calendly.com/hello-zensus/introcall) or explore [pricing](/pricing).
+Zensus builds your cash forecast from your bank, QuickBooks and HubSpot, with monthly, weekly, daily, and 13-week views, and sends a Slack alert when the 30-day projection drops below your floor. [Talk to us](https://calendly.com/hello-zensus/introcall) or explore [pricing](/pricing).
 </BlogCallout>
