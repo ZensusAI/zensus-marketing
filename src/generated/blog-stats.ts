@@ -121,9 +121,10 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "how-to-build-a-13-week-cash-flow-forecast-in-excel": {
-    "wordCount": 3036,
+    "wordCount": 3646,
     "images": [
-      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp"
+      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp",
+      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-excel-summary.webp"
     ],
     "thumbnail": {
       "width": 1600,

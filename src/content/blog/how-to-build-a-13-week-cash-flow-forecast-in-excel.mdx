@@ -8,7 +8,7 @@ export const meta = {
   date: '2026-10-05',
   dateModified: '2026-12-08',
   category: 'Guide',
-  readTime: '16 min read',
+  readTime: '19 min read',
   slug: 'how-to-build-a-13-week-cash-flow-forecast-in-excel',
   author: 'ajin',
   updatedBy: 'john',
@@ -65,7 +65,7 @@ import { BlogCallout } from '@/components/blog/BlogCallout';
 import { BlogFigure } from '@/components/blog/BlogFigure';
 import { BlogTable } from '@/components/blog/BlogTable';
 
-<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">A 13-week cash flow forecast is a spreadsheet that shows your bank balance week by week for the next quarter. You enter the cash you have today, the weeks you expect customers to pay and the weeks your bills are due, and Excel shows each week's closing balance. The point is to spot the week cash gets too low while there's still time to do something about it.</p>
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">A 13-week cash flow forecast is a spreadsheet that shows your bank balance week by week for the next quarter. You enter the cash you have today, the weeks you expect customers to pay and the weeks your bills are due, and Excel shows each week's closing balance. The point is to spot the week cash gets too low while there's still time to do something about it. If payroll is the worry, our <a href="/blog/will-i-make-payroll" className="font-medium text-primary underline-offset-4 hover:underline">Will I make payroll?</a> guide checks each pay date against your cash.</p>
 
 <p>If you're new to the idea, start with our guide to <a href="/blog/what-is-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">what cash flow forecasting is</a>. If you'd rather start from a finished sheet, <a href="/tools/13-week-cash-flow-template" className="font-medium text-primary underline-offset-4 hover:underline">download the free 13-week template</a>: no email needed, with the formulas and a cash floor check built in.</p>
 
@@ -547,14 +547,14 @@ import { BlogTable } from '@/components/blog/BlogTable';
 <p>Typing amounts into the right week works for a handful of items. Once you have dozens of invoices and bills, it's easier to keep one list of dated transactions and let Excel put each one in the right week.</p>
 
 <ol>
-  <li>Add a second sheet called <strong>Transactions</strong> with three columns: <strong>Date</strong> (A), <strong>Line item</strong> (B) and <strong>Amount</strong> (C). Use the same line item names as column A of your forecast, such as "Payroll" or "Customer collections", and enter amounts as positive numbers.</li>
+  <li>Add a second sheet called <strong>Transactions</strong> with three columns: <strong>Date</strong> (A), <strong>Line item</strong> (B) and <strong>Amount</strong> (C). Use the same line item names as column A of your forecast, such as "Payroll and contractors" or "Customer collections", and enter amounts as positive numbers.</li>
   <li>In the forecast, replace the typed number in B8 with:<br /><code className="rounded bg-muted px-1.5 py-0.5 text-sm" style={{ overflowWrap: 'anywhere', fontVariantLigatures: 'none' }}>{'=SUMIFS(Transactions!$C:$C,Transactions!$B:$B,$A8,Transactions!$A:$A,">="&B$5,Transactions!$A:$A,"<"&B$5+7)'}</code></li>
   <li>Copy it across to column N and down every cash in and cash out row (8–10 and 13–18).</li>
 </ol>
 
 <p>Each cell now adds up every transaction for that line item dated within that week. When a customer payment moves, change its date on the Transactions sheet and the forecast moves it for you. The dollar signs matter here too: <code>$A8</code> keeps the line item column fixed and <code>B$5</code> keeps the date row fixed as you copy.</p>
 
-<p>The line item names have to match exactly. "Payroll" and "Payroll " (with a trailing space) are different to Excel.</p>
+<p>The line item names have to match exactly. "Payroll and contractors" and "Payroll and contractors " (with a trailing space) are different to Excel.</p>
 
 ## How to Update the Forecast Every Monday
 
