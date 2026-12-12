@@ -26,7 +26,7 @@ export const BLOG_TOPICS = [
     id: "working-capital",
     name: "Working capital",
     metaDescription:
-      "Guides on working capital and cash timing: the cash conversion cycle, why ARR and cash differ, and how to forecast cash when clients pay late.",
+      "Guides on working capital and cash timing: net working capital, retained cash flow, the cash conversion cycle, and how to forecast cash when clients pay late.",
   },
   {
     id: "tools-and-integrations",

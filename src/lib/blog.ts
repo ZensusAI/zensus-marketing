@@ -95,9 +95,9 @@ export const BLOG_TOPICS = [
     description: "Where cash waits between the invoice and the bank.",
     seoTitle: "Working Capital and Cash Timing Guides | Zensus",
     metaDescription:
-      "Guides on working capital and cash timing: the cash conversion cycle, why ARR and cash differ, and how to forecast cash when clients pay late.",
+      "Guides on working capital and cash timing: net working capital, retained cash flow, the cash conversion cycle, and how to forecast cash when clients pay late.",
     intro:
-      "Working capital is the cash tied up between doing the work and getting paid for it. These guides explain the cash conversion cycle (DSO, DIO and DPO), why annual recurring revenue and the bank balance tell different stories, and how agencies and service businesses forecast cash when clients pay on 30 to 60 day terms.",
+      "Working capital is the cash tied up between doing the work and getting paid for it. These guides explain net working capital, retained cash flow and the cash conversion cycle (DSO, DIO and DPO), why annual recurring revenue and the bank balance tell different stories, and how agencies and service businesses forecast cash when clients pay on 30 to 60 day terms.",
   },
   {
     id: "tools-and-integrations",

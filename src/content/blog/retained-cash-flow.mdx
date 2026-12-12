@@ -1,0 +1,709 @@
+export const meta = {
+  title: 'Retained Cash Flow: Formula, Examples, and How to Improve It',
+  seoTitle: 'Retained Cash Flow Formula, Examples and Calculator | Zensus',
+  description:
+    'Retained cash flow is operating cash flow minus cash dividends. Get the formula, worked examples, a free calculator, and how it differs from retained earnings.',
+  date: '2026-12-12',
+  dateModified: '2026-12-12',
+  category: 'Guide',
+  readTime: '21 min read',
+  slug: 'retained-cash-flow',
+  author: 'ajin',
+  topic: 'working-capital',
+  tags: ['Retained Cash Flow', 'Cash Flow', 'Working Capital', 'Small Business', 'Guides'],
+  thumbnail: '/blog/retained-cash-flow/retained-cash-flow-hero.webp',
+  thumbnailAlt:
+    'Retained cash flow example for a professional services firm: $80,000 of net income, $50,000 of operating cash flow, $35,000 of retained cash flow after $15,000 of cash dividends, and only a $5,000 increase in the bank balance after capital expenditures and debt repayments',
+  ogImage: '/og/blog/retained-cash-flow.png',
+  ogTitle: 'Retained Cash Flow: Formula and Examples',
+  ogSubtitle: 'Retained cash flow tells you what your business kept. Your cash flow forecast tells you what you can do next.',
+  faqs: [
+    {
+      question: "What is retained cash flow in simple terms?",
+      answer:
+        "Retained cash flow is a measure of the internally generated cash a business keeps after shareholder cash distributions. It helps businesses understand how much operating cash remains within the company to support future financial needs.",
+    },
+    {
+      question: "How do you calculate retained cash flow?",
+      answer:
+        "A simplified formula is operating cash flow minus cash dividends paid during the same reporting period. Credit analysts may use adjusted funds from operations (FFO) instead of operating cash flow.",
+    },
+    {
+      question: "Is retained cash flow the same as retained earnings?",
+      answer:
+        "No. Retained earnings represent accumulated accounting profits less dividends and applicable adjustments. Retained cash flow measures cash retention during a specific period. Neither metric necessarily equals the current bank balance.",
+    },
+    {
+      question: "What is the difference between retained cash flow and free cash flow?",
+      answer:
+        "Under common simplified definitions, retained cash flow subtracts cash dividends from operating cash flow, while free cash flow subtracts capital expenditures from operating cash flow. Alternative calculation methods exist, so the methodology should always be disclosed.",
+    },
+    {
+      question: "Can retained cash flow be negative?",
+      answer:
+        "Yes. Retained cash flow can be negative when cash dividends exceed operating cash flow or when business operations themselves consume cash. Persistent negative retained cash flow can indicate dependence on cash reserves or external funding.",
+    },
+    {
+      question: "Where is retained cash flow on a financial statement?",
+      answer:
+        "Retained cash flow is generally not a separately reported financial statement line item. It can be calculated using operating cash flow and cash dividends paid from the cash flow statement, with additional adjustments when required by the selected methodology.",
+    },
+    {
+      question: "Can a profitable business have negative retained cash flow?",
+      answer:
+        "Yes. Accounting profit does not guarantee positive operating cash flow. A profitable business can experience delayed customer collections, increases in working capital requirements, or shareholder distributions that exceed cash generation.",
+    },
+    {
+      question: "What is a good retained cash flow ratio?",
+      answer:
+        "There is no universal target. An appropriate retained cash flow to debt ratio depends on the industry, debt obligations, business maturity, and cash generation stability. It should be evaluated alongside liquidity and debt repayment schedules.",
+    },
+    {
+      question: "How much retained cash should a business reinvest?",
+      answer:
+        "The appropriate amount depends on upcoming cash obligations, available unrestricted cash, capital requirements, and the business's minimum cash reserve. A rolling cash flow forecast can help determine whether a proposed investment would create a future liquidity shortage.",
+    },
+    {
+      question: "Does retained cash flow improve cash runway?",
+      answer:
+        "Positive retained cash flow can support cash runway when it translates into additional available cash. However, capital expenditures, debt repayments, and payment timing also affect runway. A forward-looking forecast provides a more complete picture.",
+    },
+  ],
+};
+
+import { BlogCallout } from '@/components/blog/BlogCallout';
+import { BlogFigure } from '@/components/blog/BlogFigure';
+import { BlogTable } from '@/components/blog/BlogTable';
+import { RetainedCashFlowCalculator } from '@/components/blog/RetainedCashFlowCalculator';
+
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Here's something that trips up most business owners: <strong>your business can be profitable and still run out of cash.</strong></p>
+
+Imagine this: your company just reported $80,000 in profit last quarter. It generated $50,000 in operating cash flow. But after dividends, capital expenditures and debt repayments, its bank balance only increased by $5,000.
+
+**Where did the rest of the money go?**
+
+This is one of the most important distinctions in business finance. Generating profit, retaining cash, and having enough money to fund your next business decision are three very different things.
+
+Retained cash flow helps you understand how much internally generated cash actually stays within your business after shareholder distributions. But understanding that number is only step one. You also need to know **when** that cash becomes available and what obligations are already waiting for it.
+
+In this guide, we'll walk through what retained cash flow means, how to calculate it, how it differs from retained earnings and free cash flow, and most importantly, how you can use it to make better financial decisions.
+
+## What Is Retained Cash Flow?
+
+Think of retained cash flow (RCF) as this: it measures how much cash from your day-to-day operations actually sticks around in the business after paying out dividends to shareholders.
+
+A simple formula to get started: **operating cash flow minus cash dividends paid during the same period.**
+
+So if your business made $120,000 in operating cash flow and handed out $30,000 to shareholders, your retained cash flow would be **$90,000.**
+
+What does RCF actually help you with? It helps you understand:
+
+- Whether you can finance growth using internally generated cash
+- If you're building meaningful cash reserves
+- How to reduce dependence on external financing
+- Whether you have cash to support future capital investments
+- If you can meet your debt obligations
+- Your long-term financial resilience
+
+Unlike net income, which is all accounting and purely theoretical on paper, retained cash flow keeps it real: it's about actual cash generation and what you actually get to keep.
+
+For a small business or startup, this distinction matters a lot. You might have a profitable quarter on paper while customers are still paying their invoices, employees need to be paid, and loan repayments are approaching. Retained cash flow gives you another lens to look at financial performance beyond the income statement.
+
+**A quick reality check:** retained cash flow is not necessarily the amount of money in your bank account. It's also not a standardized line item that appears on every cash flow statement. Different financial analysts use different calculation methods, particularly when evaluating creditworthiness or capital-intensive businesses. So before you dive into any numbers, know exactly which formula you're using and stick with it consistently.
+
+## Retained Cash Flow Formula
+
+For this guide, we're going with a simplified, operating cash flow-based definition because it's most accessible for most businesses:
+
+**Retained Cash Flow = Operating Cash Flow − Cash Dividends Paid**
+
+Where:
+
+- **Operating cash flow (OCF)** is the net cash actually generated or consumed by your normal business operations
+- **Cash dividends paid** are the cash distributions you actually made to shareholders during the reporting period
+
+**Important note:** The formula assumes dividends paid haven't already been deducted from operating cash flow in your cash flow statement.
+
+### For Owner-Run Businesses
+
+For businesses that use owner distributions rather than corporate dividends, you can do a similar calculation by subtracting actual owner cash distributions. The accounting treatment will depend on your business's legal structure.
+
+### A Simple Example
+
+Suppose your business generates $120,000 in annual operating cash flow and distributes $30,000 to shareholders.
+
+**Retained Cash Flow = $120,000 − $30,000 = $90,000**
+
+Your business retained $90,000 of operating cash before accounting for other investing and financing activities. It could potentially use this cash to purchase equipment, repay debt, or strengthen cash reserves.
+
+**But pause here:** the full $90,000 isn't necessarily available for discretionary spending.
+
+### Alternative Calculations
+
+Retained cash flow is an analytical measure you create rather than a universally standardized accounting metric. Different approaches serve different purposes:
+
+<BlogTable
+  caption="Three ways to calculate retained cash flow, and when to use each."
+  columns={['Calculation method', 'Formula', 'When to use it']}
+  rows={[
+    ['Operating cash flow-based RCF', 'OCF − cash dividends', 'General business cash retention'],
+    ['Credit analysis RCF', 'Adjusted FFO − dividends', 'Creditworthiness and debt capacity'],
+    ['Capital investment-adjusted cash retention', 'OCF − CapEx − dividends', 'Internal capital allocation planning'],
+  ]}
+/>
+
+Credit rating methodologies may calculate retained cash flow using adjusted funds from operations (FFO) rather than reported operating cash flow. FFO can exclude working capital movements and incorporate other analytical adjustments.
+
+For example, this <a href="https://www.sec.gov/Archives/edgar/data/1016835/000114420415041285/v414990_ex99-1.htm" className="font-medium text-primary underline-offset-4 hover:underline">credit analysis disclosure filed with the SEC</a> illustrates the use of FFO-based retained cash flow.
+
+**The key takeaway:** Select an appropriate methodology, document it clearly, and apply it consistently across reporting periods. For the rest of this guide, we'll stick with **operating cash flow minus cash dividends paid.**
+
+## How to Calculate Retained Cash Flow: A Step-by-Step Example
+
+Let's walk through a concrete example with a fictional professional services firm and its quarterly financial results:
+
+<BlogTable
+  caption="The fictional professional services firm's quarterly results."
+  columns={['Financial metric', 'Quarterly amount']}
+  rows={[
+    ['Beginning cash balance', '$40,000'],
+    ['Revenue', '$300,000'],
+    ['Expenses', '$220,000'],
+    ['Net income', '$80,000'],
+    ['Operating cash flow', '$50,000'],
+    ['Cash dividends paid', '$15,000'],
+    ['Capital expenditures', '$20,000'],
+    ['Debt principal repayments', '$10,000'],
+  ]}
+  numeric={[1]}
+/>
+
+### Step 1: Identify your operating cash flow
+
+The business generated $50,000 in operating cash flow during the quarter.
+
+Notice something interesting? This is **lower** than its $80,000 net income. Accounting profit and cash generation don't always happen at the same time or rate.
+
+For example, some customer invoices may remain outstanding, while noncash expenses (like depreciation) and changes in working capital affect the reconciliation.
+
+You can learn more about this relationship in our guide to <a href="/blog/net-working-capital" className="font-medium text-primary underline-offset-4 hover:underline">net working capital and its impact on cash flow</a>.
+
+### Step 2: Subtract cash dividends
+
+The company distributed $15,000 to its shareholders.
+
+**Retained Cash Flow = $50,000 − $15,000 = $35,000**
+
+Your business retained $35,000 of its operating cash after shareholder distributions.
+
+### Step 3: Account for capital expenditures
+
+The company also purchased $20,000 of equipment.
+
+**Cash Remaining After CapEx and Dividends = $35,000 − $20,000 = $15,000**
+
+### Step 4: Account for debt repayments
+
+The company made $10,000 in debt principal repayments.
+
+**Net Change in Cash = $15,000 − $10,000 = $5,000**
+
+Assuming there were no other investing or financing cash flows, your company's ending cash balance would be:
+
+**Ending Cash = $40,000 + $5,000 = $45,000**
+
+### Here's What the Complete Picture Looks Like
+
+<BlogTable
+  caption="From $80,000 of net income to a $5,000 increase in cash."
+  columns={['Calculation', 'Amount']}
+  rows={[
+    ['Net income', '$80,000'],
+    ['Operating cash flow', '$50,000'],
+    ['Less: cash dividends', '($15,000)'],
+    [<strong>Retained cash flow</strong>, <strong>$35,000</strong>],
+    ['Less: capital expenditures', '($20,000)'],
+    ['Less: debt principal repayments', '($10,000)'],
+    [<strong>Net increase in cash</strong>, <strong>$5,000</strong>],
+    ['Beginning cash balance', '$40,000'],
+    [<strong>Ending cash balance</strong>, <strong>$45,000</strong>],
+  ]}
+  numeric={[1]}
+  positiveRows={[8]}
+/>
+
+<BlogFigure
+  src="/blog/retained-cash-flow/retained-cash-flow-waterfall.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/retained-cash-flow/retained-cash-flow-waterfall-mobile.webp"
+  mobileWidth={720}
+  mobileHeight={1100}
+  alt="Retained cash flow waterfall for a professional services firm's quarter: $50,000 operating cash flow, minus $15,000 cash dividends, equals $35,000 retained cash flow; minus $20,000 capital expenditures leaves $15,000; minus $10,000 debt principal repayments leaves a $5,000 net increase in cash, though net income was $80,000"
+  caption="How $50,000 of operating cash becomes a $5,000 net increase in cash: dividends, capital expenditures and debt repayments each take their share."
+/>
+
+**Here's the punchline:** your business reported $80,000 in profit, retained $35,000 of operating cash, but only increased its bank balance by $5,000. **All three numbers are correct.** They just answer different financial questions.
+
+## Free Retained Cash Flow Calculator
+
+Understanding retained cash flow becomes much easier when you can see how distributions, capital expenditures, and debt repayments affect the amount of cash your business actually keeps.
+
+Use the calculator below to explore your financial position.
+
+<RetainedCashFlowCalculator />
+
+The calculator helps you determine:
+
+- Retained cash flow
+- Free cash flow
+- Cash remaining after capital expenditures and distributions
+- Net change in cash
+- Estimated ending cash balance
+- Whether you're above or below your minimum cash reserve
+
+**Try this:** increase your dividend payments or capital expenditures. Notice how your ending cash balance changes even when net income and operating cash flow remain exactly the same.
+
+This is exactly why business owners should evaluate cash distributions and capital investments alongside their future cash requirements.
+
+## Retained Cash Flow vs. Retained Earnings
+
+Retained cash flow and retained earnings are often confused because both describe resources that stay within a business.
+
+**But they measure fundamentally different things.**
+
+Retained earnings represent the accumulated accounting profits and losses of a company, less dividends declared, subject to applicable accounting adjustments.
+
+The simplified retained earnings formula is:
+
+**Ending Retained Earnings = Beginning Retained Earnings + Net Income − Dividends Declared**
+
+Retained earnings are reported within shareholders' equity on the balance sheet. Retained cash flow, by contrast, is a cash-based measure calculated over a specific reporting period.
+
+<BlogTable
+  caption="Retained cash flow vs. retained earnings."
+  columns={['Comparison', 'Retained cash flow', 'Retained earnings']}
+  rows={[
+    ['Measurement basis', 'Actual cash flow', 'Accounting profit'],
+    ['Time perspective', 'Specific reporting period', 'Accumulated over time'],
+    ['Calculation', 'Operating cash flow − cash dividends', 'Beginning retained earnings + net income − dividends'],
+    ['Where it shows up', 'Derived from cash flow information', 'Balance sheet equity'],
+    ['Affected by collection timing', 'Yes', 'Generally not directly'],
+    ['Represents cash in the bank', 'No', 'No'],
+  ]}
+/>
+
+### The "Aha!" Moment: Retained Earnings ≠ Available Cash
+
+**Here's a scenario:**
+
+Imagine your company has:
+
+- $250,000 in beginning retained earnings
+- $80,000 in quarterly net income
+- $15,000 in dividends declared
+
+**Ending Retained Earnings = $250,000 + $80,000 − $15,000 = $315,000**
+
+Using our professional services firm example above, the same company would only have **$45,000** in its actual bank account.
+
+**The $315,000 in retained earnings does NOT mean the business has $315,000 available to spend.**
+
+Why? Because historical profits are probably already tied up in accounts receivable, equipment, inventory, or other business investments.
+
+This is exactly why reading the balance sheet without understanding the cash flow statement can lead to misleading conclusions about liquidity.
+
+The <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" className="font-medium text-primary underline-offset-4 hover:underline">SEC's guide to financial statements</a> provides additional context on how these financial statements relate to one another.
+
+## Retained Cash Flow vs. Free Cash Flow vs. Net Income
+
+Another common misconception is that retained cash flow and free cash flow are interchangeable.
+
+They're related, but they serve different purposes.
+
+A common simplified free cash flow formula is:
+
+**Free Cash Flow = Operating Cash Flow − Capital Expenditures**
+
+Retained cash flow, under the definition we're using, subtracts shareholder cash dividends instead.
+
+Using our professional services firm example:
+
+- Operating cash flow: $50,000
+- Capital expenditure: $20,000
+- Cash dividends: $15,000
+
+**Free Cash Flow = $50,000 − $20,000 = $30,000**
+
+**Retained Cash Flow = $50,000 − $15,000 = $35,000**
+
+**Cash Remaining After CapEx and Dividends = $15,000**
+
+**Important:** Some analysts use alternative definitions of free cash flow, so the calculation basis should always be clearly stated.
+
+<BlogTable
+  caption="Seven numbers from the same quarter, and the question each one answers."
+  columns={['Financial metric', 'Amount', 'Question it answers']}
+  rows={[
+    ['Net income', '$80,000', 'How profitable was the business?'],
+    ['Operating cash flow', '$50,000', 'How much cash did operations generate?'],
+    ['Retained cash flow', '$35,000', 'How much operating cash remained after dividends?'],
+    ['Free cash flow', '$30,000', 'How much operating cash remained after capital expenditures?'],
+    ['Cash after CapEx and dividends', '$15,000', 'How much remained after investment and distributions?'],
+    ['Net change in cash', '$5,000', 'How much did the cash balance change?'],
+    ['Ending cash balance', '$45,000', 'How much cash did the business hold at period-end?'],
+  ]}
+  numeric={[1]}
+/>
+
+**The real lesson:** Understanding these distinctions helps founders avoid making financial decisions based on a single metric. A business can have positive net income, positive retained cash flow, and positive free cash flow while still facing a temporary cash shortage.
+
+## What Does Positive or Negative Retained Cash Flow Mean?
+
+### Positive retained cash flow
+
+**Good news scenario:** your retained cash flow is positive when your business generated more operating cash than it distributed to shareholders during the reporting period.
+
+For example:
+
+- Operating Cash Flow = $100,000
+- Cash Dividends = $25,000
+- **Retained Cash Flow = $75,000**
+
+This may indicate that your company is generating internally available funds to support growth, debt reduction, or reserve building.
+
+**But here's the catch:** positive retained cash flow doesn't automatically mean the business is financially healthy. Upcoming obligations, capital expenditure requirements, and debt maturities can still place serious pressure on your liquidity.
+
+### Negative retained cash flow
+
+This occurs when operating cash generation is insufficient to cover shareholder cash distributions, including periods when operations themselves are consuming cash.
+
+For example:
+
+- Operating Cash Flow = $20,000
+- Cash Dividends = $35,000
+- **Retained Cash Flow = −$15,000**
+
+Your business must fund that $15,000 difference through existing cash reserves or other sources of financing.
+
+Occasional negative retained cash flow may reflect a deliberate distribution policy, seasonal conditions, or unusual working capital movements.
+
+**Persistent negative retained cash flow?** That warrants closer examination.
+
+### What is the Retained Cash Flow to Debt Ratio?
+
+The retained cash flow to debt ratio compares internally generated and retained cash with outstanding debt.
+
+A simplified management calculation is:
+
+**Retained Cash Flow to Debt Ratio = Annual Retained Cash Flow ÷ Outstanding Debt × 100**
+
+For example, if your business retains $120,000 annually and carries $400,000 in outstanding debt:
+
+**RCF to Debt Ratio = $120,000 ÷ $400,000 × 100 = 30%**
+
+Credit analysts may use adjusted RCF and adjusted debt rather than these simplified figures.
+
+There is no universal "ideal" ratio. Appropriate levels depend on your industry, capital requirements, debt maturity schedule, and stability of operating cash generation.
+
+A strong ratio also doesn't guarantee that your company can meet its next scheduled loan payment.
+
+## How to Improve Retained Cash Flow
+
+Improving retained cash flow primarily involves increasing cash generated through operations or managing shareholder distributions more carefully. Other actions, such as managing capital expenditures and debt principal repayments, improve overall cash availability without necessarily changing the RCF metric itself.
+
+### 1. Collect accounts receivable faster
+
+A sale doesn't generate cash until the customer actually pays.
+
+Professional services firms are particularly exposed to this problem because they often incur payroll and contractor costs **before** collecting customer invoices.
+
+Imagine a company with annual credit sales of $1.2 million.
+
+If it reduces its average collection period from 60 days to 40 days, the approximate working capital released is:
+
+**$1,200,000 ÷ 365 × 20 = $65,753**
+
+That represents approximately **$65,753** in cash potentially released from receivables, assuming stable sales and collection patterns.
+
+**Important:** It's a working capital release, not an additional $65,753 in annual profit or recurring revenue.
+
+Businesses can improve collections by issuing invoices promptly, requesting deposits, automating payment reminders, and monitoring customer-specific payment behavior.
+
+Our guide to <a href="/blog/forecast-accounts-receivable" className="font-medium text-primary underline-offset-4 hover:underline">forecasting accounts receivable</a> explains why forecasting individual collection dates can be more useful than relying solely on average collection periods.
+
+### 2. Improve operating margins and working capital
+
+A business that consistently collects more cash from customers than it spends on operations has a stronger foundation for cash retention.
+
+Review operating expenses, contractor utilization, recurring software subscriptions, and supplier agreements.
+
+For inventory-based businesses, reducing excess inventory and improving purchasing practices can also release cash.
+
+These decisions become easier when you understand your <a href="/blog/cash-conversion-cycle" className="font-medium text-primary underline-offset-4 hover:underline">cash conversion cycle</a>.
+
+**The goal:** not simply to spend less. It's to improve cash generation without undermining the business's ability to deliver value.
+
+### 3. Plan shareholder distributions carefully
+
+Here's something that can trip people up: **a profitable quarter does NOT automatically justify a large shareholder distribution.**
+
+Before distributing cash, ask yourself:
+
+- When is the next payroll?
+- What taxes are payable?
+- Are there scheduled debt repayments?
+- What capital expenditures are committed?
+- What customer collections are expected (and when)?
+- What's your minimum operating cash reserve?
+
+A distribution that looks affordable today might leave the business short of cash three weeks later.
+
+Consider tying discretionary distributions to **projected cash availability** rather than historical profitability alone, subject to applicable legal, tax, and lending requirements.
+
+### 4. Schedule capital expenditures around liquidity
+
+Capital expenditure doesn't directly reduce retained cash flow under the operating cash flow-based definition we're using.
+
+But it **does** reduce the cash available to the business.
+
+Before purchasing new equipment, upgrading infrastructure, or funding a major implementation, model **when** the payment will leave your bank account.
+
+A $40,000 equipment purchase in a high-collection week can have a very different liquidity impact from the same purchase during a payroll-heavy week.
+
+### 5. Establish a minimum cash reserve
+
+A minimum cash reserve, or cash floor, is the amount of cash a business aims to maintain to protect its operations.
+
+Rather than assuming that all retained cash can be reinvested, evaluate your forecast against this minimum threshold.
+
+For example, a business with $90,000 in available cash and a $60,000 minimum reserve has **$30,000** of immediate headroom.
+
+**But wait:** if a $25,000 payroll payment is approaching before the next customer collection, the practical headroom could be considerably lower.
+
+Our guide to <a href="/blog/business-cash-reserves" className="font-medium text-primary underline-offset-4 hover:underline">how much cash reserves a business should have</a> explains how to establish a cash floor based on actual payment obligations.
+
+## Why Retained Cash Flow Alone Cannot Predict a Cash Shortage
+
+Retained cash flow is useful for understanding cash generation over a reporting period.
+
+What it **cannot** tell you is exactly when your business might run short of money.
+
+Let's return to our professional services firm example.
+
+The company enters its next quarter with:
+
+- $45,000 in opening cash
+- A minimum cash reserve of $30,000
+- A $25,000 customer payment expected in Week 2
+
+The business wants to know whether it can afford an additional investment.
+
+Under normal circumstances, its cash forecast looks healthy. But what happens if the customer pays two weeks late?
+
+<BlogTable
+  caption="Weekly closing cash over 13 weeks: customer payment on time vs. two weeks late."
+  columns={['Week', 'Payment on time', 'Payment delayed', 'Difference']}
+  rows={[
+    ['Opening cash', '$45,000', '$45,000', '$0'],
+    ['Week 1', '$55,000', '$55,000', '$0'],
+    ['Week 2', '$52,000', '$27,000', '−$25,000'],
+    ['Week 3', '$44,000', '$19,000', '−$25,000'],
+    ['Week 4', '$39,000', '$39,000', '$0'],
+    ['Week 5', '$51,000', '$51,000', '$0'],
+    ['Week 6', '$46,000', '$46,000', '$0'],
+    ['Week 7', '$59,000', '$59,000', '$0'],
+    ['Week 8', '$53,000', '$53,000', '$0'],
+    ['Week 9', '$65,000', '$65,000', '$0'],
+    ['Week 10', '$58,000', '$58,000', '$0'],
+    ['Week 11', '$70,000', '$70,000', '$0'],
+    ['Week 12', '$62,000', '$62,000', '$0'],
+    ['Week 13', '$72,000', '$72,000', '$0'],
+  ]}
+  numeric={[1, 2, 3]}
+  compact
+/>
+
+<BlogFigure
+  src="/blog/retained-cash-flow/retained-cash-flow-13-week-forecast.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/retained-cash-flow/retained-cash-flow-13-week-forecast-mobile.webp"
+  mobileWidth={720}
+  mobileHeight={1040}
+  alt="13-week cash flow forecast with a $30,000 minimum cash reserve: when a $25,000 customer payment arrives two weeks late, weekly closing cash falls to $19,000 in Week 3, $11,000 below the cash floor, while the on-time path never drops below $39,000; both end Week 13 at $72,000"
+  caption="Both scenarios end the quarter with $72,000. Only the late payment's timing pushes cash $11,000 below the $30,000 floor in Week 3."
+/>
+
+Both scenarios finish the quarter with **$72,000** in cash.
+
+Assuming all other cash movements remain unchanged, they also generate the same aggregate cash retention over the quarter.
+
+**But their short-term financial risks are completely different.**
+
+<BlogTable
+  caption="Same ending cash, different short-term risk."
+  columns={['Financial outcome', 'Payment on time', 'Payment delayed']}
+  rows={[
+    ['Ending cash', '$72,000', '$72,000'],
+    ['Lowest weekly closing cash', '$39,000', '$19,000'],
+    ['Minimum cash reserve', '$30,000', '$30,000'],
+    ['Lowest headroom above reserve', '$9,000', '−$11,000'],
+    ['Weeks below minimum reserve', '0', '2'],
+  ]}
+  numeric={[1, 2]}
+/>
+
+In the delayed payment scenario, the business falls **$11,000 below its minimum cash reserve in Week 3.**
+
+**Nothing changed** about the total amount of cash it received during the quarter. Only the timing changed.
+
+**And that timing could determine whether the company can comfortably fund payroll, make a supplier payment, or proceed with a planned investment.**
+
+**Retained cash flow tells you how much cash your business kept over a period. Cash flow forecasting helps you understand when that cash will actually be available.**
+
+## How to Use Retained Cash Flow in a 13-Week Cash Flow Forecast
+
+A rolling 13-week cash flow forecast converts your historical financial information into a forward-looking liquidity plan.
+
+Rather than projecting only quarterly profit or average monthly cash generation, it shows you **exactly when** money is expected to enter and leave your business.
+
+### Step 1: Start with your available cash balance
+
+Use your current unrestricted cash balance as the opening point.
+
+**Do not** use retained earnings or historical retained cash flow as your starting cash balance. Those metrics describe different financial information.
+
+### Step 2: Forecast upcoming cash inflows
+
+Identify expected customer payments, recurring subscriptions, retainers, and other cash receipts.
+
+Forecast collections based on **expected payment dates** rather than revenue recognition dates alone.
+
+For professional services firms, this means considering milestone billing, client payment behavior, and unbilled work.
+
+### Step 3: Forecast cash outflows
+
+Include the actual dates of payroll, supplier payments, rent, software subscriptions, taxes, capital expenditures, owner distributions, and debt servicing.
+
+Separate operating, investing, and financing cash flows so you can understand what drives changes in cash.
+
+### Step 4: Calculate weekly closing cash
+
+Use this formula:
+
+**Weekly Closing Cash = Opening Cash + Cash Inflows − Cash Outflows**
+
+Each week's closing cash becomes the next week's opening cash.
+
+You can also calculate forecast retained cash flow for the period by subtracting projected cash dividends from projected operating cash flow.
+
+### Step 5: Compare projected cash against your minimum reserve
+
+Calculate the difference between each week's projected closing cash and your minimum cash reserve.
+
+The lowest projected headroom provides a useful starting point for evaluating additional discretionary spending.
+
+In our previous example, the normal scenario has **$9,000** of minimum weekly headroom. The delayed payment scenario has **no additional headroom** and instead requires an $11,000 improvement to maintain the cash floor.
+
+For an immediate one-time investment, even $9,000 should be treated as a **theoretical upper limit** under the baseline assumptions, not a guaranteed safe spending amount. Daily payment timing and forecast uncertainty may require additional protection.
+
+### Step 6: Model alternative scenarios
+
+Test the assumptions that could materially affect your cash position:
+
+- What if your largest customer pays 30 days late?
+- What if you hire two additional employees?
+- What if operating expenses increase by 10%?
+- What if you purchase equipment next month?
+- What if shareholders request an additional distribution?
+
+Compare the lowest projected cash balance under each scenario before committing to a decision.
+
+You can start with our <a href="/tools/13-week-cash-flow-template" className="font-medium text-primary underline-offset-4 hover:underline">free 13-week cash flow forecast template</a>, which includes weekly cash inflows, outflows, opening and closing balances, and cash reserve checks.
+
+## Tracking Retained Cash Flow: Spreadsheets vs. Automated Forecasting
+
+Spreadsheets are a useful starting point for calculating retained cash flow. They're flexible, transparent, and allow finance teams to customize their calculations.
+
+**But** the challenge is keeping the underlying financial information current.
+
+A spreadsheet may show that a $25,000 invoice is expected to be collected this Friday. If the customer delays payment and nobody updates the spreadsheet, the forecast may continue to overstate available cash.
+
+<BlogTable
+  caption="Tracking cash in a traditional spreadsheet vs. connected forecasting with Zensus."
+  columns={['Capability', 'Traditional spreadsheet', 'Connected forecasting with Zensus']}
+  rows={[
+    ['Financial data', 'Manual entry or imports', 'Connected financial data sources'],
+    ['Bank balances', 'Periodic updates', 'Bank balance synchronization'],
+    ['Customer invoices', 'Manual tracking', 'QuickBooks and HubSpot data'],
+    ['Subscription receipts', 'Manually scheduled', 'Connected subscription information'],
+    ['Scenario planning', 'Custom formulas or duplicate sheets', 'Forecast scenario modeling'],
+    ['Cash reserve monitoring', 'Manual review or formulas', 'Projected cash threshold monitoring'],
+    ['Cash shortage notifications', 'Requires additional configuration', 'Slack threshold alerts'],
+    ['Forecast maintenance', 'Periodic reconciliation', 'Connected data updates'],
+  ]}
+/>
+
+Automation doesn't eliminate the need for financial judgment. Forecast assumptions still require review, and unexpected business events may need to be entered manually.
+
+However, connected forecasting can reduce the amount of time spent collecting financial data and help finance teams identify changes earlier.
+
+## Using QuickBooks and HubSpot to Forecast Future Cash Retention
+
+Consider a consulting firm that expects $120,000 in customer collections over the next quarter.
+
+Its upcoming payments are scheduled as follows:
+
+<BlogTable
+  caption="Expected customer collections over the next quarter."
+  columns={['Customer', 'Expected payment', 'Collection week']}
+  rows={[
+    ['Customer A', '$40,000', 'Week 1'],
+    ['Customer B', '$30,000', 'Week 5'],
+    ['Customer C', '$50,000', 'Week 11'],
+    [<strong>Total</strong>, <strong>$120,000</strong>, ''],
+  ]}
+  numeric={[1]}
+  positiveRows={[3]}
+/>
+
+A monthly average of $40,000 in collections might suggest that the business has a steady inflow of cash.
+
+**But the actual payment schedule tells a very different story.**
+
+There are several weeks between major collections, while payroll, operating expenses, and other financial obligations continue.
+
+With connected forecasting, different systems provide different pieces of the financial picture:
+
+- **Bank accounts:** Actual balances and realized cash transactions
+- **QuickBooks:** Outstanding invoices, supplier bills, and accounting records
+- **HubSpot:** Invoices, subscriptions, and expected customer payment schedules
+
+<a href="/" className="font-medium text-primary underline-offset-4 hover:underline">Zensus</a> brings these sources together to help businesses forecast when cash is expected to arrive and when it's expected to leave.
+
+**Important:** an invoice recorded in QuickBooks or HubSpot is **not** the same as cash deposited in your bank account. Expected collections belong in the forecast; realized collections belong in the actual cash position.
+
+Maintaining that distinction is essential to understanding both future cash generation and liquidity.
+
+For a more detailed example, read our guide to <a href="/blog/hubspot-pipeline-to-cash-forecast" className="font-medium text-primary underline-offset-4 hover:underline">HubSpot cash flow forecasting</a>.
+
+## The Bottom Line
+
+Retained cash flow is a useful measure of how much internally generated cash your business keeps after shareholder distributions.
+
+**But it's not** the same as retained earnings, free cash flow, or the money you can safely spend today.
+
+A business can generate significant profit and positive retained cash flow while still struggling to meet upcoming financial obligations.
+
+That's why financial decisions should be based on **both** historical cash generation and future cash availability.
+
+Retained cash flow tells you **what your business kept.**
+
+Your cash flow forecast tells you **what you can do next.**
+
+<BlogCallout title="Know how much cash your business can actually afford to spend.">
+Use our [free 13-week cash flow forecast template](/tools/13-week-cash-flow-template) to map your upcoming customer payments, payroll, expenses, and cash reserves.
+
+Or connect your financial accounts with [Zensus](/) to build a rolling cash flow forecast, compare business scenarios, and identify potential cash shortages before they happen.
+</BlogCallout>
