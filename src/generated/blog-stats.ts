@@ -75,7 +75,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-forecasting-professional-services": {
-    "wordCount": 4727,
+    "wordCount": 4752,
     "images": [
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/professional-services-cash-flow-hero.webp",
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/billable-utilization-75-vs-60.webp",
@@ -152,7 +152,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "net-working-capital": {
-    "wordCount": 3890,
+    "wordCount": 3902,
     "images": [
       "https://zensus.finance/blog/net-working-capital/net-working-capital-hero.webp",
       "https://zensus.finance/blog/net-working-capital/net-working-capital-formula.webp",
@@ -190,6 +190,18 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     "wordCount": 3138,
     "images": [
       "https://zensus.finance/blog/predictive-cash-flow-forecasting/predictive-cash-flow-forecasting-hero.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "retained-cash-flow": {
+    "wordCount": 3560,
+    "images": [
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-hero.webp",
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-waterfall.webp",
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-13-week-forecast.webp"
     ],
     "thumbnail": {
       "width": 1600,
@@ -247,7 +259,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "which-months-have-3-paychecks-2027": {
-    "wordCount": 2447,
+    "wordCount": 2479,
     "images": [
       "https://zensus.finance/blog/which-months-have-3-paychecks-2027/april-and-october-3-paydays-2027-biweekly-fridays.webp"
     ],

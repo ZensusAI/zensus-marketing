@@ -271,6 +271,19 @@ How to calculate net working capital (NWC), what positive and negative working c
 - There is no universal right amount of NWC; a current ratio of 1.5 to 2.0 is only a reference point. Review NWC monthly and projected cash weekly.
 - Zensus connects QuickBooks, bank accounts and HubSpot to build a forward cash forecast with scenarios, weekly and daily views and Slack alerts.
 
+### Retained Cash Flow: Formula, Examples, and How to Improve It
+https://zensus.finance/blog/retained-cash-flow
+
+What retained cash flow (RCF) is, how to calculate it, how it differs from retained earnings, free cash flow and net income, and why it cannot predict a cash shortage on its own. Includes a free retained cash flow calculator. Key facts from the guide:
+
+- Simplified formula used in the guide: retained cash flow = operating cash flow − cash dividends paid, assuming dividends are not already deducted in operating cash flow. Owner-run businesses subtract owner cash distributions instead. RCF is not a standardized line item; credit analysis often uses adjusted funds from operations (FFO) − dividends.
+- Worked example, one quarter at a fictional professional services firm: net income $80,000, operating cash flow $50,000, cash dividends $15,000, so RCF is $35,000. After $20,000 of capital expenditures and $10,000 of debt principal repayments, cash rises by $5,000, from $40,000 to $45,000. Free cash flow (operating cash flow − capital expenditures) is $30,000.
+- Retained earnings are accumulated accounting profit on the balance sheet: $250,000 + $80,000 − $15,000 = $315,000 for the same firm, while its bank balance is $45,000. Neither retained earnings nor RCF equals cash available to spend.
+- RCF to debt ratio = annual RCF ÷ outstanding debt × 100; $120,000 ÷ $400,000 = 30%. There is no universal ideal ratio.
+- Collecting receivables 20 days faster on $1.2 million of annual credit sales releases about $65,753 of working capital once, not additional profit.
+- Timing: with $45,000 of opening cash and a $30,000 minimum reserve, a $25,000 customer payment arriving two weeks late drops weekly closing cash to $19,000 in Week 3, $11,000 below the reserve, though both scenarios end the 13 weeks at $72,000.
+- Zensus connects bank accounts, QuickBooks and HubSpot to build a rolling cash flow forecast, compare scenarios and send Slack alerts when projected cash crosses a set threshold.
+
 ### How to Forecast Accounts Receivable: The DSO Method, and When to Go Invoice by Invoice
 https://zensus.finance/blog/forecast-accounts-receivable
 
