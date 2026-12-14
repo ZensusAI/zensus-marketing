@@ -73,6 +73,16 @@ export function domToMarkdown(site) {
         const t = inner().trim();
         return t ? `_${t}_` : "";
       }
+      // Exponents and indices carry meaning in formulas: (50,000 / 40,000)^(1/4)
+      // must not flatten into "(50,000 / 40,000)1/4".
+      case "SUP": {
+        const t = inner().trim();
+        return t ? `^(${t})` : "";
+      }
+      case "SUB": {
+        const t = inner().trim();
+        return t ? `_(${t})` : "";
+      }
       case "CODE":
         return `\`${node.textContent}\``;
       case "A": {
