@@ -4,6 +4,8 @@
 
 Zensus helps businesses of any size know exactly when their cash runs out, and what to do about it. Connect QuickBooks, your bank account via Plaid, or HubSpot subscriptions. Get real-time cash flow projections and ask your cash flow agent questions about your business survival.
 
+Every page on this site also has a Markdown version at the same address with .md on the end, for example /pricing.md. The home page is /index.md.
+
 ## Key Features
 
 - Real-time cash flow projection with zero-cash date
