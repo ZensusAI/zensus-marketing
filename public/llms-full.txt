@@ -323,6 +323,18 @@ Yes, QuickBooks Online can forecast cash flow; the guide covers its features, a 
 - Worked example: a $60,000 customer payment arriving two weeks late leaves the month-end balance at $85,000 but drops the lowest week from $55,000 to $25,000, $15,000 below a $40,000 reserve.
 - QuickBooks Desktop 2022 and later have no Cash Flow Projector. Zensus is independent of Intuit and builds a weekly forecast on QuickBooks Online data, Plaid bank data, and HubSpot invoices and subscriptions.
 
+### QuickBooks vs Excel for Small Business (2026): Costs, Limits and When to Switch
+https://zensus.finance/blog/quickbooks-vs-excel
+
+An honest 2026 comparison of QuickBooks Online and Excel for keeping a small business's books: what each costs, when Excel is enough, and when to switch. Key facts from the guide:
+
+- QuickBooks Online is accounting software: it pulls in bank transactions, sends and tracks invoices, handles sales tax and keeps double-entry books. Excel is a spreadsheet: flexible and often already paid for, but everything is entered and checked by hand.
+- QuickBooks Online list prices after the August 2026 increase: Simple Start $38 a month (1 user), Essentials $85 (3 users), Plus $140 (5 users), Advanced $340 (25 users). QuickBooks Payroll is a separate subscription.
+- Excel comes with Microsoft 365: Business Basic is $7 per user a month (web and mobile Excel) and Business Standard $14 (desktop apps), after the July 1, 2026 increase, on an annual commitment.
+- Breakeven: divide the plan price by what an hour of bookkeeping is worth. At $50 an hour, Simple Start must save 0.8 hours a month to pay for itself, Essentials 1.7, Plus 2.8 and Advanced 6.8.
+- Excel is enough with a few dozen transactions a month or fewer, no payroll, no or simple sales tax, one person keeping the books and few invoices. Switch when hiring, chasing invoices, collecting sales tax in more than one place, sharing the books, or needing financials for a loan, investor or buyer.
+- Most growing businesses use both: QuickBooks for the books and a spreadsheet for forecasts, budgets and scenarios. Zensus connects to QuickBooks and the bank (through Plaid) so the cash forecast updates itself, moves overdue invoices two weeks out, and sends a Slack alert when the 30-day projection drops below a set floor.
+
 ### Zero Cash Date for Founders
 https://zensus.finance/blog/zero-cash-date-for-founders
 

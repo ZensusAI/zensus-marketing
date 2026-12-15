@@ -196,8 +196,19 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 900
     }
   },
+  "quickbooks-vs-excel": {
+    "wordCount": 1627,
+    "images": [
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-hero.webp",
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-breakeven.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
   "retained-cash-flow": {
-    "wordCount": 3560,
+    "wordCount": 3558,
     "images": [
       "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-hero.webp",
       "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-waterfall.webp",

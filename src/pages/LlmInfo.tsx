@@ -317,6 +317,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/quickbooks-vs-excel" className={linkCls}>
+                QuickBooks vs Excel for small business (2026): costs, limits and when to switch
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/zero-cash-date-for-founders" className={linkCls}>
                 Zero cash date for founders
               </Link>
