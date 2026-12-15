@@ -101,16 +101,18 @@ export const TrustBar = () => (
           {/* Official AWS "Powered by AWS" horizontal logo, Gray 850 for a
               light background, served unmodified (AWS Partner Creative and
               Messaging Guide, pp. 19-20). The product runs on AWS, which is
-              the logo's only permitted use. Kept at 18px tall so it stays
-              smaller and less prominent than the 32px Zensus logo in the
-              navbar; mt-2 keeps the guide's clearspace (the height and width
-              of the logo's "a") from the line above. */}
+              the logo's only permitted use. 22px tall: at 18px its "Powered
+              by" text rendered at about 9px and was hard to read, and 22px
+              still keeps it smaller and less prominent than the 32px Zensus
+              logo in the navbar. mt-3 (12px) keeps the guide's clearspace,
+              the height of the logo's "a" (about 11px at this size), from the
+              line above. */}
           <img
             src={poweredByAwsLogo}
             alt="Powered by AWS"
-            width={102}
-            height={18}
-            className="mt-2 block h-[18px] w-auto"
+            width={125}
+            height={22}
+            className="mt-3 block h-[22px] w-auto"
           />
         </span>
       </Link>
