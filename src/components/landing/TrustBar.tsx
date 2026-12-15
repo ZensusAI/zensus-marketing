@@ -106,13 +106,15 @@ export const TrustBar = () => (
               still keeps it smaller and less prominent than the 32px Zensus
               logo in the navbar. mt-3 (12px) keeps the guide's clearspace,
               the height of the logo's "a" (about 11px at this size), from the
-              line above. */}
+              line above. self-start keeps it left-aligned with the text:
+              in this flex column an img otherwise stretches to the full
+              width and the SVG centers inside it. */}
           <img
             src={poweredByAwsLogo}
             alt="Powered by AWS"
             width={125}
             height={22}
-            className="mt-3 block h-[22px] w-auto"
+            className="mt-3 block h-[22px] w-auto self-start"
           />
         </span>
       </Link>
