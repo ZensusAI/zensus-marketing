@@ -34,7 +34,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "can-quickbooks-forecast-cash-flow": {
-    "wordCount": 3432,
+    "wordCount": 3460,
     "images": [
       "https://zensus.finance/blog/can-quickbooks-forecast-cash-flow/quickbooks-cash-flow-forecast-hero.webp"
     ],
@@ -121,7 +121,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "how-to-build-a-13-week-cash-flow-forecast-in-excel": {
-    "wordCount": 3646,
+    "wordCount": 3674,
     "images": [
       "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp",
       "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-excel-summary.webp"
@@ -196,8 +196,19 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 900
     }
   },
+  "quickbooks-vs-excel": {
+    "wordCount": 1656,
+    "images": [
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-hero.webp",
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-breakeven.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
   "retained-cash-flow": {
-    "wordCount": 3560,
+    "wordCount": 3558,
     "images": [
       "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-hero.webp",
       "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-waterfall.webp",
