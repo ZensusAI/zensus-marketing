@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import plaidLogo from "@/assets/integrations/plaid.svg";
 import quickbooksLogo from "@/assets/integrations/quickbooks-logo-black.png";
 import g2Logo from "@/assets/g2-logo-circle.png";
+import poweredByAwsLogo from "@/assets/brand/powered-by-aws-horiz-gray850.svg";
 
 const G2_REVIEW_URL = "https://www.g2.com/products/zensus/reviews";
 
@@ -28,7 +29,8 @@ const wordmark = "text-[15px] font-semibold leading-none tracking-[-0.01em] text
  *
  * Third-party marks follow the handoff's brand compliance review: the
  * official G2 and QuickBooks files, resized only; the Plaid mark as published
- * (white) on a forest pill; HubSpot and Slack as plain text. G2 lists one
+ * (white) on a forest pill; HubSpot and Slack as plain text; the official
+ * Powered by AWS logo, unmodified, under the security line. G2 lists one
  * review, so the copy never says "rated" or gives an average. The logos stay
  * linked to their integration pages, which the homepage must link to
  * (internal-links.test.ts); the handoff reference has no links there. The
@@ -96,6 +98,24 @@ export const TrustBar = () => (
           <span className={subline}>
             AES-256-GCM tokens · TLS in transit<span className="sr-only">. How we protect your data</span>
           </span>
+          {/* Official AWS "Powered by AWS" horizontal logo, Gray 850 for a
+              light background, served unmodified (AWS Partner Creative and
+              Messaging Guide, pp. 19-20). The product runs on AWS, which is
+              the logo's only permitted use. 22px tall: at 18px its "Powered
+              by" text rendered at about 9px and was hard to read, and 22px
+              still keeps it smaller and less prominent than the 32px Zensus
+              logo in the navbar. mt-3 (12px) keeps the guide's clearspace,
+              the height of the logo's "a" (about 11px at this size), from the
+              line above. self-start keeps it left-aligned with the text:
+              in this flex column an img otherwise stretches to the full
+              width and the SVG centers inside it. */}
+          <img
+            src={poweredByAwsLogo}
+            alt="Powered by AWS"
+            width={125}
+            height={22}
+            className="mt-3 block h-[22px] w-auto self-start"
+          />
         </span>
       </Link>
     </div>
