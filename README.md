@@ -1,0 +1,1 @@
+Screenshots for pull request 254 (Powered by AWS logo on the security and pricing pages). This branch only hosts images for the PR description and is never merged. vercel.json turns off Vercel builds for it. Delete it once the PR is closed.
