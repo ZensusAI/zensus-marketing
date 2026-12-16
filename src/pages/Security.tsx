@@ -16,6 +16,7 @@ import {
   STORE_GROUPS,
 } from "@/components/security/security-content";
 import { useSceneReveal } from "@/components/security/useSceneReveal";
+import poweredByAwsLogoWhite from "@/assets/brand/powered-by-aws-horiz-white.svg";
 import { breadcrumbSchema, HOME_CRUMB } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
@@ -145,6 +146,24 @@ const Security = () => {
                   <dd className="text-balance text-[14px] leading-[1.5] text-forest-muted-strong">
                     {fact.note}
                   </dd>
+                  {/* Official AWS "Powered by AWS" logo under the hosting
+                      fact, the same treatment as the homepage trust bar
+                      (22px tall, unmodified), in the White version because
+                      this scene is dark green (AWS Partner Creative and
+                      Messaging Guide, pp. 19-20: White on dark). mt-1 plus
+                      the 8px gap keeps the guide's clearspace (about 11px). */}
+                  {fact.label === "US data residency" && (
+                    <dd className="mt-1">
+                      <img
+                        src={poweredByAwsLogoWhite}
+                        alt="Powered by AWS"
+                        width={125}
+                        height={22}
+                        loading="lazy"
+                        className="block h-[22px] w-auto"
+                      />
+                    </dd>
+                  )}
                 </div>
               ))}
             </dl>

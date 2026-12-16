@@ -259,6 +259,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/retained-cash-flow" className={linkCls}>
+                Retained cash flow
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/forecast-accounts-receivable" className={linkCls}>
                 How to forecast accounts receivable
               </Link>
@@ -309,6 +314,11 @@ const LlmInfo = () => (
                 className={linkCls}
               >
                 Can QuickBooks forecast cash flow?
+              </Link>
+            </li>
+            <li>
+              <Link to="/blog/quickbooks-vs-excel" className={linkCls}>
+                QuickBooks vs Excel for small business (2026): costs, limits and when to switch
               </Link>
             </li>
             <li>

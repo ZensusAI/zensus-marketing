@@ -10,6 +10,7 @@ import { SITE_URL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics/events";
 import { breadcrumbSchema, faqPageSchema, HOME_CRUMB } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
+import poweredByAwsLogo from "@/assets/brand/powered-by-aws-horiz-gray850.svg";
 
 /*
  * Pricing, from handoff 14-pricing (scroll section 27a, chosen 24 Oct 2026).
@@ -150,6 +151,20 @@ const FirstScreen = () => (
           <span className="text-lg text-muted-foreground">/month</span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">Billed monthly. 1 user. Cancel anytime.</p>
+        {/* Trust line where people decide to start the trial: the same
+            "Encrypted, US-hosted" claim and official Powered by AWS logo as
+            the homepage trust bar (Gray 850 on a light card, 22px tall,
+            unmodified). gap-3 (12px) keeps the AWS guide's clearspace. */}
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <span>Encrypted, US-hosted</span>
+          <img
+            src={poweredByAwsLogo}
+            alt="Powered by AWS"
+            width={125}
+            height={22}
+            className="block h-[22px] w-auto"
+          />
+        </p>
         <ul className="mt-[18px] border-t border-border pt-1.5">
           {FEATURE_GROUPS[1].items.map((item) => (
             <li key={item} className="flex items-start gap-2.5 py-2 text-[15px] leading-[1.4] text-foreground">
