@@ -52,16 +52,38 @@ agree) and `src/components/landing/Hero.test.tsx` (the homepage H1 must appear
 exactly once in the DOM text), and `src/lib/site-url.test.ts` (see below).
 Run the suite before opening a PR.
 
-`.github/workflows/ci.yml` runs the em-dash check, lint, `npm run typecheck` and the
-test suite on every pull request and on every push to `main`. Its Node version comes
-from `.nvmrc`, which says **24** because that is what the Vercel project builds with
+CI runs on **AWS CodeBuild**, project `zensus-marketing-pr-ci` (account 857664077878,
+us-east-1). The project is defined in the `ZensusCi` CDK stack of the `ZensusAI/zensus`
+repo (`infra/ci/lib/projects/marketing-pr-ci.ts`; runbook `docs/runbooks/codebuild-ci.md`
+there, section "Marketing site CI"). It builds every pull request into `main` and every
+push to `main`, started by allowed GitHub accounts only, and posts the commit status
+**`CI passed`**. **Its buildspec is not in this repo**: it is the trusted runner
+`infra/ci/lib/projects/marketing-pr-ci-runner.sh` in the monorepo, so a pull request here
+cannot change how the build runs. The runner clones the commit as an unprivileged user,
+installs Node from `.nvmrc` (a bare major version, or it fails), and runs this repo's
+`scripts/ci/pr-ci.sh` as that user with a fresh environment. `pr-ci.sh` merges the PR
+into `main` (so the merge result is tested, as GitHub's `pull_request` did), runs `npm ci --ignore-scripts`, then the em-dash check,
+lint, `npm run typecheck` and the test suite. Every check runs even if an earlier one
+fails. Run it locally with `BASE_REF=refs/heads/main bash scripts/ci/pr-ci.sh`.
+`src/lib/ci-buildspec.test.ts` fails if a buildspec appears in this repo or the script
+loses a check.
+
+`.nvmrc` says **24** because that is what the Vercel project builds with
 (`nodeVersion: "24.x"`). Keep those two in step: testing on a different major than
-production builds on is how something passes CI and then fails the deploy. It
-deliberately does
-**not** build: Vercel already builds each PR as a preview and each push to `main` for
-production, and that build is slow (Puppeteer prerenders every route). CI covers exactly
-what the Vercel build does not, which before this workflow existed was the tests and
-the typechecker, neither of which ran anywhere automatically.
+production builds on is how something passes CI and then fails the deploy. CI
+deliberately does **not** build: Vercel already builds each PR as a preview and each push
+to `main` for production, and that build is slow (Puppeteer prerenders every route). CI
+covers exactly what the Vercel build does not: the tests and the typechecker.
+
+Security has two layers. The project uses its own fine-grained GitHub token, scoped to this
+repo with commit statuses and webhooks only, never the monorepo's shared connection (whose token
+reaches the private monorepo too). And no code from a pull request runs as root: the runner
+clones the commit anonymously as an unprivileged user and proves that user can reach no
+credential before running `pr-ci.sh`. Never add a `buildspec.yml`, `git-credential-helper`
+or a secret here; the repo is public and the build needs none.
+
+`.github/workflows/ci.yml` is the GitHub Actions workflow this replaced. It is disabled,
+not deleted, as the way back: `gh workflow enable ci.yml`.
 
 ## Single-origin invariant
 
@@ -155,7 +177,7 @@ against `SITE_URL` because Open Graph needs an absolute URL). Optional but encou
 
 ## Deployment
 
-Deployed via Vercel. `main` auto-deploys to production. Optional **Vercel Production** env var: `INDEXNOW_KEY` (32-char hex, same as `public/<key>.txt`) so IndexNow pings do not rely only on the committed key file. The only GitHub Actions workflow is `ci.yml` (lint, typecheck, tests); it needs no secrets, and this repo has none.
+Deployed via Vercel. `main` auto-deploys to production. Optional **Vercel Production** env var: `INDEXNOW_KEY` (32-char hex, same as `public/<key>.txt`) so IndexNow pings do not rely only on the committed key file. CI (lint, typecheck, tests) runs on AWS CodeBuild, not GitHub Actions (see Commands above); it needs no secrets, and this repo has none.
 
 ## ESLint note
 
