@@ -36,16 +36,17 @@ import {
 import { ToolEmailCapture } from "@/components/tools/ToolEmailCapture";
 
 const PAGE_URL = `${SITE_URL}/tools/payroll-calendar`;
-// The title names both years on purpose. Before #127 it read "(and 2026)" and the
-// page held position 7 to 9 for about 230 impressions a day; the day #127 dropped
-// 2026 from the title, those impressions fell by 95% (Search Console, 2026-10-19).
-// Titles are capped at 60 characters with " | Zensus" appended. "Template" was
-// added in October 2026 for "payroll calendar template" searches, where the
-// result above this page was a 2024 template; the slash keeps both years
-// inside the cap.
-const PAGE_TITLE = "2027/2026 Payroll Calendar Template and Pay Periods";
+// Until November 2026 the title named both years on purpose. Before #127 it
+// read "(and 2026)" and the page held position 7 to 9 for about 230 impressions
+// a day; the day #127 dropped 2026 from the title, those impressions fell by 95% (Search Console, 2026-10-19).
+// "Template" was added in October 2026 for "payroll calendar template" searches,
+// where the result above this page was a 2024 template. In November 2026 the
+// title was changed to lead with "2027 Biweekly" and dropped 2026; it renders
+// without a " | Zensus" suffix (like the Float alternatives page) so it fits the
+// 60-character cap.
+const PAGE_TITLE = "2027 Biweekly Payroll Calendar: Free Template + Pay Dates";
 const PAGE_DESCRIPTION =
-  "Free 2027 and 2026 payroll calendar template: every biweekly, weekly, semimonthly and monthly pay date, moved off bank holidays. Excel, CSV and ICS.";
+  "Free 2027 payroll calendar: every biweekly, weekly, semimonthly and monthly pay date, moved off bank holidays. Download as Excel, CSV or a calendar file.";
 
 const linkCls = "font-medium text-primary underline-offset-4 hover:underline";
 
@@ -288,6 +289,9 @@ function PayDateTable({ year, forceOpen }: { year: YearSummary; forceOpen: boole
 const PayrollCalendar = () => {
   const [firstPayDate, setFirstPayDate] = useState(defaultFirstPayDate());
   const [frequency, setFrequency] = useState<PayFrequency>("biweekly");
+  // Controlled so the label can open the list: Radix opens it on a press on the
+  // button itself, and a click on the label alone was a dead click in Clarity.
+  const [frequencyOpen, setFrequencyOpen] = useState(false);
   const [amountPerRun, setAmountPerRun] = useState(21000);
   const [lagDays, setLagDays] = useState(0);
   const [adjust, setAdjust] = useState(true);
@@ -346,7 +350,7 @@ const PayrollCalendar = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{PAGE_TITLE} | Zensus</title>
+        <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={PAGE_URL} />
@@ -422,10 +426,20 @@ const PayrollCalendar = () => {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="frequency">Pay frequency</Label>
+                <Label
+                  htmlFor="frequency"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setFrequencyOpen(true);
+                  }}
+                >
+                  Pay frequency
+                </Label>
                 <Select
                   value={frequency}
                   onValueChange={(value) => setFrequency(value as PayFrequency)}
+                  open={frequencyOpen}
+                  onOpenChange={setFrequencyOpen}
                 >
                   <SelectTrigger id="frequency" aria-label="Pay frequency">
                     <SelectValue />
@@ -714,6 +728,26 @@ const PayrollCalendar = () => {
                   27 pay periods in 2026 or 2027
                 </Link>{" "}
                 explains how that one payday decides which year has the extra run.
+              </p>
+              <p>
+                Running your last payroll of the year? Our{" "}
+                <Link to="/blog/year-end-payroll-checklist" className={linkCls}>
+                  year-end payroll checklist
+                </Link>{" "}
+                covers what to check before December 31 and the filings due in early 2027.
+              </p>
+              <p>
+                To turn these pay dates into a full cost forecast, including the January spike in
+                employer taxes, see{" "}
+                <Link to="/blog/payroll-forecasting" className={linkCls}>
+                  payroll forecasting for 2027
+                </Link>
+                .
+                {" "}For the date each payroll's taxes are due to the IRS, see the{" "}
+                <Link to="/blog/payroll-tax-deadlines-2027" className={linkCls}>
+                  2027 payroll tax calendar
+                </Link>
+                .
               </p>
               <p>
                 For the weekly discipline of knowing whether payroll clears, see{" "}

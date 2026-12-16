@@ -39,6 +39,7 @@ Most businesses make million-dollar decisions (hiring, fundraising timing, contr
 - **QuickBooks**: One-click OAuth connection for accounting data
 - **Plaid**: Direct bank account connection for real-time transaction data
 - **HubSpot**: Subscription and contract revenue sync
+- **Bill.com**: Bills and invoices, including their payment status, through a sync token you create in BILL (read-only)
 
 ### Cash Flow Analysis
 - Expense categorization across 8 business categories
@@ -49,11 +50,13 @@ Most businesses make million-dollar decisions (hiring, fundraising timing, contr
 ## Security
 
 - OAuth tokens are encrypted with AES-256-GCM before storage
-- All stored data and backups are encrypted at rest on AWS, in the us-east-1 region
+- The database, its backups and S3 storage are encrypted at rest on AWS
+- All data is stored in the United States: application data, the database and backups in AWS us-east-1, and sign-in identities with Supabase on AWS us-east-2
 - Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus
+- Bill.com connects with a sync token you create in BILL, encrypted with AES-256-GCM. The connection is read-only, and Zensus never writes to Bill.com
 - Financial data is never sold or used to train AI models
 - Every request is tied to the signed-in user, and data is filtered by that user
-- Optional two-factor authentication with an authenticator app, with 10 single-use recovery codes
+- Two-factor authentication with an authenticator app or a passkey, with 10 single-use recovery codes. It is required to connect or reconnect a bank and while a bank is connected, and optional otherwise
 - Zensus is not SOC 2 certified
 
 ## Pricing
@@ -82,7 +85,7 @@ A few minutes. Connect your bank or QuickBooks with one click, and your cash flo
 Anything about your finances: "When will I run out of cash?", "Can I afford to hire two engineers?", "What if we lose our largest annual contract?", "What happens with 5% monthly churn?"
 
 **Is my financial data secure?**
-Yes. OAuth tokens are encrypted with AES-256-GCM before storage, and all stored data is encrypted at rest on AWS. Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus.
+Yes. OAuth tokens are encrypted with AES-256-GCM before storage, and the database, its backups and S3 storage are encrypted at rest on AWS. Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus.
 
 **Who can see my data?**
 You do. One named Zensus admin can also open a one-hour support session on an account, which needs a second factor and a written reason, and is logged. Your financial data is never sold or used to train AI models.
@@ -241,6 +244,73 @@ What the cash conversion cycle (CCC) is, how to calculate it, how to improve it,
 - A one-column Excel calculator: =AVERAGE(B3:B4)/B10*B2 for DIO, =AVERAGE(B5:B6)/B9*B2 for DSO, =AVERAGE(B7:B8)/B10*B2 for DPO, and =B12+B13-B14 for CCC.
 - For dated cash planning, pair CCC with a 13-week cash flow forecast. Zensus builds one from bank (Plaid), QuickBooks and HubSpot data, with monthly, weekly, daily and 13-week views and Slack alerts.
 
+### Cash Flow Forecasting for Professional Services Firms: A Practical 13-Week Guide
+https://zensus.finance/blog/cash-flow-forecasting-professional-services
+
+How consulting, IT, agency, architecture, engineering and accounting firms build a rolling 13-week cash flow forecast around retainers, milestone billing, unbilled work in progress and payroll. Key facts from the guide:
+
+- Service firms often pay salaries and contractors before clients pay. A $120,000 engagement with $90,000 of costs may need up to $90,000 financed before the client pays at completion, depending on when those costs are paid.
+- Work-to-cash cycle: work performed, unbilled WIP, invoice issued, accounts receivable, cash collected. In the example, work begun January 4 is paid March 25, about 11½ weeks later.
+- Billable utilization = billable hours ÷ available hours × 100. SPI Research's 2026 benchmark reports 67.6% average utilization in 2025, down from 68.9% in 2024. At 10 consultants, 1,600 hours and $150 an hour, falling from 75% to 60% cuts potential billings by $36,000 a month while payroll stays the same.
+- Worked example: a 15-person consulting firm opens with $80,000, expects $268,000 of client payments and pays out $309,000 over 13 weeks, ending at $39,000 with a low of $35,000 in Week 7 against a $30,000 reserve. If one $45,000 milestone arrives four weeks late, cash breaches the reserve in Week 4 and falls to −$10,000 in Week 7, though the Week 13 balance is unchanged.
+- Model scenarios such as delayed milestones, losing a major retainer, hiring, falling utilization, delayed pipeline, higher contractor costs and partner distributions; compare them on lowest cash balance, reserve breach and funding needed.
+- Keep signed deals, scheduled invoices and cleared deposits separate, and do not count a milestone twice as both an invoice and a scheduled payment.
+- Zensus connects bank accounts (Plaid), QuickBooks and HubSpot; it places QuickBooks invoices and bills and HubSpot subscription payments on their dates, offers plain-English scenario modeling, and sends Slack alerts when the 30-day projection dips below a set threshold.
+
+### Net Working Capital: Formula, Calculator, and How It Impacts Cash Flow
+https://zensus.finance/blog/net-working-capital
+
+How to calculate net working capital (NWC), what positive and negative working capital mean, operating NWC, and why positive working capital does not guarantee positive cash flow. Includes a free NWC calculator and a scenario planner. Key facts from the guide:
+
+- Net working capital = current assets − current liabilities, from the balance sheet. Current assets are expected to be converted to cash, sold or consumed within one year or the operating cycle, whichever is longer.
+- Worked example: a marketing agency with $85,000 of current assets ($20,000 cash, $60,000 receivables, $5,000 prepaid) and $40,000 of current liabilities has $45,000 of NWC, a current ratio of 2.13, a quick ratio of 2.00 and a cash ratio of 0.50.
+- Operating NWC excludes cash, non-operating investments and interest-bearing debt; the agency's operating NWC is $30,000. An increase in operating NWC absorbs cash, so a growing company with $25,000 of profit and a $30,000 NWC increase has −$5,000 of operating cash flow.
+- Negative NWC is not always bad: a SaaS company with $90,000 of current assets ($80,000 cash) and $115,000 of current liabilities ($100,000 of it deferred revenue) has −$25,000 NWC and still holds cash.
+- Timing: if the agency's $30,000 customer payment arrives two weeks late, weekly cash falls to −$15,000 in Week 3, even though total receipts ($40,000), payments ($45,000) and ending cash ($15,000) are unchanged.
+- Cash release from a shorter cash conversion cycle, for $1.2M of credit sales and $480K of COGS: collecting 10 days faster releases $32,877, 5 fewer inventory days $6,575, 5 more supplier days $6,575, a $46,027 one-time release, not profit.
+- There is no universal right amount of NWC; a current ratio of 1.5 to 2.0 is only a reference point. Review NWC monthly and projected cash weekly.
+- Zensus connects QuickBooks, bank accounts and HubSpot to build a forward cash forecast with scenarios, weekly and daily views and Slack alerts.
+
+### Retained Cash Flow: Formula, Examples, and How to Improve It
+https://zensus.finance/blog/retained-cash-flow
+
+What retained cash flow (RCF) is, how to calculate it, how it differs from retained earnings, free cash flow and net income, and why it cannot predict a cash shortage on its own. Includes a free retained cash flow calculator. Key facts from the guide:
+
+- Simplified formula used in the guide: retained cash flow = operating cash flow − cash dividends paid, assuming dividends are not already deducted in operating cash flow. Owner-run businesses subtract owner cash distributions instead. RCF is not a standardized line item; credit analysis often uses adjusted funds from operations (FFO) − dividends.
+- Worked example, one quarter at a fictional professional services firm: net income $80,000, operating cash flow $50,000, cash dividends $15,000, so RCF is $35,000. After $20,000 of capital expenditures and $10,000 of debt principal repayments, cash rises by $5,000, from $40,000 to $45,000. Free cash flow (operating cash flow − capital expenditures) is $30,000.
+- Retained earnings are accumulated accounting profit on the balance sheet: $250,000 + $80,000 − $15,000 = $315,000 for the same firm, while its bank balance is $45,000. Neither retained earnings nor RCF equals cash available to spend.
+- RCF to debt ratio = annual RCF ÷ outstanding debt × 100; $120,000 ÷ $400,000 = 30%. There is no universal ideal ratio.
+- Collecting receivables 20 days faster on $1.2 million of annual credit sales releases about $65,753 of working capital once, not additional profit.
+- Timing: with $45,000 of opening cash and a $30,000 minimum reserve, a $25,000 customer payment arriving two weeks late drops weekly closing cash to $19,000 in Week 3, $11,000 below the reserve, though both scenarios end the 13 weeks at $72,000.
+- Zensus connects bank accounts, QuickBooks and HubSpot to build a rolling cash flow forecast, compare scenarios and send Slack alerts when projected cash crosses a set threshold.
+
+### How to Forecast Accounts Receivable: The DSO Method, and When to Go Invoice by Invoice
+https://zensus.finance/blog/forecast-accounts-receivable
+
+How to forecast accounts receivable (AR) with days sales outstanding (DSO), why a DSO average hides which week cash arrives, and how to forecast collections invoice by invoice for a weekly cash forecast. Key facts from the guide:
+
+- DSO = (accounts receivable ÷ credit sales for the period) × days in the period. Forecasted AR = DSO × (forecasted credit sales ÷ days in the period). Expected collections = opening AR + forecasted credit sales − forecasted closing AR.
+- Worked example: an 8-person team with about $1.4 million of revenue on 30-day terms has $175,000 of AR and $350,000 of quarterly credit sales, a DSO of 45 days. With $116,667 of January sales over 31 days, forecasted closing AR is $169,355 and the DSO method expects $122,312 of January collections, about $27,600 a week.
+- Invoice by invoice: take each open invoice's due date, add how late that customer usually pays (from their last six to twelve invoices), move it to a weekday, and add up the expected payments by week.
+- The same $175,000 of open invoices gives January collections of $40,000, $30,000, $5,000 and $40,000 by week ($115,000), against payroll of $40,104 on Jan 8 and $39,617 on Jan 22, 2027. Week 3 expects $5,000 in the same week a $39,617 payroll leaves; the largest customer's $40,000 and another customer's $20,000, both due in January, arrive in February.
+- Collection rates by aging bucket are a middle path for many small customers: apply historical 30-day collection rates to each aging group. It gives a better monthly figure than DSO but still not the week.
+- Use DSO for budgets and year-end AR, aging-bucket rates for monthly collections across many small customers, and invoice by invoice for the next 13 weeks and late-payment scenarios.
+- Zensus builds a cash flow forecast from bank (Plaid), QuickBooks and HubSpot data, shows open invoices on their due dates next to payroll and bills (overdue invoices moved two weeks out), and sends a Slack alert if the 30-day projection drops below a cash floor.
+
+### What Is Overhead? Costs, Examples, Formulas & Cash Flow Impact
+https://zensus.finance/blog/what-is-overhead
+
+What overhead costs are, how to calculate the overhead ratio and an overhead allocation rate, and how the timing of overhead payments affects cash flow. Key facts from the guide:
+
+- Overhead costs are the indirect expenses a business incurs to support its operations, such as office rent, insurance, administrative salaries and accounting software. They can't be traced directly to a particular product or service.
+- Direct versus indirect describes cost attribution; fixed versus variable describes cost behavior. Overhead can be fixed, variable or semi-variable (mixed).
+- Total overhead is the sum of indirect costs for a period. Worked example: a consulting agency with $13,450 of monthly overhead and $80,000 of revenue has an overhead ratio of 16.81% (overhead ÷ revenue × 100).
+- Overhead allocation rate = overhead to allocate ÷ allocation-base units. $12,000 of budgeted overhead over 600 direct labor hours is $20 per hour, so a 40-hour project carries $800 of overhead.
+- There is no universal healthy overhead percentage; it depends on industry, business model, growth stage and cost classification.
+- Administrative overhead is commonly an operating expense; manufacturing overhead may be allocated to inventory and recognized in COGS when goods are sold.
+- Overhead affects profit when it is expensed and cash when it is paid. In a 13-week example, delaying one $18,000 customer payment by four weeks leaves total collections ($90,000) and ending cash ($30,250) unchanged but lowers the lowest weekly balance from $30,250 to $14,250, in Week 5.
+- Zensus builds a forward cash forecast from connected bank, QuickBooks and HubSpot data, with scenario planning, so a business can see when overhead payments will reduce its cash balance.
+
 ### Can QuickBooks Forecast Cash Flow?
 https://zensus.finance/blog/can-quickbooks-forecast-cash-flow
 
@@ -252,6 +322,18 @@ Yes, QuickBooks Online can forecast cash flow; the guide covers its features, a 
 - Intuit Intelligence adds 12-month forecasts and scenario analysis and needs at least two years of transaction history; Intuit Enterprise Suite adds three-way financial forecasts.
 - Worked example: a $60,000 customer payment arriving two weeks late leaves the month-end balance at $85,000 but drops the lowest week from $55,000 to $25,000, $15,000 below a $40,000 reserve.
 - QuickBooks Desktop 2022 and later have no Cash Flow Projector. Zensus is independent of Intuit and builds a weekly forecast on QuickBooks Online data, Plaid bank data, and HubSpot invoices and subscriptions.
+
+### QuickBooks vs Excel for Small Business (2026): Costs, Limits and When to Switch
+https://zensus.finance/blog/quickbooks-vs-excel
+
+An honest 2026 comparison of QuickBooks Online and Excel for keeping a small business's books: what each costs, when Excel is enough, and when to switch. Key facts from the guide:
+
+- QuickBooks Online is accounting software: it pulls in bank transactions, sends and tracks invoices, handles sales tax and keeps double-entry books. Excel is a spreadsheet: flexible and often already paid for, but everything is entered and checked by hand.
+- QuickBooks Online list prices after the August 2026 increase: Simple Start $38 a month (1 user), Essentials $85 (3 users), Plus $140 (5 users), Advanced $340 (25 users). QuickBooks Payroll is a separate subscription.
+- Excel comes with Microsoft 365: Business Basic is $7 per user a month (web and mobile Excel) and Business Standard $14 (desktop apps), after the July 1, 2026 increase, on an annual commitment.
+- Breakeven: divide the plan price by what an hour of bookkeeping is worth. At $50 an hour, Simple Start must save 0.8 hours a month to pay for itself, Essentials 1.7, Plus 2.8 and Advanced 6.8.
+- Excel is enough with a few dozen transactions a month or fewer, no payroll, no or simple sales tax, one person keeping the books and few invoices. Switch when hiring, chasing invoices, collecting sales tax in more than one place, sharing the books, or needing financials for a loan, investor or buyer.
+- Most growing businesses use both: QuickBooks for the books and a spreadsheet for forecasts, budgets and scenarios. Zensus connects to QuickBooks and the bank (through Plaid) so the cash forecast updates itself, moves overdue invoices two weeks out, and sends a Slack alert when the 30-day projection drops below a set floor.
 
 ### Zero Cash Date for Founders
 https://zensus.finance/blog/zero-cash-date-for-founders
@@ -304,6 +386,62 @@ Which months have three biweekly paydays in 2027, and how to plan the cash. Key 
 - January 1, 2027 is a federal bank holiday. If that payday is paid on December 31, 2026, the three-paycheck months are July and December and 2027 has 26 actual paydays. If it is paid on January 4, 2027, January still has three payments.
 - At $40,000 per biweekly run, a three-paycheck month needs $120,000 against $80,000, a 50% increase in payroll cash that month, not in labor cost.
 
+### Payroll Forecasting: How to Forecast Payroll Costs and Cash for 2027
+https://zensus.finance/blog/payroll-forecasting
+
+How to forecast payroll for 2027 by pay date: fully loaded cost per employee, employer taxes that spike in January, and the weeks payroll cash leaves the bank. Key facts from the guide:
+
+- Forecast payroll by pay date, not by month or year: for each pay date, add wages, employer taxes, benefits and fees, and track each tax's yearly cap.
+- 2027 federal figures: Social Security 6.2% up to a $192,300 wage base (up from $184,500 in 2026), so the most an employer pays per employee is $11,922.60, $483.60 more than the 2026 maximum of $11,439. Medicare 1.45% with no limit. FUTA 6.0%, usually 0.6% after the state credit, on the first $7,000 ($42 per employee).
+- The 0.9% Additional Medicare Tax on pay above $200,000 is withheld from the employee only; employers don't match it.
+- Social Security, FUTA and state unemployment wage bases reset on January 1, so the first paychecks of the year cost the most. A flat 7.65% budget is too low for the first quarter and too high for the last.
+- Worked example: 8 employees, $940,000 in wages, paid every two weeks on Fridays from Jan 8 to Dec 24, 2027 (26 paychecks of $36,153.85), with an example SUTA of 2.7% on the first $9,000. Employer tax is $3,950.54 on Jan 8 and $1,811.92 on Dec 24.
+- In that example, Q1 2027 employer tax is $18,874.62 against a flat 7.65% budget of $16,594.62, $2,280.00 more. The full year is $73,235.20 against $71,910.00 (7.79% of wages, 8.70% in Q1).
+- January 2027 deadlines: Fri, Jan 15 for monthly depositors' December taxes; Mon, Feb 1 (Jan 31 is a Sunday) for Form 941 for Q4 2026, Form 940, W-2s and the last 2026 FUTA deposit.
+- Jan 1, 2027 is a Friday, so a biweekly schedule that pays on Jan 1 has 27 scheduled paydays in 2027, unless the Jan 1 run is paid early on Dec 31, 2026.
+- Zensus shows payroll as a recurring outflow on its real pay dates in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot, and sends a Slack alert if the 30-day projection drops below a cash floor.
+
+### When Are Payroll Taxes Due? The 2027 Payroll Tax Calendar
+https://zensus.finance/blog/payroll-tax-deadlines-2027
+
+Every federal payroll tax deposit and filing date for 2027, which deposit schedule applies, and when each payment actually leaves the bank. Key facts from the guide:
+
+- Payroll taxes are deposited monthly, by the 15th of the next month, or semiweekly, a few days after each payday. The IRS sets the schedule from a lookback period: for 2027, July 1, 2025 through June 30, 2026. $50,000 or less is monthly; more than $50,000 is semiweekly.
+- Semiweekly: paydays Wednesday to Friday are deposited by the following Wednesday; paydays Saturday to Tuesday by the following Friday. A Friday, Jan 8, 2027 payroll is due by Wednesday, Jan 13.
+- New businesses are monthly depositors in their first calendar year. $100,000 or more accumulated on any day must be deposited by the next business day. Under $2,500 for the current or previous quarter can be paid with the return.
+- 2027 monthly deposit dates: Jan 15, Feb 16, Mar 15, Apr 15, May 17, Jun 15, Jul 15, Aug 16, Sep 15, Oct 15, Nov 15 and Dec 15; December 2027 taxes are due Tuesday, Jan 18, 2028.
+- Form 941 is due Mon, Feb 1, 2027 (Q4 2026), Fri, Apr 30, Mon, Aug 2 and Mon, Nov 1, 2027, or by Feb 10, May 10, Aug 10 and Nov 10 if every deposit was on time. Q4 2027 is due Jan 31, 2028.
+- Form 940 for 2026 and W-2s are due Mon, Feb 1, 2027. FUTA is deposited only once it is over $500, by the last day of the month after the quarter.
+- Failure-to-deposit penalty: 2% for 1 to 5 days late, 5% for 6 to 15 days, 10% after that, 15% if unpaid more than 10 days after the first IRS notice. Responsible people can be personally liable for 100% of withheld tax that isn't paid over.
+- Worked example (8 people, $940,000 a year, paid every other Friday): the Jan 8, 2027 payroll costs $40,104.39 and leaves the bank as $27,965.00 net pay on Jan 8, a $10,954.62 federal deposit on Jan 13, $976.15 of state unemployment in late April and $208.62 of FUTA on Jan 31, 2028.
+- Zensus shows payroll and its tax payments on the dates they leave the bank, in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
+
+### Year-End Payroll Checklist 2026: What to Do Before Your Last Payroll and What's Due in 2027
+https://zensus.finance/blog/year-end-payroll-checklist
+
+What employers should check before their last 2026 payroll, the federal filing deadlines from January to March 2027, and the cash those weeks need. Key facts from the guide:
+
+- Wages count in the year they're paid, not earned. Christmas Day (Fri, Dec 25, 2026) and New Year's Day (Fri, Jan 1, 2027) are bank holidays, so Friday paydays on those dates are usually paid on Thu, Dec 24 and Thu, Dec 31, and both go on the 2026 W-2.
+- Before the last 2026 payroll: add year-end bonuses and taxable fringe benefits, check every employee's legal name, Social Security number and address, and reconcile year-to-date wages and taxes against the 2026 Form 941s. The 1099-NEC reporting threshold rose to $2,000 for payments made in 2026, up from $600.
+- A $5,000 bonus costs the employer $5,382.50 with 7.65% Social Security and Medicare, or $5,072.50 for an employee already past the Social Security wage base.
+- 2027 deadlines: Fri, Jan 15 December deposit for monthly depositors; Mon, Feb 1 Forms W-2, W-3, 1099-NEC, Q4 Form 941 and Form 940 (Jan 31, 2027 is a Sunday); Wed, Feb 10 if every deposit was on time; Tue, Feb 16 new Form W-4 from employees claiming exempt (Feb 15 is Washington's Birthday); Tue, Mar 2 Form 1095-C to employees; Wed, Mar 31 Forms 1094-C and 1095-C e-filed with the IRS.
+- For 2027, update the Social Security wage base to $192,300 (from $184,500), load the new state unemployment rate and check minimum wage changes. California's 2026 FUTA rate is 2.1%, adding up to $105 per employee to Form 940.
+- January is often the tightest month for payroll cash: payroll taxes reset, year-end balances come due Feb 1, and bonuses and renewals land in the same weeks. Zensus shows payroll on its pay dates next to expected invoices in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
+
+### How Much Cash Reserves Should a Business Have? Set a Cash Floor That Fits
+https://zensus.finance/blog/business-cash-reserves
+
+How much cash reserves a business should have: the common rules compared, and a cash floor sized from the heaviest four weeks of payments, with a worked example. Key facts from the guide:
+
+- A business cash reserve is money kept available to cover payments when income is late, lower than expected or stops for a while. It is separate from the cash planned for this month.
+- Common rules: 3 to 6 months of operating expenses (Wells Fargo, SCORE); 9 to 12 months for seasonal or downturn-sensitive businesses (Wells Fargo); 10% to 30% of annual revenue (Anders CPA: 10% stable, 20% moderate growth, 30% fast-growing or unpredictable); enough to last until new money arrives (SCORE: about 3 to 5 days for your own funds, two months for a bank loan, 6 to 9 months for angel investment).
+- A 2016 JPMorgan Chase Institute study of 597,000 small businesses found a median cash buffer of 27 days; a quarter had less than 13 days.
+- Cash floor method: list payments by date for the next 12 months, find the four weeks with the most going out (often January: two payrolls with employer taxes at their highest, plus annual renewals), and add the largest customer payment that could arrive late. The reserve target is the floor plus extra for the time it would take to raise more cash.
+- Worked example: the 8-person, $940,000-payroll team from the payroll forecasting guide, with $1.4 million revenue and about $104,300 average monthly spending. January 1 to 28, 2027: payrolls of $40,104 (Jan 8) and $39,617 (Jan 22), $18,600 monthly bills and $15,000 annual renewals, $113,321 in total, plus one late $40,000 customer payment gives a cash floor of $153,321.
+- For that team: 27 days of spending is about $92,600; the floor is about $153,300 (about six weeks of average spending); 10% to 30% of revenue is $140,000 to $420,000; 3 to 6 months of expenses is about $312,900 to $625,700, which holds $160,000 to $470,000 more than the floor.
+- Keep the reserve in a separate account reachable within a few days. The FDIC insures $250,000 per depositor, per insured bank, for each ownership category; corporation and partnership accounts are insured separately from the owners' personal accounts, while a sole proprietor's business account is counted with the owner's personal accounts.
+- Zensus lets you set a cash floor, projects the balance from bank, QuickBooks and HubSpot data, and sends a Slack alert if the next 30 days cross the floor.
+
 ### Cash Flow Forecasting for Agencies
 https://zensus.finance/blog/cash-flow-forecasting-for-agencies
 
@@ -323,10 +461,12 @@ https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel
 
 An eight-step build of a 13-week cash flow forecast in Excel, in the same layout as the free Zensus template. Key facts from the guide:
 
-- The sheet has 13 weekly columns (B to N): dates in row 5, opening cash in row 6, cash in in rows 8 to 10, total cash in in row 11, cash out in rows 13 to 18, total cash out in row 19, net cash flow in row 20, closing balance in row 21, the cash floor in row 23, and the status check in row 24.
+- The sheet has 13 weekly columns (B to N): dates in row 5 (or =TODAY()-WEEKDAY(TODAY(),3) for the current Monday), opening cash in row 6, cash in in rows 8 to 10, total cash in in row 11, cash out in rows 13 to 18, total cash out in row 19, net cash flow in row 20, closing balance in row 21, the cash floor in row 23, the status check in row 24, headroom in row 25, and a summary block in rows 27 to 30.
 - Six formulas do the calculating: total cash in =SUM(B8:B10), total cash out =SUM(B13:B18), net cash flow =B11-B19, closing balance =B6+B20, next opening balance =B21, and the floor check =IF(B21<$B$23,"BELOW FLOOR","OK"). Week dates step with =B5+7.
 - Enter each amount in the week the cash moves: a $20,000 invoice sent at the start of week 2 on 30-day terms from a customer who pays 10 days late belongs in week 7. Biweekly payroll goes only in the weeks it is paid, never divided across every week.
 - Worked example: $100,000 opening cash and a $25,000 floor, with $12,000 collected every week and $28,000 biweekly payroll plus $6,000 payroll taxes. The quarter ends at $42,500, but week 7 closes at $23,500 and week 11 at $15,500. Moving a $9,000 software renewal a week later and a $48,000 receipt a week earlier clears both.
+- A summary block below the grid finds the riskiest week in one cell: lowest closing cash =MIN(B21:N21), lowest week =INDEX(B4:N4,MATCH(B27,B21:N21,0)), weeks below floor =COUNTIF(B24:N24,"BELOW FLOOR"), and largest shortfall =MAX(0,$B$23-B27). A headroom row (=B21-$B$23) shows how far above or below the floor each week closes. In the worked example the block shows $15,500 in week 11, two weeks below the floor, and a $9,500 shortfall.
+- Optional SUMIFS setup: keep dated transactions on a separate sheet and let =SUMIFS(Transactions!$C:$C,Transactions!$B:$B,$A8,Transactions!$A:$A,">="&B$5,Transactions!$A:$A,"<"&B$5+7) place each one in its week, so moving a payment date moves it in the forecast.
 - A positive week-end balance can hide a mid-week shortfall: $20,000 on Monday and a $30,000 payroll on Tuesday leave the account $10,000 short before a Friday collection.
 - Update every Monday: compare last week to the bank, archive it as actuals, roll the weeks forward, and add a new week 13. Four quick tests catch broken links and overwritten formulas.
 - Zensus does the same from bank (Plaid), QuickBooks, and HubSpot data, with monthly, weekly, daily, and 13-week views and Slack alerts when the 30-day projection drops below a threshold.
@@ -379,7 +519,7 @@ Comparison based on each vendor's own pages, read on 5 October 2026. Cash Flow F
 ### Float alternatives
 https://zensus.finance/compare/float-alternatives
 
-Five Float alternatives compared from each vendor's own pages as of September 2026, listed by starting price. Pulse: $29/mo, QuickBooks Online sync from $59/mo, 30-day trial that charges the card at the end. Cash Flow Frog: from $33/mo billed yearly (early-bird rate, set by revenue), seven accounting platforms including Xero and QuickBooks Desktop, direct bank feed via Plaid, no CRM connection, 14-day trial with no card. Futrli: $40/mo excl. VAT for 1 to 5 licenses, daily and 3-way forecasting, Xero, QuickBooks Online, Sage, 14-day trial with no card. Helm: $50/mo for the first connected business (currency not stated), Xero, QuickBooks Online, Sage Accounting, 12-month forecasts, unlimited scenarios. Zensus: $199/mo, Plaid bank feed, QuickBooks, HubSpot subscription sync, Slack alerts, no Xero. Float stays the better fit for Xero users who need multi-entity consolidation, and Float Essentials ($130/mo) costs less than Zensus.
+Five Float alternatives compared from each vendor's own pages as of September 2026, listed by starting price. Pulse: $29/mo, QuickBooks Online sync from $59/mo, 30-day trial that charges the card at the end. Futrli: $40/mo excl. VAT for 1 to 5 licenses, daily and 3-way forecasting, Xero, QuickBooks Online, Sage, 14-day trial with no card. Helm: $50/mo for the first connected business (currency not stated), Xero, QuickBooks Online, Sage Accounting, 12-month forecasts, unlimited scenarios. Cash Flow Frog: $69/mo on monthly billing, or $55/mo billed yearly, for up to $1M revenue (price rises with revenue), seven accounting platforms including Xero and QuickBooks Desktop, direct bank feed via Plaid, no CRM connection, 14-day trial with no card. Zensus: $199/mo, Plaid bank feed, QuickBooks, HubSpot subscription sync, Slack alerts, no Xero. Float stays the better fit for Xero users who need multi-entity consolidation, and Float Essentials ($130/mo) costs less than Zensus.
 
 ## QuickBooks Online cash flow forecasting software
 
@@ -423,6 +563,7 @@ Free XLSX template: 13 weekly columns with inflow and outflow line items, chaine
 - QuickBooks integration: https://zensus.finance/integrations/quickbooks
 - HubSpot integration: https://zensus.finance/integrations/hubspot
 - Slack integration: https://zensus.finance/integrations/slack
+- Bill.com connection (read-only), described on Security: https://zensus.finance/security
 - Zensus vs Float: https://zensus.finance/compare/zensus-vs-float
 - Zensus vs Pulse: https://zensus.finance/compare/zensus-vs-pulse
 - Zensus vs Cash Flow Frog: https://zensus.finance/compare/zensus-vs-cash-flow-frog

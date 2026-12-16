@@ -33,7 +33,14 @@ const read = (...parts: string[]) =>
 const ORIGIN = SITE_URL;
 
 /**
- * Public static route paths declared in App.tsx, minus :params, the catch-all
+ * Routes that are served and prerendered but deliberately kept out of search
+ * and navigation: no sitemap entry, no social card, no /sitemap page link.
+ * /status is the outage page the product app redirects to; it is noindex.
+ */
+const NOINDEX_ROUTES = ["/status"];
+
+/**
+ * Static route paths declared in App.tsx, minus :params, the catch-all
  * and PRIVATE_ROUTES (which private-routes.test.ts checks are absent from every
  * list this file checks they are present in).
  */
@@ -85,7 +92,8 @@ function routeToCardSlug(route: string): string {
 }
 
 describe("route coverage", () => {
-  const app = appRoutes();
+  const allApp = appRoutes();
+  const app = allApp.filter((p) => !NOINDEX_ROUTES.includes(p));
   const staticSitemap = sitemapPaths().filter((p) => !p.startsWith("/blog/"));
   const topicPaths = BLOG_TOPICS.map((t) => `/blog/topic/${t.id}`).sort();
 
@@ -96,7 +104,7 @@ describe("route coverage", () => {
   });
 
   it("prerenders every static route in App.tsx", () => {
-    expect(prerenderRoutes()).toEqual(app);
+    expect(prerenderRoutes()).toEqual(allApp);
   });
 
   it("lists every static route in the sitemap", () => {
@@ -129,12 +137,23 @@ describe("route coverage", () => {
     expect(ogCardSlugs()).toEqual(app.map(routeToCardSlug).sort());
   });
 
-  // The /sitemap page lists static routes by hand (posts come from the blog
-  // loader), so a new route would otherwise be missing from it unnoticed.
-  it("links every static route from the /sitemap page", () => {
+  // The /sitemap page lists every URL in sitemap.xml on its own
+  // (src/pages/Sitemap.test.tsx), but a static route's name and one-liner
+  // come from STATIC_PAGES. Without an entry it still appears, under "Other
+  // pages" with a name made from its path, so require the copy here.
+  it("gives every static route a name on the /sitemap page", () => {
     const source = read("src", "pages", "Sitemap.tsx");
-    const linked = new Set([...source.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]));
-    const missing = app.filter((p) => p !== "/sitemap" && !linked.has(p));
-    expect(missing).toEqual([]);
+    const block = source.match(/const STATIC_PAGES[^=]*= \{([\s\S]*?)\n\};/);
+    if (!block) throw new Error("STATIC_PAGES not found in Sitemap.tsx");
+    const named = new Set([...block[1].matchAll(/^\s*"(\/[^"]*)":\s*\{/gm)].map((m) => m[1]));
+    expect(app.filter((p) => !named.has(p))).toEqual([]);
+  });
+
+  it("keeps noindex routes out of the sitemap and social cards, but serves them", () => {
+    for (const route of NOINDEX_ROUTES) {
+      expect(allApp).toContain(route);
+      expect(sitemapPaths()).not.toContain(route);
+      expect(ogCardSlugs()).not.toContain(routeToCardSlug(route));
+    }
   });
 });

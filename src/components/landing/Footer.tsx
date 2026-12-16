@@ -17,7 +17,7 @@ import claudeLogo from "@/assets/ai/claude.svg";
 import geminiLogo from "@/assets/ai/gemini.svg";
 import grokLogo from "@/assets/ai/grok.png";
 import perplexityLogo from "@/assets/ai/perplexity.svg";
-import { HERO_MESH } from "./hero-mesh";
+import { MESH_WAVES } from "./hero-mesh";
 
 // The footer shows the registered Delaware office only. The Houston address
 // was taken off the footer at the owner's request (30 Oct 2026); it stays in
@@ -231,7 +231,7 @@ function AskAiCard() {
                   on && "-translate-y-0.5 shadow-[0_0_0_2px_hsl(var(--sage-light)),0_6px_14px_rgba(0,0,0,.4)] motion-reduce:translate-y-0",
                 )}
               >
-                <img src={ai.logo} alt="" width={20} height={20} loading="lazy" decoding="async" className="h-5 w-5 object-contain min-[760px]:h-[17px] min-[760px]:w-[17px] min-[1280px]:h-5 min-[1280px]:w-5" />
+                <img src={ai.logo} alt={`${ai.name} logo`} width={20} height={20} loading="lazy" decoding="async" className="h-5 w-5 object-contain min-[760px]:h-[17px] min-[760px]:w-[17px] min-[1280px]:h-5 min-[1280px]:w-5" />
               </a>
             </li>
           );
@@ -263,9 +263,9 @@ const Footer = () => {
   return (
     <footer ref={ref} className="relative overflow-hidden border-border bg-background px-5 [:root:not(.theme-cream)_&]:border-t pt-14 text-foreground min-[760px]:px-8 min-[760px]:pt-[88px]">
       <picture>
-        <source media={`(min-width: ${HERO_MESH.switchPx}px)`} srcSet={HERO_MESH.wide} />
+        <source media={`(min-width: ${MESH_WAVES.switchPx}px)`} srcSet={MESH_WAVES.wide} />
         <img
-          src={HERO_MESH.narrow}
+          src={MESH_WAVES.narrow}
           alt=""
           aria-hidden
           loading="lazy"
@@ -284,7 +284,7 @@ const Footer = () => {
             {/* Brand sign-off: same lockup drawing as the navbar and OG cards
                 (32px tile, 22px name, -0.02em tracking, 9px gap). */}
             <Link to="/" aria-label="Zensus home" className={cn("inline-flex w-fit items-center gap-[9px]", focusRing)}>
-              <img src={zensusLogo} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+              <img src={zensusLogo} alt="" aria-hidden width={32} height={32} className="h-8 w-8 rounded-lg" />
               <span className="text-[22px] font-semibold tracking-[-0.02em] text-foreground">Zensus</span>
             </Link>
             <p className="mt-[22px] max-w-[640px] text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-foreground min-[760px]:text-[34px]">
@@ -414,8 +414,10 @@ const Footer = () => {
             4 Nov 2026), sitewide because the footer is. Counsel to confirm
             the wording. */}
         <p className="mt-4 text-pretty text-center text-xs leading-[1.5] text-muted-foreground min-[760px]:text-left">
-          Plaid, QuickBooks, HubSpot, Slack and G2 are trademarks of their respective owners. Slack is a registered
-          trademark and service mark of Slack Technologies, Inc. Use of these names does not imply endorsement.
+          Plaid, QuickBooks, HubSpot, Slack and G2 are trademarks of their respective owners. Slack is a
+          registered trademark and service mark of Slack Technologies, Inc. Gmail&trade; and Google Drive&trade; are
+          trademarks of Google LLC. BILL and the BILL logo are trademarks belonging to BILL Operations, LLC. Use of
+          these names does not imply endorsement.
         </p>
       </div>
       <div className="h-6 min-[760px]:h-10" />

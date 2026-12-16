@@ -4,12 +4,14 @@
 
 Zensus helps businesses of any size know exactly when their cash runs out, and what to do about it. Connect QuickBooks, your bank account via Plaid, or HubSpot subscriptions. Get real-time cash flow projections and ask your cash flow agent questions about your business survival.
 
+Every page on this site also has a Markdown version at the same address with .md on the end, for example /pricing.md. The home page is /index.md.
+
 ## Key Features
 
 - Real-time cash flow projection with zero-cash date
 - Multi-turn scenario planning in chat (hiring, churn, one-off costs, revenue and subscription changes)
 - Subscription-intelligent revenue projections (annual, quarterly, monthly contracts)
-- Direct integrations: QuickBooks, Plaid bank feeds, HubSpot
+- Direct integrations: QuickBooks, Plaid bank feeds, HubSpot, Bill.com (read-only)
 - Expense categorization across 8 business categories
 - Monthly, weekly, daily, and 13-week cash flow views
 - Slack alerts when the 30-day cash projection drops below your threshold
@@ -49,10 +51,20 @@ Businesses of any size with variable revenue, complex hiring plans, annual contr
 - [What Happens If You Miss Payroll?](https://zensus.finance/blog/what-happens-if-you-miss-payroll)
 - [27 Pay Periods in 2026 or 2027?](https://zensus.finance/blog/27-pay-periods-2026-2027)
 - [Which Months Have 3 Paychecks in 2027?](https://zensus.finance/blog/which-months-have-3-paychecks-2027)
+- [Payroll Forecasting for 2027](https://zensus.finance/blog/payroll-forecasting)
+- [When Are Payroll Taxes Due? The 2027 Payroll Tax Calendar](https://zensus.finance/blog/payroll-tax-deadlines-2027)
+- [Year-End Payroll Checklist 2026](https://zensus.finance/blog/year-end-payroll-checklist)
+- [How Much Cash Reserves Should a Business Have?](https://zensus.finance/blog/business-cash-reserves)
 - [Cash Flow Forecasting for Agencies](https://zensus.finance/blog/cash-flow-forecasting-for-agencies)
 - [ARR vs Cash Flow](https://zensus.finance/blog/arr-vs-cash-for-founders)
 - [Cash Conversion Cycle](https://zensus.finance/blog/cash-conversion-cycle)
+- [What Is Overhead?](https://zensus.finance/blog/what-is-overhead)
+- [Net Working Capital](https://zensus.finance/blog/net-working-capital)
+- [Retained Cash Flow](https://zensus.finance/blog/retained-cash-flow)
+- [How to Forecast Accounts Receivable](https://zensus.finance/blog/forecast-accounts-receivable)
+- [Cash Flow Forecasting for Professional Services Firms](https://zensus.finance/blog/cash-flow-forecasting-professional-services)
 - [Can QuickBooks Forecast Cash Flow?](https://zensus.finance/blog/can-quickbooks-forecast-cash-flow)
+- [QuickBooks vs Excel for Small Business (2026)](https://zensus.finance/blog/quickbooks-vs-excel)
 - [Zero Cash Date for Founders](https://zensus.finance/blog/zero-cash-date-for-founders)
 - [Why Your HubSpot Revenue Numbers Don't Tell the Whole Cash Story](https://zensus.finance/blog/hubspot-pipeline-to-cash-forecast)
 - [Forecasting AI Compute Costs: A Founder Guide for 2026](https://zensus.finance/blog/forecasting-ai-compute-costs-for-founders)

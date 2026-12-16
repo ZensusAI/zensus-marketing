@@ -16,10 +16,13 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-/** "2026-10-05" -> "5 October 2026", the form the captions use. */
-function longDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  return `${day} ${MONTHS[month - 1]} ${year}`;
+/**
+ * "2026-10-05" -> "October 2026". Captions such as "Prices checked December
+ * 2026." give the month, not the day, so the check compares month and year.
+ */
+function monthYear(iso: string): string {
+  const [year, month] = iso.split("-").map(Number);
+  return `${MONTHS[month - 1]} ${year}`;
 }
 
 describe("comparison page review dates", () => {
@@ -34,7 +37,7 @@ describe("comparison page review dates", () => {
       expect(Boolean(config.methodology)).toBe(Boolean(config.reviewed));
       if (config.methodology && config.reviewed) {
         expect(config.reviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(config.methodology).toContain(longDate(config.reviewed));
+        expect(config.methodology).toContain(monthYear(config.reviewed));
       }
     },
   );

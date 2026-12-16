@@ -76,12 +76,12 @@ const FAQS = [
   {
     question: "Which tools does Zensus connect to?",
     answer:
-      "Zensus connects to four tools: your bank through Plaid, QuickBooks Online, HubSpot and Slack. Plaid supplies bank transactions and balances, QuickBooks supplies invoices, bills, receivables and payables, HubSpot supplies invoices and subscriptions, and Slack receives cash alerts.",
+      "Zensus connects to your bank through Plaid, QuickBooks Online, HubSpot and Slack, plus a read-only Bill.com connection. Plaid supplies bank transactions and balances, QuickBooks supplies invoices, bills, receivables and payables, HubSpot supplies invoices and subscriptions, Bill.com supplies bills and invoices, and Slack receives cash alerts.",
   },
   {
     question: "Do I have to upload CSV files or spreadsheets?",
     answer:
-      "No. Zensus reads your data through each tool's own sign-in (OAuth), so there is nothing to export or upload, and Zensus does not import spreadsheets or CSV files. You can export your forecast as a CSV.",
+      "No. Plaid, QuickBooks, HubSpot and Slack connect through each tool's own sign-in (OAuth), and Bill.com connects read-only with a sync token you create in BILL, so there is nothing to export or upload. Zensus does not import spreadsheets or CSV files. You can export your forecast as a CSV.",
   },
   {
     question: "How often does Zensus update my data?",
@@ -166,7 +166,7 @@ const Integrations = () => (
               className="group rounded-2xl border border-border bg-card p-6 hover:border-primary/40 transition-colors"
             >
               <div className="flex items-center gap-3 mb-3 h-9">
-                <img src={card.logo} alt="" className={`h-8 w-auto ${card.logoClassName ?? ""}`} />
+                <img src={card.logo} alt="" aria-hidden className={`h-8 w-auto ${card.logoClassName ?? ""}`} />
                 <h2 className="text-lg font-semibold text-foreground">
                   {card.name}
                 </h2>

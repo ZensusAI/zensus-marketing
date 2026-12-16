@@ -152,17 +152,42 @@ describe("marketing analytics helpers", () => {
     });
   });
 
-  it("records the hero email signup as a distinct CTA conversion", async () => {
+  it("tags every event with the visitor's hero_cta arm when one is stamped", async () => {
     const { posthog, events } = await loadFresh();
     events.grantCapturing();
     await events.initAnalytics();
     vi.mocked(posthog.capture).mockClear();
-    events.trackHeroEmailSubmit();
+    vi.stubGlobal("document", { documentElement: { dataset: { heroCta: "control" } } });
+    try {
+      events.trackCtaClick("signup_modal", { destination: "trial" });
+    } finally {
+      vi.unstubAllGlobals();
+    }
     expect(posthog.capture).toHaveBeenCalledWith("marketing_cta_clicked", {
-      location: "hero",
+      hero_cta: "control",
+      location: "signup_modal",
       destination: "trial",
-      action: "email_submit",
     });
+  });
+
+  it("holds a mount impression until consent, then sends it once", async () => {
+    const { posthog, events } = await loadFresh();
+    await events.initAnalytics();
+    events.trackWhenAllowed("hero_view", { arm: "demo" });
+    expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
+    events.grantCapturing();
+    events.grantCapturing();
+    const calls = vi.mocked(posthog.capture).mock.calls.filter(([name]) => name === "hero_view");
+    expect(calls).toEqual([["hero_view", { arm: "demo" }]]);
+  });
+
+  it("never sends a held impression for a visitor who declines", async () => {
+    const { posthog, events } = await loadFresh();
+    await events.initAnalytics();
+    events.trackWhenAllowed("hero_view", { arm: "demo" });
+    events.denyCapturing();
+    events.grantCapturing();
+    expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
   });
 
   it("opting out drops buffered intent and opts out on load", async () => {
