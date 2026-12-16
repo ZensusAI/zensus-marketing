@@ -17,6 +17,8 @@ import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import { getBlogRoutes } from "./blog-slugs.mjs";
 import { getTopicRoutes } from "./blog-topics.mjs";
+import { domToMarkdown, markdownPath } from "./page-markdown.mjs";
+import { SITE_URL } from "./site.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -198,8 +200,26 @@ async function prerender() {
           if (helmetDup) tag.remove();
         });
       });
+      // Markdown twin of the page (scripts/page-markdown.mjs), from the same
+      // DOM, plus a <link rel="alternate"> that advertises it. The link
+      // carries data-rh so Helmet drops it on its first client update: after
+      // client-side navigation it would otherwise point at the wrong page.
+      const mdPath = markdownPath(route);
+      const markdown = await page.evaluate(domToMarkdown, SITE_URL);
+      await page.evaluate((href) => {
+        const link = document.createElement("link");
+        link.rel = "alternate";
+        link.type = "text/markdown";
+        link.href = href;
+        link.setAttribute("data-rh", "true");
+        document.head.appendChild(link);
+      }, mdPath);
       const html = deferAppScript(await page.content());
       await page.close();
+      if (!markdown.startsWith("# ")) throw new Error(`[prerender] ${route}: Markdown twin does not start with the page's H1`);
+      const mdOut = join(distDir, mdPath.replace(/^\//, ""));
+      await mkdir(dirname(mdOut), { recursive: true });
+      await writeFile(mdOut, `${markdown}\nSource: ${SITE_URL}${route === "/" ? "/" : route}\n`, "utf-8");
 
       const outPath =
         route === "/"

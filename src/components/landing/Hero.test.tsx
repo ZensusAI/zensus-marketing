@@ -1,26 +1,24 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { HelmetProvider } from "react-helmet-async";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Hero from "./Hero";
-import { TALK_TO_US_URL, trialUrlFor } from "@/lib/constants";
+import { H1_LINES, SUBHEAD } from "./hero-copy";
+import { TALK_TO_US_URL } from "@/lib/constants";
 
 const render = () =>
   renderToStaticMarkup(
-    <HelmetProvider>
+    <MemoryRouter>
       <Hero />
-    </HelmetProvider>,
+    </MemoryRouter>,
   );
 
 const text = (html: string) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const H1_TEXT = H1_LINES.join(" ");
 
-describe("homepage hero (handoff 18-hero-v2)", () => {
-  it("uses the handoff copy verbatim, with the category phrase in the subhead", () => {
-    const markup = render();
-    expect(markup).toContain(
-      "Zensus is cash flow forecasting software that connects your bank, QuickBooks, and HubSpot to project the month your cash runs out.",
-    );
-    expect(text(markup)).toContain("14-day free trial, cancel anytime. No charge until it ends.");
-    expect(text(markup)).toContain("90-day free trial or more available. Talk to us to arrange it.");
+describe("homepage hero (handoff 25-hero-v4)", () => {
+  it("keeps the category phrase in the subhead", () => {
+    expect(render()).toContain(SUBHEAD);
+    expect(SUBHEAD).toContain("Cash flow forecasting software");
   });
 
   // Tag-stripping extractors once read a doubled headline (an aria-hidden
@@ -29,63 +27,64 @@ describe("homepage hero (handoff 18-hero-v2)", () => {
     const markup = render();
     expect(markup.match(/<h1[\s>]/g)).toHaveLength(1);
     const h1 = markup.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "";
-    expect(text(h1)).toBe("See every week of cash before it happens.");
-    expect(markup.match(/See every week of cash before it happens\./g)).toHaveLength(1);
+    expect(text(h1)).toBe(H1_TEXT);
+    expect(text(markup).split(H1_TEXT)).toHaveLength(2);
   });
 
-  it("drops the kicker and has no video", () => {
+  it("asks for no email above the fold and has no video", () => {
     const markup = render();
-    expect(markup).not.toContain("Cash flow forecasting for businesses with unpredictable revenue.");
+    expect(markup).not.toMatch(/<input[^>]*type="email"/);
     expect(markup).not.toContain("<video");
   });
 
-  // The email field replaces the handoff's Start and Talk to us buttons
-  // (restored 4 Nov 2026): it is how the homepage saves leads in Apollo.
-  it("asks for an email, then shows the trial lines", () => {
+  it("carries both test arms, each with its own buttons and caption", () => {
     const markup = render();
-    expect(markup).toMatch(/<input[^>]*type="email"/);
-    expect(markup).toContain(">Email address</label>");
-    // The button shows "See" at rest and opens on hover, but the whole label
-    // is in the HTML, so its accessible name is the full sentence.
-    const button = markup.match(/<button[^>]*type="submit"[\s\S]*?<\/button>/)?.[0] ?? "";
-    expect(text(button)).toBe("See my projection");
-    const h1 = markup.indexOf("<h1");
-    const field = markup.indexOf('type="email"');
-    const trial = markup.indexOf("14-day free trial");
-    expect(h1).toBeGreaterThan(-1);
-    expect(h1).toBeLessThan(field);
-    expect(field).toBeLessThan(trial);
+    const demo = markup.match(/<div class="hero-arm-demo[\s\S]*?No signup required for the demo\.<\/p>/)?.[0] ?? "";
+    const control = markup.match(/<div class="hero-arm-control[\s\S]*?14 days free, cancel anytime\.<\/p>/)?.[0] ?? "";
+    expect(text(demo)).toContain("Explore live demo");
+    expect(text(demo)).toContain("Start free trial");
+    expect(demo).toContain('href="#hero-demo"');
+    expect(text(control)).toContain("Start free trial");
+    expect(text(control)).toContain("Chat with Founder");
+    expect(control).toContain(`href="${TALK_TO_US_URL}"`);
   });
 
-  it("sends the trial line's Talk to us to the booking page", () => {
-    const markup = render();
-    const links = [...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*Talk to us/g)].map((m) => m[1]);
-    expect(links).toEqual([TALK_TO_US_URL]);
+  it("states only the security claims already published", () => {
+    const t = text(render());
+    expect(t).toContain("Encrypted, US-hosted");
+    expect(t).toContain("Credentials stay with Plaid and Intuit");
+    expect(t.toLowerCase()).not.toContain("read-only");
   });
 
-  it("sends the address to the app login with the subscribe redirect", () => {
-    const url = new URL(trialUrlFor("owner+cash@example.com"));
-    expect(url.origin + url.pathname).toBe("https://app.zensus.app/login");
-    expect(url.searchParams.get("email")).toBe("owner+cash@example.com");
-    expect(url.searchParams.get("redirect")).toBe("/subscribe");
+  // The "Works with" logos live in the proof strip below (TrustBar), which
+  // internal-links.test.ts checks for the integration links.
+  it("leaves the integration logos to the proof strip", () => {
+    expect(render()).not.toContain("Works with");
   });
 });
 
-describe("hero Cash flow card", () => {
-  it("is one labelled image built from text and SVG, with no <img>", () => {
+describe("hero demo card", () => {
+  it("is a labelled group of real buttons, not an image", () => {
     const markup = render();
-    const card = markup.match(/<div role="img"[\s\S]*$/)?.[0] ?? "";
-    expect(markup).toMatch(/<div role="img" aria-label="Example weekly cash flow forecast[^"]+"/);
-    expect(card).not.toContain("<img");
-    expect(card).toContain("<svg");
-    expect(text(card)).toContain("Halvorsen Logistics annual invoice");
-    expect(text(card)).toContain("$371,300");
+    expect(markup).toMatch(/role="group" aria-label="Interactive sample cash flow forecast"/);
+    expect(markup).toContain("When does cash get tight?");
+    expect(markup).toContain("Where does this number come from?");
+    expect(markup).toMatch(/What if we hire in [A-Z][a-z]+\?/);
+    expect(markup).toContain('aria-live="polite"');
   });
 
-  it("carries 26 weekly bars, 13 of them for phones", () => {
+  it("draws 26 weekly bars for desktop and 13 for phones, each a pressable button", () => {
     const markup = render();
-    const bars: string[] = markup.match(/class="hero-bar[^"]*"/g) ?? [];
-    expect(bars).toHaveLength(26);
-    expect(bars.filter((b) => b.includes("max-[759px]:hidden"))).toHaveLength(13);
+    const bars: string[] = markup.match(/<button[^>]*aria-label="Week of [^"]+, closing balance \$[\d,]+"/g) ?? [];
+    expect(bars).toHaveLength(26 + 13);
+    expect(bars.every((b) => b.includes('aria-pressed="false"'))).toBe(true);
+  });
+
+  it("plays the intro from the first render, which the prerender captures", () => {
+    expect(render()).toMatch(/class="[^"]*hero-intro/);
+  });
+
+  it("says what the sample is", () => {
+    expect(text(render())).toContain("Sample data for a 12-person agency. Your forecast uses your own bank, QuickBooks and HubSpot data.");
   });
 });

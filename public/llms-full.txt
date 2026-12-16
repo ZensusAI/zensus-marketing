@@ -271,6 +271,19 @@ How to calculate net working capital (NWC), what positive and negative working c
 - There is no universal right amount of NWC; a current ratio of 1.5 to 2.0 is only a reference point. Review NWC monthly and projected cash weekly.
 - Zensus connects QuickBooks, bank accounts and HubSpot to build a forward cash forecast with scenarios, weekly and daily views and Slack alerts.
 
+### Retained Cash Flow: Formula, Examples, and How to Improve It
+https://zensus.finance/blog/retained-cash-flow
+
+What retained cash flow (RCF) is, how to calculate it, how it differs from retained earnings, free cash flow and net income, and why it cannot predict a cash shortage on its own. Includes a free retained cash flow calculator. Key facts from the guide:
+
+- Simplified formula used in the guide: retained cash flow = operating cash flow − cash dividends paid, assuming dividends are not already deducted in operating cash flow. Owner-run businesses subtract owner cash distributions instead. RCF is not a standardized line item; credit analysis often uses adjusted funds from operations (FFO) − dividends.
+- Worked example, one quarter at a fictional professional services firm: net income $80,000, operating cash flow $50,000, cash dividends $15,000, so RCF is $35,000. After $20,000 of capital expenditures and $10,000 of debt principal repayments, cash rises by $5,000, from $40,000 to $45,000. Free cash flow (operating cash flow − capital expenditures) is $30,000.
+- Retained earnings are accumulated accounting profit on the balance sheet: $250,000 + $80,000 − $15,000 = $315,000 for the same firm, while its bank balance is $45,000. Neither retained earnings nor RCF equals cash available to spend.
+- RCF to debt ratio = annual RCF ÷ outstanding debt × 100; $120,000 ÷ $400,000 = 30%. There is no universal ideal ratio.
+- Collecting receivables 20 days faster on $1.2 million of annual credit sales releases about $65,753 of working capital once, not additional profit.
+- Timing: with $45,000 of opening cash and a $30,000 minimum reserve, a $25,000 customer payment arriving two weeks late drops weekly closing cash to $19,000 in Week 3, $11,000 below the reserve, though both scenarios end the 13 weeks at $72,000.
+- Zensus connects bank accounts, QuickBooks and HubSpot to build a rolling cash flow forecast, compare scenarios and send Slack alerts when projected cash crosses a set threshold.
+
 ### How to Forecast Accounts Receivable: The DSO Method, and When to Go Invoice by Invoice
 https://zensus.finance/blog/forecast-accounts-receivable
 
@@ -309,6 +322,18 @@ Yes, QuickBooks Online can forecast cash flow; the guide covers its features, a 
 - Intuit Intelligence adds 12-month forecasts and scenario analysis and needs at least two years of transaction history; Intuit Enterprise Suite adds three-way financial forecasts.
 - Worked example: a $60,000 customer payment arriving two weeks late leaves the month-end balance at $85,000 but drops the lowest week from $55,000 to $25,000, $15,000 below a $40,000 reserve.
 - QuickBooks Desktop 2022 and later have no Cash Flow Projector. Zensus is independent of Intuit and builds a weekly forecast on QuickBooks Online data, Plaid bank data, and HubSpot invoices and subscriptions.
+
+### QuickBooks vs Excel for Small Business (2026): Costs, Limits and When to Switch
+https://zensus.finance/blog/quickbooks-vs-excel
+
+An honest 2026 comparison of QuickBooks Online and Excel for keeping a small business's books: what each costs, when Excel is enough, and when to switch. Key facts from the guide:
+
+- QuickBooks Online is accounting software: it pulls in bank transactions, sends and tracks invoices, handles sales tax and keeps double-entry books. Excel is a spreadsheet: flexible and often already paid for, but everything is entered and checked by hand.
+- QuickBooks Online list prices after the August 2026 increase: Simple Start $38 a month (1 user), Essentials $85 (3 users), Plus $140 (5 users), Advanced $340 (25 users). QuickBooks Payroll is a separate subscription.
+- Excel comes with Microsoft 365: Business Basic is $7 per user a month (web and mobile Excel) and Business Standard $14 (desktop apps), after the July 1, 2026 increase, on an annual commitment.
+- Breakeven: divide the plan price by what an hour of bookkeeping is worth. At $50 an hour, Simple Start must save 0.8 hours a month to pay for itself, Essentials 1.7, Plus 2.8 and Advanced 6.8.
+- Excel is enough with a few dozen transactions a month or fewer, no payroll, no or simple sales tax, one person keeping the books and few invoices. Switch when hiring, chasing invoices, collecting sales tax in more than one place, sharing the books, or needing financials for a loan, investor or buyer.
+- Most growing businesses use both: QuickBooks for the books and a spreadsheet for forecasts, budgets and scenarios. Zensus connects to QuickBooks and the bank (through Plaid) so the cash forecast updates itself, moves overdue invoices two weeks out, and sends a Slack alert when the 30-day projection drops below a set floor.
 
 ### Zero Cash Date for Founders
 https://zensus.finance/blog/zero-cash-date-for-founders
@@ -391,6 +416,18 @@ Every federal payroll tax deposit and filing date for 2027, which deposit schedu
 - Worked example (8 people, $940,000 a year, paid every other Friday): the Jan 8, 2027 payroll costs $40,104.39 and leaves the bank as $27,965.00 net pay on Jan 8, a $10,954.62 federal deposit on Jan 13, $976.15 of state unemployment in late April and $208.62 of FUTA on Jan 31, 2028.
 - Zensus shows payroll and its tax payments on the dates they leave the bank, in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
 
+### Year-End Payroll Checklist 2026: What to Do Before Your Last Payroll and What's Due in 2027
+https://zensus.finance/blog/year-end-payroll-checklist
+
+What employers should check before their last 2026 payroll, the federal filing deadlines from January to March 2027, and the cash those weeks need. Key facts from the guide:
+
+- Wages count in the year they're paid, not earned. Christmas Day (Fri, Dec 25, 2026) and New Year's Day (Fri, Jan 1, 2027) are bank holidays, so Friday paydays on those dates are usually paid on Thu, Dec 24 and Thu, Dec 31, and both go on the 2026 W-2.
+- Before the last 2026 payroll: add year-end bonuses and taxable fringe benefits, check every employee's legal name, Social Security number and address, and reconcile year-to-date wages and taxes against the 2026 Form 941s. The 1099-NEC reporting threshold rose to $2,000 for payments made in 2026, up from $600.
+- A $5,000 bonus costs the employer $5,382.50 with 7.65% Social Security and Medicare, or $5,072.50 for an employee already past the Social Security wage base.
+- 2027 deadlines: Fri, Jan 15 December deposit for monthly depositors; Mon, Feb 1 Forms W-2, W-3, 1099-NEC, Q4 Form 941 and Form 940 (Jan 31, 2027 is a Sunday); Wed, Feb 10 if every deposit was on time; Tue, Feb 16 new Form W-4 from employees claiming exempt (Feb 15 is Washington's Birthday); Tue, Mar 2 Form 1095-C to employees; Wed, Mar 31 Forms 1094-C and 1095-C e-filed with the IRS.
+- For 2027, update the Social Security wage base to $192,300 (from $184,500), load the new state unemployment rate and check minimum wage changes. California's 2026 FUTA rate is 2.1%, adding up to $105 per employee to Form 940.
+- January is often the tightest month for payroll cash: payroll taxes reset, year-end balances come due Feb 1, and bonuses and renewals land in the same weeks. Zensus shows payroll on its pay dates next to expected invoices in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
+
 ### How Much Cash Reserves Should a Business Have? Set a Cash Floor That Fits
 https://zensus.finance/blog/business-cash-reserves
 
@@ -424,10 +461,12 @@ https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel
 
 An eight-step build of a 13-week cash flow forecast in Excel, in the same layout as the free Zensus template. Key facts from the guide:
 
-- The sheet has 13 weekly columns (B to N): dates in row 5, opening cash in row 6, cash in in rows 8 to 10, total cash in in row 11, cash out in rows 13 to 18, total cash out in row 19, net cash flow in row 20, closing balance in row 21, the cash floor in row 23, and the status check in row 24.
+- The sheet has 13 weekly columns (B to N): dates in row 5 (or =TODAY()-WEEKDAY(TODAY(),3) for the current Monday), opening cash in row 6, cash in in rows 8 to 10, total cash in in row 11, cash out in rows 13 to 18, total cash out in row 19, net cash flow in row 20, closing balance in row 21, the cash floor in row 23, the status check in row 24, headroom in row 25, and a summary block in rows 27 to 30.
 - Six formulas do the calculating: total cash in =SUM(B8:B10), total cash out =SUM(B13:B18), net cash flow =B11-B19, closing balance =B6+B20, next opening balance =B21, and the floor check =IF(B21<$B$23,"BELOW FLOOR","OK"). Week dates step with =B5+7.
 - Enter each amount in the week the cash moves: a $20,000 invoice sent at the start of week 2 on 30-day terms from a customer who pays 10 days late belongs in week 7. Biweekly payroll goes only in the weeks it is paid, never divided across every week.
 - Worked example: $100,000 opening cash and a $25,000 floor, with $12,000 collected every week and $28,000 biweekly payroll plus $6,000 payroll taxes. The quarter ends at $42,500, but week 7 closes at $23,500 and week 11 at $15,500. Moving a $9,000 software renewal a week later and a $48,000 receipt a week earlier clears both.
+- A summary block below the grid finds the riskiest week in one cell: lowest closing cash =MIN(B21:N21), lowest week =INDEX(B4:N4,MATCH(B27,B21:N21,0)), weeks below floor =COUNTIF(B24:N24,"BELOW FLOOR"), and largest shortfall =MAX(0,$B$23-B27). A headroom row (=B21-$B$23) shows how far above or below the floor each week closes. In the worked example the block shows $15,500 in week 11, two weeks below the floor, and a $9,500 shortfall.
+- Optional SUMIFS setup: keep dated transactions on a separate sheet and let =SUMIFS(Transactions!$C:$C,Transactions!$B:$B,$A8,Transactions!$A:$A,">="&B$5,Transactions!$A:$A,"<"&B$5+7) place each one in its week, so moving a payment date moves it in the forecast.
 - A positive week-end balance can hide a mid-week shortfall: $20,000 on Monday and a $30,000 payroll on Tuesday leave the account $10,000 short before a Friday collection.
 - Update every Monday: compare last week to the bank, archive it as actuals, roll the weeks forward, and add a new week 13. Four quick tests catch broken links and overwritten formulas.
 - Zensus does the same from bank (Plaid), QuickBooks, and HubSpot data, with monthly, weekly, daily, and 13-week views and Slack alerts when the 30-day projection drops below a threshold.

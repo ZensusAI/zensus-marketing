@@ -17,7 +17,7 @@ import claudeLogo from "@/assets/ai/claude.svg";
 import geminiLogo from "@/assets/ai/gemini.svg";
 import grokLogo from "@/assets/ai/grok.png";
 import perplexityLogo from "@/assets/ai/perplexity.svg";
-import { HERO_MESH } from "./hero-mesh";
+import { MESH_WAVES } from "./hero-mesh";
 
 // The footer shows the registered Delaware office only. The Houston address
 // was taken off the footer at the owner's request (30 Oct 2026); it stays in
@@ -263,9 +263,9 @@ const Footer = () => {
   return (
     <footer ref={ref} className="relative overflow-hidden border-border bg-background px-5 [:root:not(.theme-cream)_&]:border-t pt-14 text-foreground min-[760px]:px-8 min-[760px]:pt-[88px]">
       <picture>
-        <source media={`(min-width: ${HERO_MESH.switchPx}px)`} srcSet={HERO_MESH.wide} />
+        <source media={`(min-width: ${MESH_WAVES.switchPx}px)`} srcSet={MESH_WAVES.wide} />
         <img
-          src={HERO_MESH.narrow}
+          src={MESH_WAVES.narrow}
           alt=""
           aria-hidden
           loading="lazy"

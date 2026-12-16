@@ -2,7 +2,7 @@
 // Regenerate with: node scripts/generate-blog-stats.mjs
 export const blogStats: Record<string, { wordCount: number; images: string[]; thumbnail?: { width: number; height: number } }> = {
   "27-pay-periods-2026-2027": {
-    "wordCount": 2787,
+    "wordCount": 2803,
     "images": [
       "https://zensus.finance/blog/27-pay-periods-2026-2027/27-pay-dates-in-2026-biweekly-fridays.webp",
       "https://zensus.finance/blog/27-pay-periods-2026-2027/27-pay-dates-in-2027-biweekly-fridays.webp"
@@ -34,7 +34,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "can-quickbooks-forecast-cash-flow": {
-    "wordCount": 3432,
+    "wordCount": 3460,
     "images": [
       "https://zensus.finance/blog/can-quickbooks-forecast-cash-flow/quickbooks-cash-flow-forecast-hero.webp"
     ],
@@ -75,7 +75,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-forecasting-professional-services": {
-    "wordCount": 4727,
+    "wordCount": 4752,
     "images": [
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/professional-services-cash-flow-hero.webp",
       "https://zensus.finance/blog/cash-flow-forecasting-professional-services/billable-utilization-75-vs-60.webp",
@@ -121,9 +121,10 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "how-to-build-a-13-week-cash-flow-forecast-in-excel": {
-    "wordCount": 3036,
+    "wordCount": 3674,
     "images": [
-      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp"
+      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp",
+      "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-excel-summary.webp"
     ],
     "thumbnail": {
       "width": 1600,
@@ -151,7 +152,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "net-working-capital": {
-    "wordCount": 3890,
+    "wordCount": 3902,
     "images": [
       "https://zensus.finance/blog/net-working-capital/net-working-capital-hero.webp",
       "https://zensus.finance/blog/net-working-capital/net-working-capital-formula.webp",
@@ -164,7 +165,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-forecasting": {
-    "wordCount": 2338,
+    "wordCount": 2352,
     "images": [
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-hero.webp",
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-employer-tax-chart.webp"
@@ -175,7 +176,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-tax-deadlines-2027": {
-    "wordCount": 2156,
+    "wordCount": 2168,
     "images": [
       "https://zensus.finance/blog/payroll-tax-deadlines-2027/payroll-tax-deadlines-2027-hero.webp",
       "https://zensus.finance/blog/payroll-tax-deadlines-2027/payroll-tax-deadlines-2027-cash.webp"
@@ -189,6 +190,29 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     "wordCount": 3138,
     "images": [
       "https://zensus.finance/blog/predictive-cash-flow-forecasting/predictive-cash-flow-forecasting-hero.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "quickbooks-vs-excel": {
+    "wordCount": 1656,
+    "images": [
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-hero.webp",
+      "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-breakeven.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "retained-cash-flow": {
+    "wordCount": 3558,
+    "images": [
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-hero.webp",
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-waterfall.webp",
+      "https://zensus.finance/blog/retained-cash-flow/retained-cash-flow-13-week-forecast.webp"
     ],
     "thumbnail": {
       "width": 1600,
@@ -246,7 +270,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "which-months-have-3-paychecks-2027": {
-    "wordCount": 2447,
+    "wordCount": 2479,
     "images": [
       "https://zensus.finance/blog/which-months-have-3-paychecks-2027/april-and-october-3-paydays-2027-biweekly-fridays.webp"
     ],
@@ -263,6 +287,17 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     "thumbnail": {
       "width": 1600,
       "height": 893
+    }
+  },
+  "year-end-payroll-checklist": {
+    "wordCount": 1630,
+    "images": [
+      "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-hero.webp",
+      "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-w2.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
     }
   },
   "zero-cash-date-for-founders": {
