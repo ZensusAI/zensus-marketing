@@ -195,6 +195,8 @@ export const FLOAT_COMPARE: ComparePageConfig = {
         "Yes. Float offers a 14-day free trial with no credit card required. Zensus offers a 14-day free trial; your card is collected at signup and is not charged if you cancel before the trial ends.",
     },
   ],
+  methodology: "Prices checked December 2026.",
+  reviewed: "2026-12-10",
 };
 
 export const PULSE_COMPARE: ComparePageConfig = {
@@ -335,6 +337,8 @@ export const PULSE_COMPARE: ComparePageConfig = {
         "Pulse markets to agencies and service businesses that want simple cash flow habits. Zensus targets businesses with variable revenue, annual contracts, and payroll timing risk who need live data and alerts.",
     },
   ],
+  methodology: "Prices checked December 2026.",
+  reviewed: "2026-12-10",
 };
 
 /**
@@ -541,6 +545,11 @@ export interface AlternativesPageConfig {
   entries: AlternativeEntry[];
   howToChoose: { situation: string; pick: string }[];
   faqs: FaqItem[];
+  /** Caption sentence for when the vendor prices were read. Falls back to
+   *  COMPARE_METHODOLOGY. */
+  methodology?: string;
+  /** ISO date for the WebPage markup's lastReviewed, paired with `methodology`. */
+  reviewed?: string;
 }
 
 export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
@@ -551,6 +560,9 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
     "Comparing 5 Float alternatives for cash flow forecasting: Pulse, Cash Flow Frog, Futrli, Helm and Zensus, by price, bank feed, CRM sync and free trial.",
   lead:
     "The right Float alternative depends on why you are leaving Float: the price, the missing direct bank feed, revenue that starts in a CRM, or wanting a simpler tool.",
+  methodology:
+    "Prices checked December 2026 against each vendor's public pricing page (Helm: September 2026).",
+  reviewed: "2026-12-10",
   disclosure:
     "Zensus publishes this page and is one of the tools on it. Every fact about another product comes from that vendor's own public pages as of September 2026, with a link to the source, and each tool's trade-offs sit next to its strengths, including ours.",
   whyIntro:

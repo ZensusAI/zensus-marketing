@@ -35,7 +35,7 @@ const webPageLd = webPageSchema({
   name: page.pageTitle,
   description: page.metaDescription,
   image: ogImage,
-  lastReviewed: METHODOLOGY_REVIEWED,
+  lastReviewed: page.reviewed ?? METHODOLOGY_REVIEWED,
 });
 
 // The tools reviewed, in the order the page lists them. Float itself is the
@@ -192,7 +192,7 @@ const FloatAlternatives = () => (
           </div>
           {/* Outside the scroll container so it is never cut off on phones. */}
           <p className="pt-4 text-xs leading-relaxed text-muted-foreground">
-            {COMPARE_METHODOLOGY} {ownerList} are trademarks of their
+            {page.methodology ?? COMPARE_METHODOLOGY} {ownerList} are trademarks of their
             respective owners; Zensus is not affiliated with or endorsed by any
             of them.
           </p>
