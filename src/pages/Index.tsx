@@ -43,36 +43,43 @@ const Index = () => {
     // stages keep working.
     <div className="min-h-screen overflow-x-clip bg-background">
       <Helmet>
-        {/* Title and description from handoff 18-hero-v2 (SEO, 4 Nov 2026),
-            chosen with the user over the brand-first title that replaced a
-            keyword-first one after Google swapped it for the H1 (19 Oct
-            2026). The H1 now differs from the title, which should make that
-            swap less likely; check Search Console before changing it again.
-            "Software" is dropped from the handoff's title to fit Google's 60
-            characters (search-snippets.test.ts); the phrase "cash flow
-            forecasting software" stays in the subhead. og:/twitter: titles
+        {/* Title and description name the audience (6 Dec 2026, chosen with
+            the user). Search Console for the 3 months to 6 Dec showed the
+            homepage earning clicks only on brand searches ("zensus", 16 of
+            16); no QuickBooks, HubSpot or "cash flow forecasting" query
+            reached it, so the integration wording earned nothing. The brand
+            leads because Google was already rewriting the old "... | Zensus"
+            title to start with it. The description follows hero v4 (handoff
+            25-hero-v4, 7 Dec 2026): the demo and the trial. "and", not "&", keeps the title at
+            Google's 60 characters (search-snippets.test.ts counts the raw
+            "&amp;"). Do not add fractional CFOs until the app manages several
+            clients per login and Pricing and About stop framing a fractional
+            CFO as the alternative. The H1 still differs from the title, which
+            keeps Google from swapping one for the other. og:/twitter: titles
             stay in step with the title. */}
-        <title>Cash Flow Forecasting for QuickBooks &amp; HubSpot | Zensus</title>
-        <meta name="description" content="Connect your bank, QuickBooks, and HubSpot to see every week of cash and the month it runs out. 14-day free trial." />
+        <title>Zensus: Cash Flow Forecasting for Agencies and Service Firms</title>
+        <meta name="description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:site_name" content="Zensus" />
-        <meta property="og:title" content="Cash Flow Forecasting for QuickBooks &amp; HubSpot | Zensus" />
-        <meta property="og:description" content="Connect your bank, QuickBooks, and HubSpot to see every week of cash and the month it runs out. 14-day free trial." />
+        <meta property="og:title" content="Zensus: Cash Flow Forecasting for Agencies and Service Firms" />
+        <meta property="og:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
         <meta property="og:image" content={`${SITE_URL}/og/home.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Zensus homepage social preview card" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cash Flow Forecasting for QuickBooks &amp; HubSpot | Zensus" />
-        <meta name="twitter:description" content="Connect your bank, QuickBooks, and HubSpot to see every week of cash and the month it runs out. 14-day free trial." />
+        <meta name="twitter:title" content="Zensus: Cash Flow Forecasting for Agencies and Service Firms" />
+        <meta name="twitter:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
         <meta name="twitter:image" content={`${SITE_URL}/og/home.png`} />
         <link rel="canonical" href={`${SITE_URL}/`} />
-        {/* The hero's mesh-wave background is the largest thing in the first
-            screen, so it is likely the LCP element: preload exactly the file
-            the CSS will pick at each width. */}
-        <link rel="preload" as="image" type="image/webp" href={HERO_MESH.narrow} media={`(max-width: ${HERO_MESH.switchPx - 1}px)`} fetchPriority="high" />
-        <link rel="preload" as="image" type="image/webp" href={HERO_MESH.wide} media={`(min-width: ${HERO_MESH.switchPx}px)`} fetchPriority="high" />
+        {/* The hero's mesh background fills the first screen: preload the
+            AVIF the CSS picks at each width (hero-mesh.ts). The H1 is the LCP
+            element and Geist is already preloaded in index.html; one variable
+            file covers 600 and 700. Browsers without AVIF skip these and
+            fetch the WebP fallback from the CSS. */}
+        <link rel="preload" as="image" type="image/avif" href={HERO_MESH.narrow.avif} media={`(max-width: ${HERO_MESH.switchPx - 1}px)`} />
+        <link rel="preload" as="image" type="image/avif" href={HERO_MESH.wide.avif} media={`(min-width: ${HERO_MESH.switchPx}px)`} />
       </Helmet>
       {/* 01-navbar: redesigned (shared by every route). */}
       <Navbar />

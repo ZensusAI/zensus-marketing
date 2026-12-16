@@ -1,24 +1,42 @@
 export const meta = {
-  title: 'Runway vs. Burn Rate: Differences, Formulas, and Founder Decisions (2026)',
-  seoTitle: 'Runway vs Burn Rate (2026) | Zensus',
+  title: 'Cash Burn Rate vs. Runway: Formulas, Examples, and Founder Decisions',
+  seoTitle: 'Cash Burn Rate vs Runway: Formulas and Examples (2027)',
   description:
-    'The difference between runway, burn rate, net burn, gross burn, and burn multiple, with formulas, worked examples, and the founder decisions they inform.',
+    'What cash burn rate and runway mean, how to calculate gross burn, net burn and runway, and why monthly averages can hide the day your cash runs short.',
   date: '2026-06-12',
-  dateModified: '2026-10-28',
+  dateModified: '2026-12-01',
   category: 'Guide',
   readTime: '20 min read',
   slug: 'runway-vs-burn-rate-for-founders',
-  thumbnail:
-    '/blog/runway-vs-burn-rate-for-founders/cash-reserve-burn-runway.webp',
+  thumbnail: '/blog/runway-vs-burn-rate-for-founders/cash-burn-rate-hero.webp',
+  thumbnailAlt:
+    'Daily cash balance for a startup in June: it opens at $100,000, drops to $15,000 after $85,000 payroll on June 5, falls to minus $10,000 after a $25,000 vendor payment on June 9, and recovers to $50,000 when a $60,000 customer payment clears on June 12',
   author: 'ashwin',
+  updatedBy: 'john',
   topic: 'runway-and-burn',
   tags: ['Cash Flow', 'Runway', 'Guides'],
   ogImage:
     '/og/blog/runway-vs-burn-rate-for-founders.png',
-  ogTitle: 'Runway vs Burn Rate',
+  ogTitle: 'Cash Burn Rate vs Runway',
   ogSubtitle:
-    'Burn rate is speed. Runway is time. Here is how founders calculate both, and what investors watch in 2026.',
+    'Burn rate is speed. Runway is time. Here is how founders calculate both, and what investors watch.',
+  breadcrumbTitle: 'Cash Burn Rate vs Runway',
   faqs: [
+    {
+      question: 'What is cash burn?',
+      answer:
+        'Cash burn is the cash a business uses up over a period, usually measured per month. Most people mean net burn: cash going out minus cash coming in from customers. A business with $90,000 going out and $40,000 coming in has a cash burn of $50,000 a month.',
+    },
+    {
+      question: 'How do you calculate cash burn rate?',
+      answer:
+        'Gross burn is your total operating cash outflows for the month. Net burn is those outflows minus the cash customers paid you. Average both over the last three months, using bank statements rather than your P&L, and leave out transfers between your own accounts and money raised.',
+    },
+    {
+      question: 'What is the difference between gross burn and net burn?',
+      answer:
+        "Gross burn is all the cash leaving the business. Net burn subtracts the cash customers pay you. Use net burn to calculate runway, and gross burn to understand your fixed commitments and what you'd still owe if revenue stopped.",
+    },
     {
       question: 'Is runway the same as burn rate?',
       answer:
@@ -68,7 +86,7 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>But here's what nobody in your board meetings or investor calls explained to you: <strong>knowing both numbers doesn't mean you know when you'll actually run out of cash.</strong></p>
 
-<p>I remember staring at our bank balance after a particularly tough month, thinking "we're fine, we have X months of runway." Meanwhile, payroll was due in two weeks and I was already drafting an emergency fundraising pitch in my head.</p>
+<p>It's easy to look at the bank balance after a tough month and think, "we're fine, we have X months of runway," while payroll is due in two weeks and an emergency fundraise is already on your mind.</p>
 
 <p>The reality is that both burn rate and runway are useful metrics, but they answer different questions, and <strong>neither one tells you when a payment might fail.</strong></p>
 
@@ -78,7 +96,11 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>But that calculation assumes spending and collections stay perfectly consistent, which is exactly why you shouldn't rely on it alone.</p>
 
-<p>Let me walk you through how these metrics work together, how to calculate them properly, and why founders in 2026 need to look beyond monthly averages when making financial decisions.</p>
+<p>Let me walk you through how these metrics work together, how to calculate them properly, and why founders need to look beyond monthly averages when making financial decisions.</p>
+
+## Quick Answer
+
+<p>Cash burn rate is how much cash your business uses each month. Gross burn is all the cash going out; net burn is cash going out minus cash collected from customers. Runway is available cash divided by monthly net burn: $600,000 of cash with a $50,000 monthly net burn gives 12 months. Both are averages, so also track the first date your cash is projected to fall below your minimum balance.</p>
 
 ## Burn Rate vs. Runway: The Difference in One Example
 
@@ -140,9 +162,9 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>That question is what matters most when you're hiring, growing, and taking on larger financial commitments.</p>
 
-## What Is Startup Burn Rate?
+## What Is Cash Burn Rate?
 
-<p><strong>Burn rate is how much cash your startup consumes over a specified period.</strong></p>
+<p><strong>Cash burn rate, often shortened to burn rate or cash burn, is how much cash your startup consumes over a period, usually a month.</strong></p>
 
 <p>Most founders calculate it monthly: expenses like salaries, software, infrastructure, and rent tend to follow a monthly cycle, and your bank statements show monthly. For how recurring costs like these are classified, see <a href="/blog/what-is-overhead" className="font-medium text-primary underline-offset-4 hover:underline">what overhead is</a>.</p>
 
@@ -243,6 +265,16 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p>A cash flow statement or a clean bank reconciliation is your best friend here, not just the P&L.</p>
 
+### How to calculate cash burn rate from your bank statements
+
+<ol>
+  <li><strong>Add up the money that left your operating accounts</strong> over the last three months. Leave out transfers between your own accounts.</li>
+  <li><strong>Divide by three.</strong> That's your average monthly gross burn.</li>
+  <li><strong>Add up the money customers paid you</strong> over the same three months and divide by three.</li>
+  <li><strong>Subtract the second number from the first.</strong> That's your average monthly net burn.</li>
+  <li><strong>Note any one-off items separately</strong>, such as an annual software renewal or a tax payment, so they don't distort the average. Leave out money raised from investors or loans; it extends your runway but isn't part of your burn.</li>
+</ol>
+
 ## How Do You Calculate Startup Runway?
 
 <p><strong>Startup runway is the estimate of how many months your business can keep operating with its available cash, assuming net burn stays constant.</strong></p>
@@ -335,13 +367,12 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p><strong>Use the <a href="/tools/runway-calculator" className="font-medium text-primary underline-offset-4 hover:underline">Zensus startup runway calculator</a> to model different scenarios.</strong></p>
 
-<p className="mb-2 font-medium text-foreground">Enter your current cash, your typical monthly expenses, your typical collections, and test what happens if you:</p>
+<p className="mb-2 font-medium text-foreground">Enter your current cash, monthly revenue and monthly expenses, then test what happens if you:</p>
 
 <ul>
-  <li>Hire one more person at $X per month</li>
-  <li>Cut marketing by 20%</li>
-  <li>Move an annual contract payment to a different month</li>
-  <li>Close a particular customer relationship</li>
+  <li>Add one or more hires at a given base salary (the calculator adds payroll taxes and benefits at 1.3x)</li>
+  <li>Cut your monthly expenses, for example by trimming marketing 20%</li>
+  <li>Land an annual contract payment in a month you choose</li>
 </ul>
 
 <p>See how each decision changes your runway. That's decision-making at its best.</p>
@@ -426,21 +457,13 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 ## Why Your Runway Calculation Might Be Misleading
 
-<p>Here's a story from early days.</p>
+<p>Here's a common version of this mistake.</p>
 
-<p>We were a well-funded startup with, I believe, <strong>$5 million in the bank</strong>.</p>
+<p>Picture a well-funded startup with <strong>$5 million in the bank</strong> and an average monthly burn of about <strong>$400,000</strong>. The founder calculates runway as <strong>$5,000,000 ÷ $400,000 = 12.5 months</strong> and tells investors the company is fine as long as it raises again within 12 months.</p>
 
-<p>Our average monthly burn came out to roughly <strong>$400,000</strong>.</p>
+<p><strong>The problem: that average hides cash moving in and out of the bank on specific days.</strong> Payroll is due on the same date every month. Vendors expect payment on specific days. Customers pay on their own schedules.</p>
 
-<p>So I calculated our runway as <strong>$5,000,000 ÷ $400,000 = 12.5 months</strong>.</p>
-
-<p>I told the investors we'd be fine as long as we could raise a new round in 12 months.</p>
-
-<p><strong>The problem: I was averaging cash that was actually moving in and out of our bank on specific days.</strong></p>
-
-<p>We had recurring payroll due on the same date every month. We had vendors that expected payment on specific days. Customers paid on their own schedules.</p>
-
-<p><strong>At month-end, we looked healthy. In the middle of the month, we were drowning.</strong></p>
+<p><strong>At month-end, the company looks healthy. In the middle of the month, it's short.</strong></p>
 
 ### The Timing Problem: A Worked Example
 
@@ -520,9 +543,9 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p><strong>That's when you take action, before the emergency happens.</strong></p>
 
-<p>I wrote a detailed guide on this: <a href="/blog/zero-cash-date-for-founders" className="font-medium text-primary underline-offset-4 hover:underline">Zero Cash Date: How to Calculate When Your Startup Runs Out of Cash</a>. It walks through exactly how to build these forecasts.</p>
+<p>Our detailed guide covers this: <a href="/blog/zero-cash-date-for-founders" className="font-medium text-primary underline-offset-4 hover:underline">Zero Cash Date: How to Calculate When Your Startup Runs Out of Cash</a>. It walks through exactly how to build these forecasts.</p>
 
-## How Much Runway Should You Have in 2026?
+## How Much Runway Should You Have?
 
 <p>Here's a myth that's been floating around:</p>
 
@@ -544,7 +567,7 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 <p><strong>Funding cycles got longer</strong>, and they're only <a href="https://carta.com/data/linkedin-time-between-startup-rounds-improving/" className="font-medium text-primary underline-offset-4 hover:underline">starting to come back down</a>.</p>
 
-<p>But this data describes <strong>companies that successfully raised</strong> their next round. It's not a universal requirement for all startups in 2026.</p>
+<p>But this data describes <strong>companies that successfully raised</strong> their next round. It's not a universal requirement for every startup.</p>
 
 <p>Some founders will be able to raise in 9 months. Others might need 24 months or more.</p>
 
@@ -693,7 +716,7 @@ import { BlogTable } from '@/components/blog/BlogTable';
 
 ## A Practical Example: The Decision Before the Decision
 
-<p>Let's walk through a real scenario.</p>
+<p>Let's walk through an example.</p>
 
 <p className="mb-2 font-medium text-foreground"><strong>Current state:</strong></p>
 

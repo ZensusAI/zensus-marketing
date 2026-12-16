@@ -730,6 +730,13 @@ const PayrollCalendar = () => {
                 explains how that one payday decides which year has the extra run.
               </p>
               <p>
+                Running your last payroll of the year? Our{" "}
+                <Link to="/blog/year-end-payroll-checklist" className={linkCls}>
+                  year-end payroll checklist
+                </Link>{" "}
+                covers what to check before December 31 and the filings due in early 2027.
+              </p>
+              <p>
                 To turn these pay dates into a full cost forecast, including the January spike in
                 employer taxes, see{" "}
                 <Link to="/blog/payroll-forecasting" className={linkCls}>

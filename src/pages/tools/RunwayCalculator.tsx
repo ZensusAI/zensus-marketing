@@ -21,18 +21,26 @@ import {
 const linkCls = "font-medium text-primary underline-offset-4 hover:underline";
 
 const PAGE_URL = `${SITE_URL}/tools/runway-calculator`;
-// Leads with "zero cash date", the search this page already appears for
-// (around position 17), and keeps "startup runway calculator".
-const PAGE_TITLE = "Zero Cash Date and Startup Runway Calculator";
+// In November 2026 the title changed to lead with "Cash Runway Calculator" and
+// keep "zero cash date". It renders without a " | Zensus" suffix (like the
+// payroll calendar page) so it fits the 60-character cap. The description names
+// the three inputs the calculator asks for: cash, monthly revenue and expenses.
+const PAGE_TITLE = "Cash Runway Calculator: Find Your Zero Cash Date (Free)";
 const PAGE_DESCRIPTION =
-  "Free startup runway calculator: enter cash, revenue, and expenses to get your zero-cash date, then model what a new hire or an annual contract does to it.";
+  "Free cash runway calculator: enter your cash balance, monthly revenue and expenses to see your months of runway and the date your cash would run out.";
 
 const breadcrumbs = breadcrumbSchema([
   HOME_CRUMB,
   { name: "Runway Calculator", url: PAGE_URL },
 ]);
 
-const FAQS = [
+// An FAQ answer is plain text because it also feeds the FAQPage JSON-LD.
+// A cited figure carries its source here and is linked under the answer.
+const FAQS: {
+  question: string;
+  answer: string;
+  source?: { label: string; href: string };
+}[] = [
   {
     question: "How do I calculate startup runway?",
     answer:
@@ -51,7 +59,11 @@ const FAQS = [
   {
     question: "How much runway should a startup have?",
     answer:
-      "There is no universal number. 18 to 24 months after a raise is a common rule of thumb, but the right amount depends on your stage and the next milestone you need to reach. Carta data shows the median time from seed to Series A ran over two years for startups that raised in late 2024, so a 12-month plan leaves little room for a slow fundraise.",
+      "There is no universal number. 18 to 24 months after a raise is a common rule of thumb, but the right amount depends on your stage and the next milestone you need to reach. According to Carta, startups that raised a Series A in Q4 2024 had waited a median of 774 days (about 2.1 years) since their seed round, so a 12-month plan leaves little room for a slow fundraise.",
+    source: {
+      label: "Carta, The Typical Time Between VC Rounds Is Shrinking in SaaS and Rising in Fintech",
+      href: "https://carta.com/data/time-between-VC-rounds-2024/",
+    },
   },
   {
     question: "Is this calculator accurate for lumpy revenue?",
@@ -183,7 +195,7 @@ const RunwayCalculator = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{PAGE_TITLE} | Zensus</title>
+        <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={PAGE_URL} />
@@ -472,7 +484,22 @@ const RunwayCalculator = () => {
               {FAQS.map((faq) => (
                 <div key={faq.question}>
                   <dt className="font-medium text-foreground mb-1">{faq.question}</dt>
-                  <dd className="text-muted-foreground leading-relaxed">{faq.answer}</dd>
+                  <dd className="text-muted-foreground leading-relaxed">
+                    {faq.answer}
+                    {faq.source && (
+                      <span className="mt-1 block text-sm">
+                        Source:{" "}
+                        <a
+                          href={faq.source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline-offset-4 hover:underline"
+                        >
+                          {faq.source.label}
+                        </a>
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
