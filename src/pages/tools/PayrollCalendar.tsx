@@ -722,6 +722,19 @@ const PayrollCalendar = () => {
                 </li>
               </ul>
               <p>
+                Know your paydays? Check the cash behind them. A three-payday month or a January
+                payroll with taxes at their highest can leave a gap even when the month looks fine.
+                Our free{" "}
+                <Link to="/tools/13-week-cash-flow-template" className={linkCls}>
+                  13-week cash flow template
+                </Link>{" "}
+                lays each payday next to the cash you expect to come in, and{" "}
+                <Link to="/blog/will-i-make-payroll" className={linkCls}>
+                  Will I make payroll?
+                </Link>{" "}
+                walks through checking each pay date against your balance.
+              </p>
+              <p>
                 A payday that lands on January 1 is paid a day early, which moves it into the year
                 before.{" "}
                 <Link to="/blog/27-pay-periods-2026-2027" className={linkCls}>
@@ -750,11 +763,7 @@ const PayrollCalendar = () => {
                 .
               </p>
               <p>
-                For the weekly discipline of knowing whether payroll clears, see{" "}
-                <Link to="/blog/will-i-make-payroll" className={linkCls}>
-                  Will I Make Payroll?
-                </Link>
-                {" "}and{" "}
+                If a payroll might not clear, see{" "}
                 <Link to="/blog/what-happens-if-you-miss-payroll" className={linkCls}>
                   What Happens If You Miss Payroll?
                 </Link>
