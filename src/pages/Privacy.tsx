@@ -516,7 +516,7 @@ export default function PrivacyPolicy() {
               <li>We securely delete or anonymize your data</li>
               <li>Service providers are instructed to delete your data</li>
               <li>Some data may be retained for legal or regulatory purposes (e.g., payment records for tax)</li>
-              <li>Backup copies may persist for a limited period, including copies from our previous AWS hosting until we delete them</li>
+              <li>Backup copies may persist for a limited period. The encrypted daily database backups we store with Cloudflare are deleted after 90 days. Copies from our previous AWS hosting are kept until we delete them</li>
             </ul>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.2 Administrative Access to Your Account</h3>
