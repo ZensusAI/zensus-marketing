@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: November 11, 2026
+            Last Updated: December 17, 2026
           </p>
         </header>
 
@@ -205,7 +205,7 @@ export default function PrivacyPolicy() {
                 <p className="font-semibold text-foreground mb-2">Server-side Operational Telemetry:</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li>Request logs (path, status code, timing) retained for operational and security purposes</li>
-                  <li>Application logs containing user IDs and request paths (via AWS CloudWatch)</li>
+                  <li>Application logs containing user IDs and request paths (on Google Cloud)</li>
                   <li>Marketing-site request and performance metrics via Vercel hosting</li>
                 </ul>
               </div>
@@ -275,7 +275,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-foreground">Local Storage:</strong> Runway calculator state and analytics identifiers (persisted locally for convenience)</li>
             </ul>
             <p className="text-foreground/80 mt-3">
-              Server-side operational telemetry is also collected via AWS CloudWatch. You can disable analytics cookies and session recording through your browser settings without affecting your ability to use the product; disabling essential cookies will prevent you from using authenticated features.
+              Server-side operational telemetry is also collected on Google Cloud and Cloudflare. You can disable analytics cookies and session recording through your browser settings without affecting your ability to use the product; disabling essential cookies will prevent you from using authenticated features.
             </p>
           </section>
 
@@ -354,8 +354,24 @@ export default function PrivacyPolicy() {
 
             <div className="rounded-lg border border-border bg-muted/30 p-5 my-4 space-y-3">
               <div>
+                <p className="font-semibold text-foreground">Google Cloud</p>
+                <p className="text-foreground/80 text-sm">Runs the product backend that processes your data, and stores its application logs, server disk copies, and files you upload to your profile. Also runs the malware scan on documents you attach.</p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">PlanetScale</p>
+                <p className="text-foreground/80 text-sm">Hosts our primary database, which holds your account, financial, and forecast data. The database runs on Amazon Web Services in the United States.</p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">Cloudflare</p>
+                <p className="text-foreground/80 text-sm">Delivers the product app and carries traffic between you and our backend. Stores documents you attach in the product and our encrypted database backups (R2).</p>
+              </div>
+              <div>
                 <p className="font-semibold text-foreground">Amazon Web Services (AWS)</p>
-                <p className="text-foreground/80 text-sm">Cloud infrastructure, database hosting (RDS Postgres), transactional email (SES), application logs (CloudWatch), and product app hosting (Amplify/CloudFront).</p>
+                <p className="text-foreground/80 text-sm">Runs the Claude models our AI features use (Bedrock, below). Sends the results emails you request from our free calculators (SES). Also holds earlier database copies and application logs, from before we moved our main hosting in November 2026, until we delete them.</p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">Resend</p>
+                <p className="text-foreground/80 text-sm">Sends email from the product, such as alerts, account and billing notices. Receives your email address and the content of the message.</p>
               </div>
 
               <div>
@@ -500,7 +516,7 @@ export default function PrivacyPolicy() {
               <li>We securely delete or anonymize your data</li>
               <li>Service providers are instructed to delete your data</li>
               <li>Some data may be retained for legal or regulatory purposes (e.g., payment records for tax)</li>
-              <li>Backup copies may persist for a limited period</li>
+              <li>Backup copies may persist for a limited period, including copies from our previous AWS hosting until we delete them</li>
             </ul>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.2 Administrative Access to Your Account</h3>
@@ -593,7 +609,7 @@ export default function PrivacyPolicy() {
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li><strong className="text-foreground">Encryption:</strong> TLS 1.3 in transit; AES-256-GCM at rest for OAuth tokens and TOTP secrets</li>
                   <li><strong className="text-foreground">Authentication:</strong> JWT tokens in httpOnly cookies, PKCE for OAuth</li>
-                  <li><strong className="text-foreground">Infrastructure:</strong> AWS with enterprise-grade security</li>
+                  <li><strong className="text-foreground">Infrastructure:</strong> Google Cloud, PlanetScale, Cloudflare, and AWS. Our database, its backups, and stored documents are encrypted at rest</li>
                   <li><strong className="text-foreground">Access Controls:</strong> Role-based access; administrative access protected by TOTP and recorded in an append-only audit log</li>
                 </ul>
               </div>
