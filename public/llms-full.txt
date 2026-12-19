@@ -65,7 +65,7 @@ Most businesses make million-dollar decisions (hiring, fundraising timing, contr
 - Billed monthly, cancel anytime
 - Less than a single hour with a fractional CFO
 - Includes all integrations, cash flow agent, and unlimited scenarios
-- 14-day free trial; card collected at signup, not charged until the trial ends
+- Free access when you connect your bank or QuickBooks: 45 days or 40 messages, whichever comes first. No card needed to start. Then $199/month.
 
 **Zensus Custom: quoted**
 - For teams that need a tailored forecast setup, custom integrations, dedicated onboarding, priority support, and team training
@@ -515,7 +515,7 @@ Free tool: the 13-week cash flow forecast template (XLSX, formulas in place, no 
 ### Zensus vs Float
 https://zensus.finance/compare/zensus-vs-float
 
-Honest comparison for founders evaluating Float alternatives, based on vendor pages as of September 2026. Float: Essentials $130/mo billed monthly ($105/mo annually), Growth $265/mo, Scale $389/mo; Xero and QuickBooks Online; no direct bank connection (bank data arrives through the accounting platform); 13-week rolling view and up to 36-month forecasts on Growth and Scale; unlimited users; multi-entity consolidation on Scale; 14-day trial, no credit card. Zensus: flat $199/mo, Plaid plus QuickBooks plus HubSpot, plain-English scenarios, Slack alerts; 14-day trial with a card collected at signup and not charged until the trial ends.
+Honest comparison for founders evaluating Float alternatives, based on vendor pages as of September 2026. Float: Essentials $130/mo billed monthly ($105/mo annually), Growth $265/mo, Scale $389/mo; Xero and QuickBooks Online; no direct bank connection (bank data arrives through the accounting platform); 13-week rolling view and up to 36-month forecasts on Growth and Scale; unlimited users; multi-entity consolidation on Scale; 14-day trial, no credit card. Zensus: flat $199/mo, Plaid plus QuickBooks plus HubSpot, plain-English scenarios, Slack alerts; free access for 45 days or 40 messages after you connect a bank or QuickBooks, no card to start.
 
 ### Zensus vs Pulse
 https://zensus.finance/compare/zensus-vs-pulse
@@ -536,7 +536,7 @@ Five Float alternatives compared from each vendor's own pages as of September 20
 
 https://zensus.finance/quickbooks-cash-flow-forecasting
 
-Product page for businesses on QuickBooks Online. What QuickBooks' own cash flow planner does, in Intuit's words (read October 2026): it projects from QuickBooks data and connected bank accounts; its 24-month view shows 14 months into the future; it is not available when Multicurrency is on. Intuit's other forecasting features, also in Intuit's words: Forecasts in QuickBooks Online Advanced are built from the Profit and Loss, cover income, cost of sales and expenses (not cash), run up to three years, and support accrual accounting only; Intuit Intelligence forecasting projects income, expenses and cash flow for the next 12 months, needs at least 2 years of transaction history, and answers what-if questions in chat. None of these is a sales, demand or purchase-cycle forecast, and Zensus does not forecast demand either; it forecasts cash. The page includes a four-week example projection showing where each number comes from (bank balance from Plaid, invoices and bills from QuickBooks on their due dates, payroll from recurring bank debits, a HubSpot renewal on its billing date). What Zensus adds: QuickBooks invoices and bills placed on their due dates (overdue ones moved forward) and synced daily, a direct bank feed through Plaid, HubSpot subscriptions on their billing dates, monthly, weekly, daily and 13-week views, plain-English scenarios, and Slack alerts. Zensus forecasts in one currency and does not convert. $199/mo, 14-day free trial.
+Product page for businesses on QuickBooks Online. What QuickBooks' own cash flow planner does, in Intuit's words (read October 2026): it projects from QuickBooks data and connected bank accounts; its 24-month view shows 14 months into the future; it is not available when Multicurrency is on. Intuit's other forecasting features, also in Intuit's words: Forecasts in QuickBooks Online Advanced are built from the Profit and Loss, cover income, cost of sales and expenses (not cash), run up to three years, and support accrual accounting only; Intuit Intelligence forecasting projects income, expenses and cash flow for the next 12 months, needs at least 2 years of transaction history, and answers what-if questions in chat. None of these is a sales, demand or purchase-cycle forecast, and Zensus does not forecast demand either; it forecasts cash. The page includes a four-week example projection showing where each number comes from (bank balance from Plaid, invoices and bills from QuickBooks on their due dates, payroll from recurring bank debits, a HubSpot renewal on its billing date). What Zensus adds: QuickBooks invoices and bills placed on their due dates (overdue ones moved forward) and synced daily, a direct bank feed through Plaid, HubSpot subscriptions on their billing dates, monthly, weekly, daily and 13-week views, plain-English scenarios, and Slack alerts. Zensus forecasts in one currency and does not convert. $199/mo after free access: 45 days or 40 messages once you connect a bank or QuickBooks.
 
 ## LLM entity page
 

@@ -114,7 +114,7 @@ const FAQS = [
   {
     question: "What does Zensus cost for a QuickBooks business?",
     answer:
-      "Zensus Pro is $199 a month, billed monthly, cancel anytime. It includes the QuickBooks, Plaid, HubSpot, and Slack integrations. There is a 14-day free trial; your card is collected at signup and is not charged until the trial ends.",
+      "Zensus Pro is $199 a month, billed monthly, cancel anytime. It includes the QuickBooks, Plaid, HubSpot, and Slack integrations. You get free access when you connect your bank or QuickBooks: 45 days or 40 messages, whichever comes first. No card needed to start.",
   },
 ];
 
@@ -627,8 +627,9 @@ const QuickBooksForecasting = () => (
           <p>
             Zensus Pro is $199 a month, billed monthly, cancel anytime. It
             includes the QuickBooks, Plaid, HubSpot, and Slack integrations
-            and unlimited scenarios. There is a 14-day free trial: your card
-            is collected at signup and is not charged until the trial ends.
+            and unlimited scenarios. You get free access when you connect
+            your bank or QuickBooks: 45 days or 40 messages, whichever comes
+            first. No card needed to start.
             Details are on the{" "}
             <Link to="/pricing" className={linkCls}>
               pricing page

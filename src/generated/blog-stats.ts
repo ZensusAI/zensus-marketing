@@ -34,7 +34,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "can-quickbooks-forecast-cash-flow": {
-    "wordCount": 3460,
+    "wordCount": 3469,
     "images": [
       "https://zensus.finance/blog/can-quickbooks-forecast-cash-flow/quickbooks-cash-flow-forecast-hero.webp"
     ],
@@ -98,7 +98,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "forecast-accounts-receivable": {
-    "wordCount": 1863,
+    "wordCount": 1872,
     "images": [
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-hero.webp",
       "https://zensus.finance/blog/forecast-accounts-receivable/forecast-accounts-receivable-invoices.webp"
@@ -169,7 +169,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-forecasting": {
-    "wordCount": 2352,
+    "wordCount": 2360,
     "images": [
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-hero.webp",
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-employer-tax-chart.webp"
@@ -201,7 +201,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "quickbooks-vs-excel": {
-    "wordCount": 1656,
+    "wordCount": 1665,
     "images": [
       "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-hero.webp",
       "https://zensus.finance/blog/quickbooks-vs-excel/quickbooks-vs-excel-breakeven.webp"
@@ -294,7 +294,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "year-end-payroll-checklist": {
-    "wordCount": 1630,
+    "wordCount": 1639,
     "images": [
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-hero.webp",
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-w2.webp"

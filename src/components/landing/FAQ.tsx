@@ -88,7 +88,7 @@ const faqGroups = [
     items: [
       {
         question: "How does pricing work?",
-        answer: "Zensus Pro is $199 a month, billed monthly, cancel anytime. It includes every integration (Plaid, QuickBooks, HubSpot, Slack), real-time cash flow, scenario modeling, and alerts. Every new account starts with a 14-day free trial. Your card is collected up front but not charged until the trial ends. Cancel anytime before then at no cost. Annual billing is not available yet. Teams that need a tailored setup, custom integrations, or dedicated onboarding can talk to us about Zensus Custom.",
+        answer: "Zensus Pro is $199 a month, billed monthly, cancel anytime. It includes every integration (Plaid, QuickBooks, HubSpot, Slack), real-time cash flow, scenario modeling, and alerts. You get free access when you connect your bank or QuickBooks: 45 days or 40 messages, whichever comes first. No card needed to start. Annual billing is not available yet. Teams that need a tailored setup, custom integrations, or dedicated onboarding can talk to us about Zensus Custom.",
         links: [
           { text: "Zensus Pro is $199 a month", to: "/pricing" },
           { text: "talk to us about Zensus Custom", to: "/pricing" },

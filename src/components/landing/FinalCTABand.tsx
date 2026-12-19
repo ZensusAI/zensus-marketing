@@ -11,7 +11,7 @@ import { TryItNowButton } from "./TryItNowButton";
 
 /*
  * Final CTA, from handoff 12-final-cta (locked 21c): the forest finale band.
- * The last section asks for the same action as the first (the trial), with a
+ * The last section asks for the same action as the first (get started), with a
  * call as the secondary route. Motion is scroll-scrubbed on entry, not pinned:
  * the band widens from an inset rounded shape to full bleed and the headline
  * rolls up word by word, then the subhead and buttons follow. A soft green
@@ -210,7 +210,7 @@ const FinalCTABand = ({ compact = false }: { compact?: boolean }) => {
             />
           </div>
           <p className={cn("mt-5 text-sm text-forest-muted-strong", compact && "min-[760px]:mt-4 min-[760px]:text-[13px]")}>
-            Zensus Pro is $199 a month after a 14-day free trial.{" "}
+            Zensus Pro is $199 a month after free access.{" "}
             <Link
               to="/pricing"
               className="whitespace-nowrap font-medium text-sage-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-light focus-visible:ring-offset-2 focus-visible:ring-offset-forest"

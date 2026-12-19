@@ -43,7 +43,7 @@ type StaticGroupId = "product" | "integrations" | "tools" | "compare" | "company
  */
 const STATIC_PAGES: Record<string, { group: StaticGroupId; label: string; blurb: string }> = {
   "/": { group: "product", label: "Home", blurb: "Cash flow forecasting for businesses with unpredictable revenue." },
-  "/pricing": { group: "product", label: "Pricing", blurb: "Zensus Pro at $199 a month after a 14-day free trial, and Zensus Custom." },
+  "/pricing": { group: "product", label: "Pricing", blurb: "Zensus Pro at $199 a month after free access, and Zensus Custom." },
   "/use-cases": { group: "product", label: "Use cases", blurb: "Who uses Zensus: SaaS contracts, payroll, agencies, seasonal revenue, hiring." },
   "/quickbooks-cash-flow-forecasting": {
     group: "product",

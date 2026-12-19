@@ -65,9 +65,9 @@ const pricingFaqs = [
       "Yes. No contracts, no cancellation fees. You can cancel from your account settings any time and you will not be billed again.",
   },
   {
-    question: "Is there a free trial?",
+    question: "Is there free access?",
     answer:
-      "Yes. 14 days, no charge today. We collect your card up front so the subscription continues automatically if Zensus is working for you, and you can cancel anytime before the trial ends with no charge.",
+      "You get free access when you connect your bank or QuickBooks: 45 days or 40 messages, whichever comes first. No card needed to start. Then $199/month, cancel anytime.",
   },
   {
     question: "How many users are included?",
@@ -79,9 +79,9 @@ const pricingFaqs = [
       "Through Zensus Custom. Talk to us and we will scope pricing around the companies you advise.",
   },
   {
-    question: "Will you remind me before I am charged?",
+    question: "When am I charged?",
     answer:
-      "Yes. We email you before your first charge, so you can cancel before the trial ends if Zensus is not right for you.",
+      "Only after you subscribe. Free access needs no card. If you subscribe with more than two days of free access left, the first $199 is charged when your free access ends. Otherwise it is charged the day you subscribe.",
   },
 ];
 
@@ -109,7 +109,7 @@ const FirstScreen = () => (
           Your cash forecast, for less than <span className="text-sage-dark">one hour of a fractional CFO.</span>
         </h1>
         <p className="max-w-[500px] text-pretty text-base leading-[1.55] text-muted-foreground min-[760px]:text-[19px]">
-          One flat monthly price with every integration included: Plaid, QuickBooks, HubSpot and Slack. Try it free for 14 days.
+          One flat monthly price with every integration included: Plaid, QuickBooks, HubSpot and Slack. Free for 45 days or 40 messages once you connect your bank or QuickBooks.
         </p>
         <div className="flex max-w-[500px] flex-col gap-2 border-t border-border pt-[18px]">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -143,7 +143,7 @@ const FirstScreen = () => (
               SQUIRCLE,
             )}
           >
-            14-day free trial
+            No card to start
           </span>
         </div>
         <div className="mt-3.5 flex items-baseline gap-1.5">
@@ -151,7 +151,7 @@ const FirstScreen = () => (
           <span className="text-lg text-muted-foreground">/month</span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">Billed monthly. 1 user. Cancel anytime.</p>
-        {/* Trust line where people decide to start the trial: the same
+        {/* Trust line where people decide to get started: the same
             "Encrypted, US-hosted" claim and official Powered by AWS logo as
             the homepage trust bar (Gray 850 on a light card, 22px tall,
             unmodified). gap-3 (12px) keeps the AWS guide's clearspace. */}
@@ -180,11 +180,11 @@ const FirstScreen = () => (
           onClick={trialClick("first_screen")}
           className={cn(PRIMARY_BUTTON, "mt-[18px] flex w-full")}
         >
-          Start 14-day free trial
+          Get started
           <ArrowRight size={18} aria-hidden />
         </a>
         <div className="mt-3 flex flex-col items-center gap-1 text-center text-[13px] text-muted-foreground">
-          <span>No charge today. We email you before your first charge.</span>
+          <span>Connect your bank or QuickBooks: 45 days or 40 messages free, whichever comes first. Then $199/month.</span>
           <span>
             Prefer a walkthrough first?{" "}
             <a
@@ -210,7 +210,7 @@ const Included = () => (
       <h2 className="mb-2 text-[26px] font-semibold tracking-[-0.03em] text-foreground min-[760px]:text-[34px]">
         Everything in Zensus Pro
       </h2>
-      <p className="mb-7 text-[15px] text-muted-foreground">Zensus Pro, $199 a month after your 14-day free trial.</p>
+      <p className="mb-7 text-[15px] text-muted-foreground">Zensus Pro, $199 a month after free access.</p>
       <div className="grid gap-4 min-[760px]:grid-cols-2">
         {FEATURE_GROUPS.map((g) => (
           <div key={g.title} className={cn("rounded-[29px] border border-border bg-card px-6 py-[22px]", SQUIRCLE)}>
@@ -398,7 +398,7 @@ const Pricing = () => (
       <title>Zensus Pricing · $199/mo Cash Flow Forecasting Software</title>
       <meta
         name="description"
-        content="Zensus Pro is $199/month after a 14-day free trial, with every integration, scenario modeling, and Slack alerts. Zensus Custom is quoted for complex setups."
+        content="Zensus Pro is $199/month after 45 days or 40 messages free, with every integration, scenarios and Slack alerts. Zensus Custom is quoted for complex setups."
       />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={`${SITE_URL}/pricing`} />
@@ -406,7 +406,7 @@ const Pricing = () => (
       <meta property="og:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting Software" />
       <meta
         property="og:description"
-        content="Zensus Pro is $199/month after a 14-day free trial, with every integration, scenario modeling, and Slack alerts. Zensus Custom is quoted for complex setups."
+        content="Zensus Pro is $199/month after 45 days or 40 messages free, with every integration, scenarios and Slack alerts. Zensus Custom is quoted for complex setups."
       />
       <meta property="og:image" content={`${SITE_URL}/og/pricing.png`} />
       <meta property="og:image:width" content="1200" />
@@ -416,7 +416,7 @@ const Pricing = () => (
       <meta name="twitter:title" content="Zensus Pricing · $199/mo Cash Flow Forecasting Software" />
       <meta
         name="twitter:description"
-        content="Zensus Pro is $199/month after a 14-day free trial, with every integration, scenario modeling, and Slack alerts. Zensus Custom is quoted for complex setups."
+        content="Zensus Pro is $199/month after 45 days or 40 messages free, with every integration, scenarios and Slack alerts. Zensus Custom is quoted for complex setups."
       />
       <meta name="twitter:image" content={`${SITE_URL}/og/pricing.png`} />
       <link rel="canonical" href={`${SITE_URL}/pricing`} />

@@ -71,7 +71,7 @@ const SOCIAL_LINKS: { label: string; href: string; Icon: Icon }[] = [
 // The prompt points the assistant at the site (llm-info first, the page written
 // for AI assistants), asks for what Zensus does, who it is for, how it works,
 // pricing, security, and ends with every way to reach the team, so the answer
-// a visitor gets back closes with a trial link, the mailbox and a booking link.
+// a visitor gets back closes with a get-started link, the mailbox and a booking link.
 // Gemini has no prefill URL, so it opens in Google AI Mode, which runs Gemini.
 // Logos are the brands' own marks (supplied 21 Oct 2026); Perplexity keeps its
 // simple-icons mark.
@@ -81,9 +81,9 @@ const AI_PROMPT = [
   "2. Who it is for, and which kinds of businesses get the most from it.",
   "3. How it builds the forecast: which tools it connects to (Plaid, QuickBooks, HubSpot, Slack) and how often data syncs.",
   "4. The key features: the 13-week forecast, the zero-cash date, plain-English scenarios and Slack alerts.",
-  `5. Pricing and the free trial (${SITE_URL}/pricing).`,
+  `5. Pricing and free access (${SITE_URL}/pricing).`,
   `6. How it keeps financial data secure (${SITE_URL}/security).`,
-  `7. How to get in touch: email ${SUPPORT_EMAIL}, book a call with the team at ${TALK_TO_US_URL}, or start a free trial from ${SITE_URL}/pricing.`,
+  `7. How to get in touch: email ${SUPPORT_EMAIL}, book a call with the team at ${TALK_TO_US_URL}, or get started from ${SITE_URL}/pricing.`,
   "Finish with a short answer on whether Zensus fits a business like mine, and the links to contact the team or book a call.",
 ].join("\n");
 const AI_ENGINES = [

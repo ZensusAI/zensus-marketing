@@ -223,7 +223,7 @@ const SignInLink = ({ source, className }: { source: string; className: string }
 );
 
 // "Chat with Founder" books the intro call (user, 7 Dec 2026). It replaced
-// "Start", which opened the signup dialog; the hero's Start free trial keeps
+// "Start", which opened the signup dialog; the hero's Get started keeps
 // that path.
 const FounderButton = ({ source, className, arrow = true }: { source: string; className: string; arrow?: boolean }) => (
   <a

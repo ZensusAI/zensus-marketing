@@ -108,13 +108,13 @@ export const FLOAT_COMPARE: ComparePageConfig = {
     "HubSpot subscription sync for annual and quarterly contract timing",
     "Built-in plain-English cash flow agent (no external AI connector)",
     "Slack threshold alerts on your 30-day cash projection",
-    "Flat $199/mo self-serve pricing with a 14-day trial",
+    "Flat $199/mo self-serve pricing, free for 45 days or 40 messages, no card to start",
   ],
   pricingSummary: {
     competitor:
       "Float publishes three plans on its USD pricing page, tied to company revenue. Essentials, for companies below £2m in revenue, is $130/mo billed monthly or $105/mo billed annually. Growth, for companies above that, is $265/mo or $215/mo. Scale, for multi-entity teams, is $389/mo or $315/mo and covers up to 5 entities. Essentials forecasts 12 months ahead; Growth and Scale forecast 36. 14-day free trial, no credit card required. Prices as of September 2026.",
     zensus:
-      "Zensus Pro is $199 per month, billed monthly, cancel anytime. One public plan includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. 14-day free trial; your card is collected at signup and is not charged until the trial ends.",
+      "Zensus Pro is $199 per month, billed monthly, cancel anytime. One public plan includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. Free access when you connect a bank or QuickBooks: 45 days or 40 messages, whichever comes first, with no card to start.",
   },
   tableRows: [
     {
@@ -125,7 +125,7 @@ export const FLOAT_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "14 days, no credit card",
-      zensus: "14 days; card collected at signup, not charged until the trial ends",
+      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "Primary data sources",
@@ -192,7 +192,7 @@ export const FLOAT_COMPARE: ComparePageConfig = {
     {
       question: "Can I try both before deciding?",
       answer:
-        "Yes. Float offers a 14-day free trial with no credit card required. Zensus offers a 14-day free trial; your card is collected at signup and is not charged if you cancel before the trial ends.",
+        "Yes. Float offers a 14-day free trial with no credit card required. Zensus gives free access when you connect a bank or QuickBooks: 45 days or 40 messages, whichever comes first, with no card to start.",
     },
   ],
   methodology: "Prices checked December 2026.",
@@ -256,7 +256,7 @@ export const PULSE_COMPARE: ComparePageConfig = {
     competitor:
       "Pulse Basics is $29 per month for core cash flow views. The Small Business Plan is $59 per month and adds QuickBooks Online sync, multiple financial accounts, and invited users. Premium (Extra Features) is $89 per month and adds unlimited financial accounts and currency conversion. New accounts get a 30-day free trial; Pulse charges the card used at signup when the trial ends. Prices as of September 2026.",
     zensus:
-      "Zensus Pro is $199 per month, billed monthly, cancel anytime. Includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. 14-day free trial; your card is collected at signup and is not charged until the trial ends.",
+      "Zensus Pro is $199 per month, billed monthly, cancel anytime. Includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. Free access when you connect a bank or QuickBooks: 45 days or 40 messages, whichever comes first, with no card to start.",
   },
   tableRows: [
     {
@@ -272,7 +272,7 @@ export const PULSE_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "30 days; card required at signup",
-      zensus: "14 days; card collected at signup, not charged until the trial ends",
+      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "QuickBooks Online sync",
@@ -410,7 +410,7 @@ export const CASH_FLOW_FROG_COMPARE: ComparePageConfig = {
     competitor:
       "Cash Flow Frog has one Pro Plan, priced by your annual revenue. On monthly billing it is $69 a month up to $1M in revenue, $89 from $1M to $5M, $129 from $5M to $10M, $179 from $10M to $20M, and $249 above $20M. Yearly billing lists at $55 a month for the first tier, and the page also showed an \"Early bird\" yearly rate of $33 a month when it was read. Every tier lists forecasting up to 36 months, scenario planning, and up to 10 users. The trial is 14 days with no credit card. Prices in USD, as of 5 October 2026.",
     zensus:
-      "Zensus Pro is $199 per month, billed monthly, cancel anytime, at any revenue. It includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. 14-day free trial; your card is collected at signup and is not charged until the trial ends.",
+      "Zensus Pro is $199 per month, billed monthly, cancel anytime, at any revenue. It includes Plaid, QuickBooks, HubSpot, Slack, the cash flow agent, and unlimited scenarios. Free access when you connect a bank or QuickBooks: 45 days or 40 messages, whichever comes first, with no card to start.",
   },
   tableRows: [
     {
@@ -426,7 +426,7 @@ export const CASH_FLOW_FROG_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "14 days; no credit card",
-      zensus: "14 days; card collected at signup, not charged until the trial ends",
+      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "Accounting systems",
@@ -581,7 +581,6 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
     "You run on Xero. Zensus does not connect to Xero; Float does.",
     "You want unlimited users and up to 8 scenarios, including a dedicated new-hire modelling tool, on every plan.",
     "You need multi-entity consolidation: Float's Scale plan covers up to 5 entities.",
-    "You want a trial with no credit card: Float's is 14 days, no card required.",
     "Price: Float Essentials at $130/mo ($105/mo billed annually) costs less than Zensus Pro at $199/mo.",
   ],
   tableIntro:
@@ -711,7 +710,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
       sourceUrl: "/pricing",
       isZensus: true,
       price: "$199/mo, billed monthly (Zensus Pro)",
-      trial: "14 days; card collected at signup, not charged until the trial ends",
+      trial: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
       accounting: "QuickBooks",
       bankFeed: "Yes, via Plaid",
       crm: "HubSpot subscriptions",
@@ -729,7 +728,6 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
         "Costs more than Float Essentials ($130/mo), though less than Float Growth ($265/mo)",
         "No Xero connection",
         "One company per account, with no multi-entity consolidation",
-        "The trial collects a card at signup",
       ],
     },
   ],
@@ -791,7 +789,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
     {
       question: "Do Float alternatives have free trials?",
       answer:
-        "Yes, all of them. Float, Cash Flow Frog, and Futrli offer 14 days with no credit card, and Cash Flow Frog adds a 30-day money-back guarantee. Helm offers 14 days; its page does not say whether a card is needed. Pulse offers 30 days and charges the card used at signup when the trial ends. Zensus offers 14 days; the card is collected at signup and not charged until the trial ends.",
+        "Yes, all of them. Float, Cash Flow Frog, and Futrli offer 14 days with no credit card, and Cash Flow Frog adds a 30-day money-back guarantee. Helm offers 14 days; its page does not say whether a card is needed. Pulse offers 30 days and charges the card used at signup when the trial ends. Zensus gives free access, 45 days or 40 messages after you connect a bank or QuickBooks, with no card to start.",
     },
   ],
 };

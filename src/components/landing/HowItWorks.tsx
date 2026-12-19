@@ -18,7 +18,7 @@ import { TryItNowButton } from "./TryItNowButton";
  * is never empty: the three connections go Connect, Connecting..., Connected
  * (and connect on a tap); a progress bar builds the 13-week forecast; a real
  * range input sets the alert threshold (it eases from $330K to $250K with
- * scroll until someone drags it). Start, Talk to us and the trial line appear
+ * scroll until someone drags it). Start, Talk to us and the pricing line appear
  * at 60% of step 3.
  *
  * The steps are an ordered list with H3s, all in the HTML. useStaticPins
@@ -326,7 +326,7 @@ function Cta({ visible, className }: { visible: boolean; className?: string }) {
           <TalkToUsButton variant="outline" showArrow={false} className="h-12 w-full justify-center px-6 text-base min-[1024px]:w-auto" />
         </span>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">14-day free trial, cancel anytime. No charge until it ends.</p>
+      <p className="mt-3 text-sm text-muted-foreground">No card to start. Cancel anytime.</p>
     </div>
   );
 }

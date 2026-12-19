@@ -39,7 +39,7 @@ function StartTrial({ className }: { className: string }) {
           trackCtaClick("hero", { destination: "trial", action: "open_signup_modal", arm });
         }}
       >
-        Start free trial
+        Get started
         <Arrow />
       </button>
     </SignupModal>
@@ -61,8 +61,8 @@ function StartTrial({ className }: { className: string }) {
  *
  * Changes from the handoff, agreed with the user: the subhead names agencies
  * and service firms (the homepage title's audience, 6 Dec 2026) rather than
- * "small businesses and finance teams"; the page title stays as it is; Start
- * free trial opens the same signup dialog the navbar used to; the control
+ * "small businesses and finance teams"; the page title stays as it is; Get
+ * started opens the same signup dialog the navbar used to; the control
  * arm's second button reads "Chat with Founder" and books the intro call;
  * the "Works with" logos stay in the proof strip below (TrustBar) rather
  * than the hero; and the hero is set one step smaller than the handoff
@@ -147,7 +147,7 @@ const Hero = () => {
               <Arrow />
             </a>
           </div>
-          <p className={caption}>14 days free, cancel anytime.</p>
+          <p className={caption}>No card to start. Cancel anytime.</p>
         </div>
 
         {/* Trust line. Only claims already published on the site:

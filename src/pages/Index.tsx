@@ -50,7 +50,7 @@ const Index = () => {
             reached it, so the integration wording earned nothing. The brand
             leads because Google was already rewriting the old "... | Zensus"
             title to start with it. The description follows hero v4 (handoff
-            25-hero-v4, 7 Dec 2026): the demo and the trial. "and", not "&", keeps the title at
+            25-hero-v4, 7 Dec 2026): the demo and getting started. "and", not "&", keeps the title at
             Google's 60 characters (search-snippets.test.ts counts the raw
             "&amp;"). Do not add fractional CFOs until the app manages several
             clients per login and Pricing and About stop framing a fractional
@@ -58,19 +58,19 @@ const Index = () => {
             keeps Google from swapping one for the other. og:/twitter: titles
             stay in step with the title. */}
         <title>Zensus: Cash Flow Forecasting for Agencies and Service Firms</title>
-        <meta name="description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
+        <meta name="description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or get started with no card." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:site_name" content="Zensus" />
         <meta property="og:title" content="Zensus: Cash Flow Forecasting for Agencies and Service Firms" />
-        <meta property="og:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
+        <meta property="og:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or get started with no card." />
         <meta property="og:image" content={`${SITE_URL}/og/home.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Zensus homepage social preview card" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Zensus: Cash Flow Forecasting for Agencies and Service Firms" />
-        <meta name="twitter:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or start a 14-day free trial." />
+        <meta name="twitter:description" content="Cash flow forecasting for agencies and service firms. See your next 13 weeks of cash. Explore the live demo, no signup, or get started with no card." />
         <meta name="twitter:image" content={`${SITE_URL}/og/home.png`} />
         <link rel="canonical" href={`${SITE_URL}/`} />
         {/* The hero's mesh background fills the first screen: preload the
