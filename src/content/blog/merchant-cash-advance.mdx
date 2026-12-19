@@ -38,7 +38,7 @@ export const meta = {
     {
       question: "What happens if my sales drop after taking an MCA?",
       answer:
-        "If you're on a percentage holdback, you'll pay less each week as receipts decline, but your repayment period extends. If you're on a fixed withdrawal, your payments stay the same unless you trigger a contract adjustment. Either way, you're just stretching how long it takes to pay off the obligation.",
+        "If you're on a percentage holdback, you'll pay less each week as receipts decline, but your repayment period extends. If you're on a fixed withdrawal, your payments stay the same unless you request the reconciliation (true-up) your contract provides. Either way, you still owe the full amount; a lower payment only stretches how long it takes.",
     },
     {
       question: "What's \"MCA stacking\"?",
@@ -57,7 +57,7 @@ import { BlogCallout } from '@/components/blog/BlogCallout';
 
 <p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Here's a quick scenario: imagine your business has $10,000 in the bank. Between payroll, supplier bills, and other expenses, you expect to spend $15,000 more than you'll collect this week.</p>
 
-Desperate to keep things running, a financing provider steps up and offers you $20,000. You cover your immediate obligations, keep the lights on, and buy yourself some breathing room.
+You're desperate to keep things running, and a financing provider steps up and offers you $20,000. You cover your immediate obligations, keep the lights on, and buy yourself some breathing room.
 
 But there's a catch: over the next 13 weeks, the agreement will take $26,000 out of your future cash flow.
 
@@ -108,9 +108,9 @@ This is where things get interesting because the _how_ matters just as much as t
 | Method | How it Works | What It Means for Your Cash |
 |---|---|---|
 | **Percentage holdback** | Provider gets X% of your weekly sales/receipts | Payments rise and fall with your sales. If you have a slow week, you pay less. If you have a good week, you pay more. |
-| **Fixed ACH withdrawal** | Provider takes the same dollar amount from your bank account on a set schedule (e.g., $2,000 every Monday) | Payments stay the same regardless of how your revenue is doing. If sales dip, you still have to pay the same amount until the contract adjusts. |
+| **Fixed ACH withdrawal** | Provider takes the same dollar amount from your bank account on a set schedule (e.g., $2,000 every Monday) | Payments stay the same when revenue dips, until you request the reconciliation your contract provides. |
 
-**Here's the trade-off:** The percentage method gives you some flexibility when sales dip, but it could mean your repayment period gets longer. The fixed withdrawal creates more predictable cash outflows, but it doesn't automatically adjust when revenue falls unless you actively request a contract modification.
+**Here's the trade-off:** The percentage method gives you some flexibility when sales dip, but it could mean your repayment period gets longer. The fixed withdrawal creates more predictable cash outflows, but it doesn't automatically adjust when revenue falls unless you request the reconciliation (true-up) your contract provides.
 
 Suppose you're on a percentage-based agreement that takes 10% of eligible receipts:
 
@@ -204,7 +204,7 @@ Annualized cost depends on:
 | Total cost | $6,000 | $6,000 |
 | **Weekly payment** | $2,000 | $1,000 |
 
-Same cost, same total repayment, but the first one requires you to stretch over half the weeks. That 13-week version demands $1,000 more cash each week. The annualized cost of the 13-week deal ends up being significantly higher too.
+Same cost, same total repayment, but the first one squeezes the same repayment into half the weeks. That 13-week version demands $1,000 more cash each week. The annualized cost of the 13-week deal ends up being significantly higher too.
 
 **Bottom line:** You can't just compare factor rates across different payment schedules. You need to look at:
 
@@ -228,7 +228,7 @@ This is where things get legal and technical, so here's the simplified version:
 |---|---|---|
 | **Structure** | They _buy_ your future receivables; you've sold them a piece of your future revenue | They lend you money; you owe them principal + interest |
 | **Pricing** | Factor rate + fees | Interest rate + fees |
-| **Repayment** | Often daily or weekly deductions from receipts or bank account | Monthly installments |
+| **Repayment** | Often daily or weekly deductions from receipts or bank account | Usually monthly installments |
 | **Security** | Usually a UCC lien, often on all business assets, plus the owner's personal guarantee that the business will follow the contract | Usually secured by assets or personal guarantee |
 
 The legal distinction matters because MCAs are often structured as a _purchase of receivables_ rather than a loan. However, the CFPB left MCAs out of its 2026 small business lending rule without deciding whether they count as credit, and state laws vary on whether they're considered debt or something else entirely.
@@ -239,8 +239,8 @@ The table below shows where MCAs fit in the big picture of business financing:
 
 | Type | How It Works | Typical Cost | Payment Pattern |
 |---|---|---|---|
-| **Merchant Cash Advance** | Advance against future credit card sales or bank deposits | Factor rate (1.10–1.45 typical) | Daily or weekly deductions |
-| **Business Term Loan** | Borrow and repay over time | Interest rate (prime + X points) | Monthly installments |
+| **Merchant Cash Advance** | Advance against future credit card sales or bank deposits | Factor rate (1.10–1.50 typical) | Daily or weekly deductions |
+| **Business Term Loan** | Borrow and repay over time | Interest rate (prime + X points) | Usually monthly installments |
 | **Line of Credit** | Revolve up to a limit | Interest on used portion | As you draw and repay |
 | **Invoice Factoring** | Cash against unpaid invoices | Discount fee | When customer pays |
 
@@ -314,11 +314,11 @@ Here's what your cash position looks like without any additional funding:
 | Week | Cash Balance | Status |
 |---|---|---|
 | 1 | -$5,000 | **SHORTFALL** |
-| 2 | -$3,500 | Still tight |
-| 3 | -$2,000 | Still tight |
-| 4 | -$500 | Barely hanging on |
-| 5 | $1,000 | Breakeven |
-| 6 | $2,500 | Back to positive |
+| 2 | -$3,500 | **SHORTFALL** |
+| 3 | -$2,000 | **SHORTFALL** |
+| 4 | -$500 | **SHORTFALL** |
+| 5 | $1,000 | Back to positive |
+| 6 | $2,500 | Below reserve |
 | ... | Improving | ... |
 | 13 | $13,000 | Plenty of cash |
 
@@ -355,7 +355,7 @@ But what if that $12,000 invoice expected in Week 6 doesn't arrive until Week 9?
 | 10 | $8,500 | ... |
 | 13 | $7,000 | Same as Scenario 2 |
 
-**The twist:** You end the 13 weeks with the same $7,000 as Scenario 2, but you've hit two separate cash crunches. At your worst, you're down $2,500, well below your $5,000 reserve. That's a $7,500 liquidity hole that needs plugging.
+**The twist:** You end the 13 weeks with the same $7,000 as Scenario 2, but you've hit a second cash crunch. At your worst, you're down $2,500, well below your $5,000 reserve. That's a $7,500 liquidity hole that needs plugging.
 
 ### What the Numbers Actually Tell You
 
@@ -429,7 +429,7 @@ Record it like this:
 
 - **Inflow:** Net proceeds on funding date (use what _actually hits your bank_)
 
-- **Outflow:** First withdrawal on the payment schedule
+- **Outflow:** Every withdrawal on the payment schedule
 
 For variable holdback agreements, calculate payments based on expected receipts and the agreed percentage, but never exceed the remaining contractual obligation.
 
@@ -502,7 +502,7 @@ If your expenses consistently exceed your collections, an MCA is just delaying t
 | SBA 7(a) loan | Working capital, equipment | ~10–14% APR | Established businesses, long repayment horizon |
 | Business line of credit | Short-term cash needs | Prime + 2–5% | Ongoing liquidity management |
 | Invoice factoring | Unpaid B2B invoices | 1–5% per month | Companies with strong A/R |
-| Merchant cash advance | Urgent cash, no approvals left | 1.10–1.45 factor | Last resort, predictable receipts |
+| Merchant cash advance | Urgent cash, no approvals left | 1.10–1.50 factor | Last resort, predictable receipts |
 
 Zensus can help you model options like these by connecting to your bank accounts, accounting software, and billing data. We keep your projection current from those connections and let you test a financing option against your baseline. It won't magically solve cash problems, but it helps you see what's actually feasible for _your_ business.
 
