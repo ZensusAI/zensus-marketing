@@ -18,17 +18,17 @@ export const meta = {
     {
       question: "What does \"MCA\" actually mean?",
       answer:
-        "Merchant Cash Advance is what it stands for. It's a type of business financing where you get cash upfront and repay based on your future credit card/tax deposits or bank account activity.",
+        "Merchant Cash Advance is what it stands for. It's a type of business financing where you get cash upfront and repay based on your future credit card sales or bank deposits or bank account activity.",
     },
     {
       question: "Is an MCA really \"debt\"?",
       answer:
-        "Technically, it depends. Most MCAs are structured as a purchase of future receivables rather than a traditional loan, which is why there's no interest rate or interest-based debt on your balance sheet. However, legally, they're treated like debt for most regulatory purposes, and they create real repayment obligations. What matters for you? The actual cash flow impact. Treat an MCA obligation like any other debt in your forecasts: money leaving your account on a set schedule.",
+        "Technically, it depends. Most MCAs are structured as a purchase of future receivables rather than a traditional loan, which is why there's no interest rate. However, courts decide case by case whether an MCA is really a loan, accountants usually record it as a liability even though the contract calls it a sale, and it creates real repayment obligations. What matters for you? The actual cash flow impact. Treat an MCA obligation like any other debt in your forecasts: money leaving your account on a set schedule.",
     },
     {
       question: "How much does a $50,000 MCA cost?",
       answer:
-        "At a 1.30 factor rate, you'd owe 50,000 × 1.30). That's $15,000 in fees on top of your principal. But the weekly or daily payments depend on the term and your agreement: could be $5,000/week, $2,500/2 weeks, or even a fixed monthly amount.",
+        "At a 1.30 factor rate, you'd owe 50,000 × 1.30 = $65,000. That's $15,000 in fees on top of your principal. But the weekly or daily payments depend on the term and your agreement: could be $5,000/week, $2,500/2 weeks, or even a fixed monthly amount.",
     },
     {
       question: "Can I pay off an MCA early?",
@@ -43,7 +43,7 @@ export const meta = {
     {
       question: "What's \"MCA stacking\"?",
       answer:
-        "MCA stacking is taking a second advance before paying off the first one. This is the quick way to drown in MCAs. If you need $10,000 to cover next week's MCA payment and you take a $10,000 new advance, you now owe $12,000 + $10,000 new factor cost. Don't do this. Use a cash flow forecast to see where you truly have excess cash before taking on another advance. Every additional layer adds a fixed weekly payment that compounds pressure.",
+        "MCA stacking is taking a second advance before paying off the first one. This is the quick way to drown in MCAs. If you need $10,000 to cover next week's MCA payment and you take a $10,000 new advance, you still owe the rest of the first advance, plus $13,000 on the new one at a 1.30 factor rate. Don't do this. Use a cash flow forecast to see where you truly have excess cash before taking on another advance. Every additional layer adds a fixed weekly payment that compounds pressure.",
     },
     {
       question: "Can an MCA make my cash flow worse?",
@@ -79,9 +79,9 @@ Depending on the agreement, the provider will either collect a percentage of you
 
 Instead of an interest rate, MCAs typically use what's called a **factor rate**. Think of it as a multiplier that determines your total repayment amount.
 
-**Quick example:** If you take a $20,000 advance at a 1.30 factor rate, you'll need to repay 20,000 × 1.30 = $26,000). That means you're paying back your original $20,000 plus $6,000 in fees.
+**Quick example:** If you take a $20,000 advance at a 1.30 factor rate, you'll need to repay 20,000 × 1.30 = $26,000. That means you're paying back your original $20,000 plus $6,000 in fees.
 
-The Consumer Financial Protection Bureau (CFPB) has some great resources on this. They explain both the percentage-based holdback approach and the fixed withdrawal method. The exact terms depend on your specific agreement, but the mechanics are pretty standard across the industry.
+FTC staff cover both the percentage-based holdback approach and fixed withdrawals in a [2020 report on small business financing](https://www.ftc.gov/reports/staff-perspective-paper-ftcs-strictly-business-forum). The exact terms depend on your specific agreement, but the mechanics are pretty standard across the industry.
 
 ## How Does an MCA Actually Work?
 
@@ -124,7 +124,7 @@ On a fixed weekly $1,000 debit:
 
 - Week 3: You collect only $7,000 → Provider still takes $1,000 (until the contract is adjusted)
 
-In that slow week on a fixed arrangement, you'll be $300 behind on payments.
+In that slow week on a fixed arrangement, you'll pay $300 more than on the percentage agreement.
 
 ### 4. The Remaining Balance
 
@@ -155,7 +155,7 @@ Let's go back to our $20,000 example with a 1.30 factor rate:
 
 - You borrow: $20,000
 
-- You repay: 20,000 × 1.30)
+- You repay: 20,000 × 1.30 = $26,000
 
 - Total cost: $6,000
 
@@ -216,9 +216,9 @@ Same cost, same total repayment, but the first one requires you to stretch over 
 
 - How long the term is
 
-To get a rough APR comparison, you'd need the complete payment schedule. Just multiplying the factor cost by 52 doesn't work because the payments front-load in MCAs.
+To get a rough APR comparison, you'd need the complete payment schedule. Just scaling the factor cost up to a year doesn't work, because you repay the advance as you go, so on average you hold only about half of it. Worked out from the payment schedule, the 13-week deal above is about 207% APR and the 26-week deal about 107%.
 
-The Federal Reserve's [March 2025 report on small business credit](https://www.federalreserve.gov/publications/2025-march-consumer-community-context.htm) goes into this in detail. They explain how factor rates can hide the true annual cost. And the FTC has raised serious concerns about misleading terms and repayment burdens in some MCA products.
+The Federal Reserve's [March 2025 article on small business credit](https://www.federalreserve.gov/publications/2025-march-consumer-community-context.htm) goes into this in detail. They explain how factor rates can hide the true annual cost. And the FTC has raised serious concerns about misleading terms and repayment burdens in some MCA products.
 
 ## MCA vs. Business Loan: What's the Difference?
 
@@ -229,9 +229,9 @@ This is where things get legal and technical, so here's the simplified version:
 | **Structure** | They _buy_ your future receivables; you've sold them a piece of your future revenue | They lend you money; you owe them principal + interest |
 | **Pricing** | Factor rate + fees | Interest rate + fees |
 | **Repayment** | Often daily or weekly deductions from receipts or bank account | Monthly installments |
-| **Security** | Sometimes no collateral; just the right to take your receipts | Usually secured by assets or personal guarantee |
+| **Security** | Usually a lien on your receivables plus a personal guarantee | Usually secured by assets or personal guarantee |
 
-The legal distinction matters because MCAs are often structured as a _purchase of receivables_ rather than a loan. However, the CFPB treats them as credit extensions for reporting purposes, and state laws vary on whether they're considered debt or something else entirely.
+The legal distinction matters because MCAs are often structured as a _purchase of receivables_ rather than a loan. However, the CFPB left MCAs out of its 2026 small business lending rule without deciding whether they count as credit, and state laws vary on whether they're considered debt or something else entirely.
 
 From a cash flow perspective? Not so different: both give you money now in exchange for future payments. The mechanics just work differently.
 
@@ -239,14 +239,14 @@ The table below shows where MCAs fit in the big picture of business financing:
 
 | Type | How It Works | Typical Cost | Payment Pattern |
 |---|---|---|---|
-| **Merchant Cash Advance** | Advance against future credit card/tax deposits | Factor rate (1.10–1.45 typical) | Daily or weekly deductions |
+| **Merchant Cash Advance** | Advance against future credit card sales or bank deposits | Factor rate (1.10–1.45 typical) | Daily or weekly deductions |
 | **Business Term Loan** | Borrow and repay over time | Interest rate (prime + X points) | Monthly installments |
 | **Line of Credit** | Revolve up to a limit | Interest on used portion | As you draw and repay |
 | **Invoice Factoring** | Cash against unpaid invoices | Discount fee | When customer pays |
 
 **Important:** The terms vary _wildly_ by provider. Speed, eligibility requirements, fees, and security interests all change. The table shows general structures, not actual offers.
 
-The Federal Reserve's [small business financing overview](https://www.federalreserve.gov/publications/2025-march-consumer-community-context.htm) has the complete breakdown.
+The Federal Reserve Banks' [2026 Report on Employer Firms](https://www.fedsmallbusiness.org/2026-report-on-employer-firms) has the complete breakdown.
 
 ## The Good and Not-So-Good About MCAs
 
@@ -288,7 +288,7 @@ If you're on a fixed weekly withdrawal, you still owe the same amount even if yo
 
 This is the silent killer. You take an MCA, it creates cash pressure, then you take another MCA to cover payments on the first one. Suddenly you have $2,000/week + $2,000/week + maybe payroll + rent + taxes. Boom, you're in a full-blown liquidity crisis.
 
-The FTC has flagged this repeatedly. I've seen too many business owners realize too late that they're drowning in debt they took on in panic.
+FTC staff flagged it in a 2020 report. I've seen too many business owners realize too late that they're drowning in debt they took on in panic.
 
 **Bottom line:** An MCA deserves a careful, deliberate review, not a quick "how much can I get?" followed by a signature.
 
@@ -299,9 +299,9 @@ This is where I'm a fan of doing a **13-week cash flow forecast**. Let me walk y
 ### The Setup
 
 **Current cash position:** $10,000 in the bank<br />
-**Typical weekly cash flow:** -$15,000 in net operating cash (you spend more than you collect)<br />
+**Week 1 net operating cash flow:** -$15,000 in net operating cash (you spend more than you collect)<br />
 **Expected improvement:** You forecast +$1,500/week as collections stabilize<br />
-**Client payment:** A $12,000 invoice is due in Week 6
+**Client payment:** A $12,000 invoice is due in Week 6 (already included in the +$1,500/week forecast)
 
 **Proposed deal:** $20,000 MCA at 1.30 factor rate, 13 weekly payments of $2,000 each
 
@@ -361,7 +361,7 @@ But what if that $12,000 invoice expected in Week 6 doesn't arrive until Week 9?
 
 Here's what a lot of people miss: **The end balance isn't the number that matters.**
 
-- **Scenario 1 ends at 5,000:** Would go bankrupt in Week 1
+- **Scenario 1 ends at $13,000:** Runs out of cash in Week 1
 
 - **Scenario 2 ends at $7,000:** Never drops below $5,000 (safe)
 
@@ -465,6 +465,7 @@ A week can end positive even if you go negative a few days into the week. Here's
 
 | Day | Cash |
 |---|---|
+| Starting cash | $10,000 |
 | Monday (payroll) | -$5,000 |
 | Tuesday | -$1,500 |
 | Wednesday | -$2,000 |
@@ -472,7 +473,7 @@ A week can end positive even if you go negative a few days into the week. Here's
 | Friday–Sunday | +$15,000 in collections |
 | **Week end** | **+$14,500** |
 
-Week-end looks healthy, but Wednesday sits at -5,500, you've got a problem.
+Week-end looks healthy, but after Thursday's MCA payment you're at -$500.
 
 When your weekly buffer gets close to your minimum reserve, start modeling at the **daily level** for the payroll week and the MCA payment week.
 
@@ -498,12 +499,12 @@ If your expenses consistently exceed your collections, an MCA is just delaying t
 
 | Option | Typical Use | Approximate Cost | Good For |
 |---|---|---|---|
-| SBA 7(a) loan | Working capital, equipment | ~6–12% APR | Established businesses, long repayment horizon |
+| SBA 7(a) loan | Working capital, equipment | ~10–14% APR | Established businesses, long repayment horizon |
 | Business line of credit | Short-term cash needs | Prime + 2–5% | Ongoing liquidity management |
-| Invoice factoring | Unpaid B2B invoices | 3–8% of invoice value | Companies with strong A/R |
+| Invoice factoring | Unpaid B2B invoices | 1–5% per month | Companies with strong A/R |
 | Merchant cash advance | Urgent cash, no approvals left | 1.10–1.45 factor | Last resort, predictable receipts |
 
-Zensus can help you model all of these by connecting to your bank accounts, accounting software, and billing data. We pull real-time cash flow projections and show you the impact of different financing options side by side. It won't magically solve cash problems, but it helps you see what's actually feasible for _your_ business.
+Zensus can help you model options like these by connecting to your bank accounts, accounting software, and billing data. We keep your projection current from those connections and let you test a financing option against your baseline. It won't magically solve cash problems, but it helps you see what's actually feasible for _your_ business.
 
 **Bottom line:** Forecast first. Compare options. Don't assume there's a magic bullet when the real issue is operations.
 
