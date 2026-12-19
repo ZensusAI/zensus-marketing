@@ -152,7 +152,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "merchant-cash-advance": {
-    "wordCount": 3955,
+    "wordCount": 3986,
     "images": []
   },
   "net-working-capital": {
