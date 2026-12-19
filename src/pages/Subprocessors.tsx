@@ -31,12 +31,36 @@ const CATEGORIES: Category[] = [
     title: "Cloud infrastructure and hosting",
     vendors: [
       {
+        name: "Google Cloud",
+        country: "United States",
+        purpose:
+          "Runs the product backend, its application logs and server disk copies, and the malware scan on documents you attach.",
+        dataCategories:
+          "All customer data classes while they are processed. Stored here: profile images, application logs with user IDs and request paths, and server disk copies.",
+      },
+      {
+        name: "PlanetScale",
+        country: "United States",
+        purpose:
+          "Hosts the primary product database and its backups. The database runs on Amazon Web Services.",
+        dataCategories:
+          "All customer data held in the database: account, financial, and forecast data. Encrypted in transit and at rest.",
+      },
+      {
+        name: "Cloudflare",
+        country: "United States",
+        purpose:
+          "Delivers the product app, carries traffic between you and the product backend, and stores attached documents and database backups (R2).",
+        dataCategories:
+          "Requests and responses passing through the app and API, including IP addresses. Documents you attach. Database backups, which we encrypt before upload.",
+      },
+      {
         name: "Amazon Web Services",
         country: "United States",
         purpose:
-          "Primary application infrastructure: managed database, object storage, transactional email, log aggregation, and edge hosting for the product app.",
+          "Sends the results emails you request from the free calculators (SES), and holds copies from before we moved our main hosting in November 2026. AI inference on AWS is listed separately below.",
         dataCategories:
-          "All customer data classes, encrypted in transit. The database, its backups and S3 storage are encrypted at rest.",
+          "Email address and calculator results. Earlier database copies and application logs, kept until we delete them.",
       },
       {
         name: "Vercel",
@@ -114,12 +138,19 @@ const CATEGORIES: Category[] = [
     title: "Communications",
     vendors: [
       {
+        name: "Resend",
+        country: "United States",
+        purpose:
+          "Sends email from the product, such as alerts, account and billing notices.",
+        dataCategories: "Email address and message content.",
+      },
+      {
         name: "Slack",
         country: "United States",
         purpose:
-          "Delivery of cash-flow alerts to a customer-selected Slack channel; processing of in-Slack actions (snooze, threshold adjust).",
+          "Delivery of cash-flow alerts to a customer-selected Slack channel; processing of in-Slack actions (snooze, threshold adjust). Feedback you send from the product app is also posted to our own Slack workspace.",
         dataCategories:
-          "Workspace metadata, channel IDs, alert message contents, interactivity payloads (only if you connect Slack).",
+          "Workspace metadata, channel IDs, alert message contents, interactivity payloads (only if you connect Slack). For feedback: your message and email address.",
       },
     ],
   },
@@ -255,7 +286,7 @@ const Subprocessors = () => (
           Subprocessors
         </h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Last updated: November 11, 2026
+          Last updated: December 17, 2026
         </p>
         <p className="text-lg text-muted-foreground mb-12">
           Zensus uses trusted third-party services to operate our platform.
