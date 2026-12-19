@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: December 17, 2026
+            Last Updated: December 19, 2026
           </p>
         </header>
 
@@ -215,8 +215,17 @@ export default function PrivacyPolicy() {
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li>Browser type and version</li>
                   <li>IP address (used for general geographic location and abuse prevention; on integration connect we run a server-side IP geolocation / VPN-proxy check via ipapi.co)</li>
-                  <li>Time zone</li>
+                  <li>Time zone. We store one time zone name on your account (for example "America/Chicago") so that emails and alerts arrive in your local time. It comes from your browser, or, until your browser reports one, from the region Cloudflare places your sign-in in. It is a time zone, not your location</li>
                   <li>Referral sources</li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-semibold text-foreground mb-2">Free Access Abuse Prevention:</p>
+                <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
+                  <li>Each business gets one free access period. To enforce that, we store keyed hashes (HMAC-SHA256 with a secret key), never the original values, of: your sign-in email address; a random identifier for each browser you sign in from (see the zensus_device cookie in section 1.5); the identifiers of the bank accounts and QuickBooks company you connect; and short summaries of past transaction dates and amounts, used to recognize the same bank account connected from another account</li>
+                  <li>When you connect a bank or QuickBooks, we use a keyed hash of your IP address to limit how many free access periods start from one network each day. That count expires within two days. If a connection is held because of that limit, the hash is kept with it until the hold is decided</li>
+                  <li>We cannot read your email, IP address or bank details back from these hashes: we can only check whether a new value matches one already stored. We use them only to decide whether free access is available, never for advertising or tracking across sites</li>
                 </ul>
               </div>
 
@@ -271,6 +280,7 @@ export default function PrivacyPolicy() {
             <p className="text-foreground/80 mb-3">We use cookies and browser storage for:</p>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li><strong className="text-foreground">Essential Cookies:</strong> Authentication session management (httpOnly, secure)</li>
+              <li><strong className="text-foreground">Security Cookie (zensus_device):</strong> On the product app at <a href={APP_URL} className="text-primary hover:underline">{APP_HOST}</a> only, set when you sign in. It holds a random identifier for your browser, contains no personal information, and lasts up to 400 days. Only the app reads it (httpOnly, secure). We store a keyed hash of it with your account to limit free access to one period per business, as described in section 1.3. It is not used for analytics or advertising. If you delete it, the app sets a new one at your next sign-in</li>
               <li><strong className="text-foreground">Analytics Cookies:</strong> PostHog sets a first-party analytics cookie scoped to the site you are on, to measure usage and funnels, as described in section 1.3. Our marketing site and product app are separate domains, so this cookie is not shared between them. On the marketing site, Microsoft Clarity sets its own first-party cookies (_clck and _clsk) once you consent to analytics cookies</li>
               <li><strong className="text-foreground">Local Storage:</strong> Runway calculator state and analytics identifiers (persisted locally for convenience)</li>
             </ul>
@@ -323,6 +333,7 @@ export default function PrivacyPolicy() {
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">2.5 For Security and Legal Compliance</h3>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li>Detect and prevent fraud and security incidents</li>
+              <li>Prevent abuse of free access, using the hashed identifiers described in section 1.3 (our legitimate interest in offering free access fairly)</li>
               <li>Enforce our Terms of Service</li>
               <li>Comply with legal obligations</li>
               <li>Protect our rights, property, and safety</li>
@@ -500,6 +511,11 @@ export default function PrivacyPolicy() {
               </div>
 
               <div>
+                <p className="font-semibold text-foreground mb-2">Free Access Hashes:</p>
+                <p className="text-foreground/80 text-sm">The list of browsers you have signed in from is deleted when your account is deleted. The hashes recorded when free access starts (of your email address, the browsers you used, your bank accounts and QuickBooks company, and past transaction summaries) are kept after your account is deleted, without any link to you, so that the same business cannot start a second free access period with a new account. The IP address count expires within two days.</p>
+              </div>
+
+              <div>
                 <p className="font-semibold text-foreground mb-2">Server Logs and Telemetry:</p>
                 <p className="text-foreground/80 text-sm">Typically retained for 30–90 days for operational and security purposes.</p>
               </div>
@@ -516,6 +532,7 @@ export default function PrivacyPolicy() {
               <li>We securely delete or anonymize your data</li>
               <li>Service providers are instructed to delete your data</li>
               <li>Some data may be retained for legal or regulatory purposes (e.g., payment records for tax)</li>
+              <li>The free access hashes described in section 4 are kept without any link to you</li>
               <li>Backup copies may persist for a limited period. The encrypted daily database backups we store with Cloudflare are deleted after 90 days. Copies from our previous AWS hosting are kept until we delete them</li>
             </ul>
 
