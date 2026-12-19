@@ -27,9 +27,10 @@ export const APP_HOST = APP_URL.replace(/^https?:\/\//, "");
 export const TALK_TO_US_URL = "https://calendly.com/hello-zensus/introcall";
 export const SIGN_IN_URL = `${APP_URL}/login`;
 
-// Trial CTA destination. Routes new visitors directly to /subscribe after auth
-// so they land on the subscription page rather than bouncing from the paywall.
-export const START_TRIAL_URL = `${SIGN_IN_URL}?redirect=${encodeURIComponent("/subscribe")}`;
+// "Get started" destination (the name is kept for analytics). Since free
+// access (2026-12-19) there is no paywall at signup, so new visitors go
+// straight into the app after sign-in, never to /subscribe.
+export const START_TRIAL_URL = `${SIGN_IN_URL}?redirect=${encodeURIComponent("/runway")}`;
 
 // The legal entity, its registered addresses and its support mailbox, as
 // published in the footer, the legal pages' contact blocks and /llm-info.

@@ -12,8 +12,8 @@ import { PRIMARY_BUTTON, SQUIRCLE } from "./styles";
 /*
  * Pricing scroll section, handoff 14-pricing variant 27a: the price as a
  * Zensus scenario. A question types into the ask bar, the bar rises, and a
- * forecast chart draws what Pro costs: $0 through the 14-day trial, then $199
- * a month. The numbers are real; the chart is illustrative.
+ * forecast chart draws what Pro costs: $0 through 45 days of free access, then
+ * $199 a month. The numbers are real; the chart is illustrative.
  *
  * Pinned for 1.6 viewports of scroll past the stage. Under static pins
  * (reduced motion or a short viewport) and in the prerendered HTML it is the
@@ -23,42 +23,43 @@ import { PRIMARY_BUTTON, SQUIRCLE } from "./styles";
 
 const QUESTION = "What if we add Zensus Pro?";
 
-// Chart space, in % of the chart box: days 0 to 80 across, dollars 0 to 700
+// Chart space, in % of the chart box: days 0 to 110 across, dollars 0 to 700
 // up, with a left gutter for the axis labels.
 const GX = 7;
-const XMAX = 80;
+const XMAX = 110;
 const YMAX = 700;
 const TOP = 12;
 const BOT = 96;
 const px = (d: number) => GX + (d / XMAX) * (100 - GX - 1);
 const py = (v: number) => BOT - (v / YMAX) * (BOT - TOP);
 
-// Cumulative amount paid: free to day 14, $199 on day 15 and every 30 days.
+// Cumulative amount paid: free to day 45, $199 on day 45 and every 30 days.
+const FREE_DAYS = 45;
 const STEP: [number, number][] = [
   [0, 0],
-  [15, 0],
-  [15, 199],
+  [45, 0],
   [45, 199],
-  [45, 398],
+  [75, 199],
   [75, 398],
-  [75, 597],
-  [80, 597],
+  [105, 398],
+  [105, 597],
+  [110, 597],
 ];
 const STEP_D = "M" + STEP.map(([d, v]) => `${(px(d) * 10).toFixed(1)} ${py(v).toFixed(2)}`).join(" L");
 const DOTS: [number, number, number][] = [
-  [15, 199, 0.5],
-  [45, 398, 0.72],
-  [75, 597, 0.92],
+  [45, 199, 0.56],
+  [75, 398, 0.72],
+  [105, 597, 0.92],
 ];
 const Y_TICKS = [0, 200, 400, 600];
 const X_TICKS: [number, string][] = [
   [0, "Day 0"],
-  [14, "14"],
   [45, "Day 45"],
   [75, "Day 75"],
+  [105, "Day 105"],
 ];
 
-const NOTE_TRIAL = "Trial ends on day 14. We email you first; cancel before and pay nothing.";
+const NOTE_TRIAL = "Free access ends at day 45 or 40 messages, whichever comes first. No card until then.";
 const NOTE_CANCEL = "No contract. Cancel anytime and the line stops.";
 
 /** Pin length: the stage plus 1.6 viewports of scroll. */
@@ -223,7 +224,7 @@ const PriceScenario = () => {
                 ref={answer}
                 className="mx-1 mt-4 text-pretty text-[17px] font-medium leading-[1.45] text-foreground min-[760px]:text-[22px]"
               >
-                Free for 14 days, then <span className="text-sage-dark">$199 a month</span>, billed monthly. Cancel anytime and
+                Free for 45 days or 40 messages, then <span className="text-sage-dark">$199 a month</span>, billed monthly. Cancel anytime and
                 the line stops.
               </p>
 
@@ -244,15 +245,15 @@ const PriceScenario = () => {
                   ref={band}
                   aria-hidden
                   className="absolute origin-left border-l-[1.5px] border-r-[1.5px] border-l-primary border-r-primary bg-primary/[.14] [border-right-style:dashed]"
-                  style={{ left: `${GX}%`, top: `${TOP - 6}%`, bottom: `${100 - BOT}%`, width: `${px(14) - GX}%` }}
+                  style={{ left: `${GX}%`, top: `${TOP - 6}%`, bottom: `${100 - BOT}%`, width: `${px(FREE_DAYS) - GX}%` }}
                 />
                 <span
                   ref={bandLabel}
                   className="absolute -translate-x-1/2 whitespace-nowrap text-[12.5px] font-semibold text-sage-dark"
-                  style={{ left: `${(GX + px(14)) / 2}%`, top: `${TOP - 2}%` }}
+                  style={{ left: `${(GX + px(FREE_DAYS)) / 2}%`, top: `${TOP - 2}%` }}
                 >
                   <span className="min-[760px]:hidden">Free</span>
-                  <span className="max-[759px]:hidden">14 days free</span>
+                  <span className="max-[759px]:hidden">45 days free</span>
                 </span>
                 <svg
                   ref={line}
@@ -285,7 +286,7 @@ const PriceScenario = () => {
                     "absolute max-w-[220px] rounded-2xl bg-card px-[11px] py-2 text-[12.5px] leading-[1.35] text-foreground shadow-[0_6px_16px_-8px_rgba(15,28,22,.35)] max-[759px]:hidden",
                     SQUIRCLE,
                   )}
-                  style={{ left: `${px(14) + 1}%`, top: "34%" }}
+                  style={{ left: `${GX + 2}%`, top: "34%" }}
                 >
                   {NOTE_TRIAL}
                 </div>
@@ -295,7 +296,7 @@ const PriceScenario = () => {
                     "absolute w-max whitespace-nowrap rounded-2xl bg-forest px-[11px] py-2 text-[12.5px] leading-[1.35] text-forest-foreground shadow-[0_6px_16px_-8px_rgba(15,28,22,.35)]",
                     SQUIRCLE,
                   )}
-                  style={{ left: `${px(15) + 1.2}%`, top: `${py(199) + 3}%` }}
+                  style={{ left: `${px(FREE_DAYS) + 1.2}%`, top: `${py(199) + 3}%` }}
                 >
                   $199, billed monthly
                 </div>
@@ -321,7 +322,7 @@ const PriceScenario = () => {
                 ))}
               </div>
 
-              {/* Phones: the trial note leaves the chart and sits under it. */}
+              {/* Phones: the free-access note leaves the chart and sits under it. */}
               <p ref={caption} className="mt-[34px] text-[13.5px] leading-[1.45] text-muted-foreground min-[760px]:hidden">
                 {NOTE_TRIAL}
               </p>
@@ -336,11 +337,11 @@ const PriceScenario = () => {
                   onClick={() => trackCtaClick("pricing_page", { destination: "trial", section: "scenario" })}
                   className={cn(PRIMARY_BUTTON, "px-[30px]")}
                 >
-                  Start 14-day free trial
+                  Get started
                   <ArrowRight size={18} aria-hidden />
                 </a>
                 <span className="text-[13.5px] text-muted-foreground">
-                  No charge today. We email you before your first charge.
+                  No card to start. Cancel anytime.
                 </span>
               </div>
             </div>

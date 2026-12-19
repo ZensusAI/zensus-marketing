@@ -233,7 +233,7 @@ export default function PrivacyPolicy() {
                 <p className="font-semibold text-foreground mb-2">Marketing-site Sales Intelligence:</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li>On the public marketing site at <a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>, we run Apollo.io's website tracker. Apollo performs reverse-IP lookups against its business database to identify the company an anonymous visitor's IP is associated with; the tracker does not identify the individual visitor</li>
-                  <li>When you enter your email in the homepage signup to start a trial, we save that address as a contact in Apollo, so we can follow up with a few emails to help you set up, or to pick up a signup you did not finish. Every one carries an unsubscribe link</li>
+                  <li>When you enter your email in the homepage signup, we save that address as a contact in Apollo, so we can follow up with a few emails to help you set up, or to pick up a signup you did not finish. Every one carries an unsubscribe link</li>
                   <li>This only runs on the marketing site, not inside the authenticated product app</li>
                 </ul>
               </div>

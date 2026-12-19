@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: "How much does Zensus cost?",
     answer:
-      "Zensus Pro is $199/month after a 14-day free trial. We collect your card when you start the trial and only charge once it ends, so you can cancel anytime before then at no cost. Full details are on our Pricing page.",
+      "Zensus Pro is $199/month. You get free access when you connect your bank or QuickBooks: 45 days or 40 messages, whichever comes first. No card needed to start, and you can cancel anytime. Full details are on our Pricing page.",
   },
   {
     question: "How do I reach a person?",

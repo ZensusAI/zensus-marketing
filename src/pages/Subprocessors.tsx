@@ -218,7 +218,7 @@ const CATEGORIES: Category[] = [
         name: "Apollo.io",
         country: "United States",
         purpose:
-          "Marketing-site visitor identification for outbound sales, and the contact record for visitors who start a trial from the homepage. Apollo matches visitor IP addresses against its database of company IPs and reports which businesses are browsing our site. When you enter your email in the homepage signup, it is saved in Apollo so we can send your setup follow-ups.",
+          "Marketing-site visitor identification for outbound sales, and the contact record for visitors who sign up from the homepage. Apollo matches visitor IP addresses against its database of company IPs and reports which businesses are browsing our site. When you enter your email in the homepage signup, it is saved in Apollo so we can send your setup follow-ups.",
         dataCategories:
           "Visitor IP, user-agent, pageview events; email address entered in the homepage signup.",
       },
