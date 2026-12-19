@@ -309,6 +309,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/merchant-cash-advance" className={linkCls}>
+                What is a merchant cash advance (MCA)? The true cost to your cash flow
+              </Link>
+            </li>
+            <li>
               <Link
                 to="/blog/can-quickbooks-forecast-cash-flow"
                 className={linkCls}

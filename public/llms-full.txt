@@ -442,6 +442,17 @@ How much cash reserves a business should have: the common rules compared, and a 
 - Keep the reserve in a separate account reachable within a few days. The FDIC insures $250,000 per depositor, per insured bank, for each ownership category; corporation and partnership accounts are insured separately from the owners' personal accounts, while a sole proprietor's business account is counted with the owner's personal accounts.
 - Zensus lets you set a cash floor, projects the balance from bank, QuickBooks and HubSpot data, and sends a Slack alert if the next 30 days cross the floor.
 
+
+### What Is a Merchant Cash Advance (MCA)? The True Cost to Your Cash Flow
+https://zensus.finance/blog/merchant-cash-advance
+
+What a merchant cash advance is, how its cost works, and how to forecast its repayments week by week. Key facts from the guide:
+
+- A merchant cash advance (MCA) is a lump sum paid up front in exchange for future payments, collected either as a percentage of receipts (a holdback) or as a fixed withdrawal from the bank account on a set schedule.
+- MCAs are priced with a factor rate, not an interest rate. Total to repay = advance amount x factor rate: a $20,000 advance at a 1.30 factor rate costs $26,000, or $6,000 in fees.
+- An upfront fee withheld from the advance raises the cost without changing the repayment: $800 withheld means $19,200 received against the same $26,000 owed, a $6,800 cost.
+- A 1.30 factor rate is not 30% APR. The same $26,000 repaid over 13 weeks ($2,000 a week) costs far more per year than over 26 weeks ($1,000 a week).
+- In a 13-week cash flow forecast, record the net proceeds on the funding date and each repayment on its debit date, then stress-test a late customer payment and a 20% sales drop. The number to watch is the lowest projected cash balance, not the balance at the end of the 13 weeks.
 ### Cash Flow Forecasting for Agencies
 https://zensus.finance/blog/cash-flow-forecasting-for-agencies
 

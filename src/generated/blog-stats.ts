@@ -151,6 +151,10 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 893
     }
   },
+  "merchant-cash-advance": {
+    "wordCount": 3978,
+    "images": []
+  },
   "net-working-capital": {
     "wordCount": 3902,
     "images": [
@@ -270,7 +274,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "which-months-have-3-paychecks-2027": {
-    "wordCount": 2479,
+    "wordCount": 2521,
     "images": [
       "https://zensus.finance/blog/which-months-have-3-paychecks-2027/april-and-october-3-paydays-2027-biweekly-fridays.webp"
     ],
