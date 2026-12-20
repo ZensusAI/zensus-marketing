@@ -129,7 +129,7 @@ const Security = () => {
           <div className="relative z-10 flex w-full max-w-[1080px] flex-col items-center gap-10 min-[760px]:gap-14">
             <div className="flex flex-col items-center gap-4">
               <h2 id="security-stored" className={cn(H2_LARGE, "max-w-[900px] text-forest-foreground")}>
-                Your database is encrypted, backed up daily, and stored in the United States.
+                Your database is encrypted, backed up twice a day, and stored in the United States.
               </h2>
               <p className={cn(SUB, "text-forest-muted-strong")}>Your data never trains an AI model.</p>
             </div>

@@ -2,17 +2,17 @@ import type { FaqItem } from "@/lib/structured-data";
 
 /**
  * Every line of /security (handoff 17-security). Each fact was checked against
- * the app code, AWS and live headers on 11 November 2026, so a change here is a
+ * the app code, production settings and live headers on 20 December 2026, so a change here is a
  * change to a public security claim: confirm it in production first.
  */
 
-export const LAST_REVIEWED = "11 November 2026";
+export const LAST_REVIEWED = "20 December 2026";
 
 export const FACTS: { label: string; value: string; note: string }[] = [
   { label: "Token encryption", value: "AES-256-GCM", note: "AES-256-GCM before storage" },
-  { label: "Encryption at rest", value: "On AWS", note: "Your database, its backups and our S3 storage" },
-  { label: "Daily backups", value: "7 days", note: "Kept 7 days, with point-in-time recovery" },
-  { label: "US data residency", value: "US only", note: "AWS us-east-1, sign-in identities on us-east-2" },
+  { label: "Encryption at rest", value: "On", note: "Your database, its backups and attached documents" },
+  { label: "Backups", value: "Twice daily", note: "Point-in-time recovery, plus an encrypted nightly copy kept 90 days" },
+  { label: "Database location", value: "Virginia", note: "Database and servers in Virginia, sign-in in Ohio, files in eastern North America" },
 ];
 
 export const STORE_GROUPS: { title: string; summary: string; items: string[] }[] = [
@@ -65,11 +65,11 @@ export type ComplianceStatus = "Active" | "Completed" | "Not yet";
 export const COMPLIANCE: { area: string; detail: string; status: ComplianceStatus }[] = [
   {
     area: "Encryption",
-    detail: "AES-256-GCM for tokens, AWS encryption at rest for the database, backups and S3 storage, TLS in transit",
+    detail: "AES-256-GCM for tokens, encryption at rest for the database, backups and attached documents, TLS in transit",
     status: "Active",
   },
-  { area: "Hosting", detail: "AWS us-east-1, sign-in identities on us-east-2, all in the United States", status: "Active" },
-  { area: "Backups", detail: "Daily database backups, encrypted, 7-day point-in-time recovery", status: "Active" },
+  { area: "Hosting", detail: "Google Cloud and PlanetScale (on AWS) in Virginia, Supabase sign-in in Ohio, Cloudflare for the app and stored files", status: "Active" },
+  { area: "Backups", detail: "Encrypted backups twice daily with point-in-time recovery, plus a nightly encrypted copy kept 90 days", status: "Active" },
   { area: "Data isolation", detail: "Per-user, enforced by the application", status: "Active" },
   { area: "AI training", detail: "None on your data", status: "Active" },
   { area: "HTTP headers", detail: "HSTS, enforced CSP, X-Frame-Options and frame-ancestors on our website, app and API", status: "Active" },
@@ -79,7 +79,7 @@ export const COMPLIANCE: { area: string; detail: string; status: ComplianceStatu
     status: "Active",
   },
   { area: "Internal access", detail: "MFA required by written policy, access reviewed every quarter", status: "Active" },
-  { area: "Audit logging", detail: "AWS CloudTrail in every region, logs kept one year", status: "Active" },
+  { area: "Audit logging", detail: "Google Cloud audit logs kept 400 days, AWS CloudTrail in every region kept one year", status: "Active" },
   {
     area: "Plaid security attestations",
     detail: "All completed, 11 November 2026",
@@ -92,7 +92,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Is my financial data safe with Zensus?",
     answer:
-      "Your database, its backups and our S3 storage are encrypted at rest on AWS in the United States. Integration tokens are also encrypted with AES-256-GCM, and data moves over TLS. Every request is tied to your signed-in user, and your data is filtered by that user.",
+      "Your database, its backups and the documents you attach are encrypted at rest. Integration tokens are also encrypted with AES-256-GCM, and data moves over TLS. Every request is tied to your signed-in user, and your data is filtered by that user.",
   },
   {
     question: "Does Zensus support two-factor authentication?",
@@ -111,12 +111,12 @@ export const FAQS: FaqItem[] = [
   {
     question: "Does Zensus use my data to train AI?",
     answer:
-      "No. Your data never trains any model. Scenarios run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock.",
+      "No. Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude account, what Claude receives is covered by your agreement with Anthropic and your Claude settings.",
   },
   {
     question: "Where is my financial data stored?",
     answer:
-      "In the United States. Your application data, database and backups are on AWS in the us-east-1 region. Sign-in identities are held by Supabase on AWS in us-east-2.",
+      "Your database runs on PlanetScale in AWS us-east-1 (Virginia), and the servers that process your data run on Google Cloud in Virginia. Sign-in identities are held by Supabase on AWS in Ohio. Documents you attach and our encrypted nightly backups are stored with Cloudflare in eastern North America.",
   },
   {
     question: "What happens when I disconnect a bank?",
@@ -147,7 +147,7 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
     mono: true,
     rows: [
       ["Token encryption", "AES-256-GCM before storage"],
-      ["Encryption at rest", "Database, backups and S3 storage, on AWS"],
+      ["Encryption at rest", "Database, backups and attached documents"],
       ["Encryption in transit", "TLS, required by the database"],
       ["Connections", "OAuth, Plaid Link, and a Bill.com sync token you create. Providers hold your logins"],
       ["Sign-in", "Google or an emailed link, then your second factor if it is on"],
@@ -157,10 +157,10 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
       ["Account isolation", "Every request tied to your signed-in user"],
       ["Staff access", "One named admin, second factor and written reason, under an hour, logged"],
       ["Internal MFA", "Required by our access policy, enforced on Google Workspace, GitHub and Cloudflare"],
-      ["Audit logging", "AWS CloudTrail in every region, kept one year"],
-      ["No AI training", "Your data never trains a model"],
-      ["US data residency", "AWS us-east-1, sign-in identities on us-east-2"],
-      ["Daily backups", "Kept 7 days, with point-in-time recovery"],
+      ["Audit logging", "Google Cloud audit logs kept 400 days, AWS CloudTrail kept one year"],
+      ["No AI training", "Your data never trains a model of ours or our providers'"],
+      ["Data location", "Database and servers in Virginia, sign-in in Ohio, files in eastern North America"],
+      ["Backups", "Twice daily with point-in-time recovery, plus a nightly encrypted copy kept 90 days"],
       ["Security headers", "HSTS, enforced CSP and clickjacking protection on our website, app and API"],
     ],
   },
@@ -175,7 +175,7 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
       ],
       ["2. Scoped tokens", "Each provider holds the credentials. Zensus encrypts every token with AES-256-GCM."],
       ["3. Zensus reads what it needs", "Enough to project your runway. Zensus never writes to your bank, books, CRM or Bill.com."],
-      ["4. Encrypted at rest on AWS", "Your database, its backups and our S3 storage, in us-east-1, United States."],
+      ["4. Encrypted at rest", "Your database and its backups in Virginia, and attached documents with Cloudflare."],
       [
         "Slack",
         "If you connect Slack, Zensus posts your cash alerts to the channel you choose. Slack is used only for alerts and their buttons.",
@@ -199,20 +199,20 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
       ],
       [
         "Encryption at rest",
-        "Your database, its backups and our S3 storage are encrypted at rest on AWS. Integration tokens are also encrypted with AES-256-GCM before storage.",
+        "Your database and its backups are encrypted at rest, and so are the documents you attach. Integration tokens are also encrypted with AES-256-GCM before storage.",
       ],
       [
         "Backups and recovery",
-        "Your data is backed up daily and kept for 7 days, with point-in-time recovery. Database backups are encrypted, and the database runs across multiple availability zones in AWS us-east-1.",
+        "The database is backed up twice a day, with point-in-time recovery back to the oldest backup, and runs with two standby copies in AWS us-east-1. We also keep our own encrypted nightly copy for 90 days, locked against deletion for the first 30.",
       ],
-      ["Database access", "The database is not publicly accessible and accepts encrypted connections only."],
+      ["Database access", "The database accepts encrypted connections only, and its deletion needs two admins."],
       [
         "Data residency",
-        "All Zensus data is stored in the United States. Application data, the database and backups are in AWS us-east-1. Sign-in identities are held by Supabase on AWS us-east-2.",
+        "The database runs on PlanetScale in AWS us-east-1 (Virginia), and the servers that process your data run on Google Cloud in Virginia. Sign-in identities are held by Supabase on AWS in Ohio. Documents you attach and our encrypted nightly backups are stored with Cloudflare in eastern North America.",
       ],
       [
         "AI and your data",
-        "Your data never trains a model. Scenarios run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. We keep your chat history in your account so Claude can follow the conversation. The assistant can remember up to 30 short facts about your business, stored for your account only. No data crosses between accounts.",
+        "Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude account, what Claude receives is covered by your agreement with Anthropic and your Claude settings. We keep your chat history in your account so Claude can follow the conversation. The assistant can remember up to 30 short facts about your business, stored for your account only. No data crosses between accounts.",
       ],
       [
         "Staff access",
@@ -224,7 +224,7 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
       ],
       [
         "Monitoring",
-        "AWS CloudTrail records account activity in every region, with tamper-evident log files kept for one year. GuardDuty threat detection runs in our production region. IAM Access Analyzer runs in every enabled region and flags anything shared outside our account. Only web ports are open to the internet. Server access is opened for a single IP address only while a task needs it.",
+        "Google Cloud keeps audit logs of administrative activity for 400 days. On AWS, CloudTrail records account activity in every region with tamper-evident log files kept for one year, GuardDuty threat detection is on, and IAM Access Analyzer flags anything shared outside our account. The production server has no ports open to the internet: web traffic reaches it through Cloudflare, and administrative access goes through Google Cloud's identity-aware proxy.",
       ],
       [
         "Connections and webhooks",
@@ -257,6 +257,7 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
         "Staff access reviewed under a written access control policy, with multi-factor authentication required on internal systems.",
       ],
       ["9 November 2026", "Account activity logging added across every AWS region."],
+      ["20 December 2026", "Hosting details updated after our move from AWS to Google Cloud, PlanetScale and Cloudflare."],
       ["November 2026", "Two-factor authentication added, with an authenticator app and recovery codes."],
       ["November 2026", "Session replay blocked in the product app."],
       ["November 2026", "Every claim on this page rechecked against the product and its production settings."],

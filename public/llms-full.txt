@@ -50,8 +50,8 @@ Most businesses make million-dollar decisions (hiring, fundraising timing, contr
 ## Security
 
 - OAuth tokens are encrypted with AES-256-GCM before storage
-- The database, its backups and S3 storage are encrypted at rest on AWS
-- All data is stored in the United States: application data, the database and backups in AWS us-east-1, and sign-in identities with Supabase on AWS us-east-2
+- The database, its backups and attached documents are encrypted at rest
+- The database runs on PlanetScale in AWS us-east-1 (Virginia) and the servers on Google Cloud in Virginia. Sign-in identities are with Supabase on AWS in Ohio. Attached documents and encrypted nightly backups are stored with Cloudflare in eastern North America
 - Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus
 - Bill.com connects with a sync token you create in BILL, encrypted with AES-256-GCM. The connection is read-only, and Zensus never writes to Bill.com
 - Financial data is never sold or used to train AI models
@@ -85,7 +85,7 @@ A few minutes. Connect your bank or QuickBooks with one click, and your cash flo
 Anything about your finances: "When will I run out of cash?", "Can I afford to hire two engineers?", "What if we lose our largest annual contract?", "What happens with 5% monthly churn?"
 
 **Is my financial data secure?**
-Yes. OAuth tokens are encrypted with AES-256-GCM before storage, and the database, its backups and S3 storage are encrypted at rest on AWS. Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus.
+Yes. OAuth tokens are encrypted with AES-256-GCM before storage, and the database, its backups and attached documents are encrypted at rest. Bank and QuickBooks credentials stay with Plaid and Intuit and are never stored by Zensus.
 
 **Who can see my data?**
 You do. One named Zensus admin can also open a one-hour support session on an account, which needs a second factor and a written reason, and is logged. Your financial data is never sold or used to train AI models.
