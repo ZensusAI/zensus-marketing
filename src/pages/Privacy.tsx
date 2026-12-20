@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: December 17, 2026
+            Last Updated: December 20, 2026
           </p>
         </header>
 
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-5 my-4">
               <p className="font-semibold text-foreground mb-2">Data Processing Note:</p>
               <p className="text-foreground/80 text-sm">
-                Financial data you upload is processed to generate forecasts and runway calculations. We do not share your raw financial data with third parties except as described in Section 3 (Service Providers). Your uploaded files are processed and the extracted data is used only to provide the Services you request. Your data is never used to train an AI model.
+                Financial data you upload is processed to generate forecasts and runway calculations. We do not share your raw financial data with third parties except as described in Section 3. Your uploaded files are processed and the extracted data is used only to provide the Services you request. We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude account, Anthropic's terms and your Claude settings apply to what is sent there (section 3.1a).
               </p>
             </div>
 
@@ -302,7 +302,7 @@ export default function PrivacyPolicy() {
               <li>Generate aggregated, de-identified statistics</li>
             </ul>
             <p className="text-foreground/80 mt-3">
-              Your data is never used to train an AI model. Our AI scenario analysis runs inference on Claude models hosted on AWS Bedrock under our AWS account; in that configuration Anthropic does not access the data we send to Bedrock for inference.
+              We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude account, Anthropic's terms and your Claude settings apply to what is sent there (section 3.1a). Our AI scenario analysis runs inference on Claude models hosted on AWS Bedrock under our AWS account; in that configuration Anthropic does not access the data we send to Bedrock for inference. This applies to the assistant inside Zensus, not to the optional Claude connector (section 3.1a).
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">2.3 To Communicate With You</h3>
@@ -376,7 +376,7 @@ export default function PrivacyPolicy() {
 
               <div>
                 <p className="font-semibold text-foreground">AWS Bedrock (Claude models)</p>
-                <p className="text-foreground/80 text-sm">AI-powered scenario analysis. Your financial context (cash, MRR, expenses, transaction descriptors and amounts) is sent to Claude models running on Bedrock inside our AWS account. In this configuration, Anthropic (the maker of the Claude models) does not access the data we send to Bedrock.</p>
+                <p className="text-foreground/80 text-sm">AI-powered scenario analysis. Your financial context (cash, MRR, expenses, transaction descriptors and amounts) is sent to Claude models running on Bedrock inside our AWS account. In this configuration, Anthropic (the maker of the Claude models) does not access the data we send to Bedrock. This applies to the assistant inside Zensus, not to the optional Claude connector (section 3.1a).</p>
               </div>
 
               <div>
@@ -435,6 +435,33 @@ export default function PrivacyPolicy() {
               All service providers are contractually obligated to protect your data and use it only for the purposes we specify.
             </p>
 
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.1a Connecting Zensus to Claude (optional)</h3>
+            <p className="text-foreground/80">
+              The assistant inside the Zensus app does not use this connection. If you choose to connect Zensus to your own Claude account, this section applies.
+            </p>
+            <p className="text-foreground/80 mt-3">
+              <strong className="text-foreground">What Anthropic receives.</strong> When you ask Claude about Zensus, we send the answer to Claude, which is run by Anthropic. Anthropic can therefore receive and process financial information about your business. Depending on what you ask, this can include:
+            </p>
+            <ul className="list-disc pl-6 space-y-1 text-foreground/80 mt-2">
+              <li>cash balances, runway, burn and cash forecasts;</li>
+              <li>recurring expenses and payroll coverage;</li>
+              <li>bills, invoices and their ageing;</li>
+              <li>the names of customers, vendors and lenders, with related amounts, subscriptions and loan details;</li>
+              <li>financial metrics, and the results of what-if calculations.</li>
+            </ul>
+            <p className="text-foreground/80 mt-3">
+              We do not send your bank login details. Nothing is sent until you connect and approve, and only in response to requests from Claude.
+            </p>
+            <p className="text-foreground/80 mt-3">
+              <strong className="text-foreground">Who is responsible.</strong> You direct us to send this information to your Claude account. Anthropic handles it under your agreement with Anthropic and its privacy policy, not under ours. Whether your Claude chats may be used to train Anthropic's models depends on your Claude plan and settings. Please check them before you connect.
+            </p>
+            <p className="text-foreground/80 mt-3">
+              <strong className="text-foreground">What we keep.</strong> For each request we record the account, the connection, the tool used, whether it succeeded, how long it took and when. This record does not include your figures or our answer. We delete it after 90 days.
+            </p>
+            <p className="text-foreground/80 mt-3">
+              <strong className="text-foreground">Stopping.</strong> You can disconnect Claude at any time in Settings, under Integrations. A connection unused for 30 days expires. Disconnecting stops future access. It does not delete information already in your Claude account.
+            </p>
+
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.2 Business Transfers</h3>
             <p className="text-foreground/80">
               If we are involved in a merger, acquisition, or sale of assets, your Personal Data may be transferred. We will notify you of any such change.
@@ -451,7 +478,7 @@ export default function PrivacyPolicy() {
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.4 With Your Consent</h3>
             <p className="text-foreground/80">
-              We may share your Personal Data with third parties when you explicitly consent, such as when you connect QuickBooks, HubSpot, Plaid, or Slack.
+              We may share your Personal Data with third parties when you explicitly consent, such as when you connect QuickBooks, HubSpot, Plaid, Slack, or your Claude account.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.5 Aggregated Data</h3>
