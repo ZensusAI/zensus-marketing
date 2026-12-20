@@ -49,7 +49,7 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: November 6, 2026
+            Last Updated: December 20, 2026
           </p>
         </header>
 
@@ -177,7 +177,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li>Process your data to provide the Services (forecasts, runway calculations)</li>
               <li>Store your data securely for retrieval and historical tracking</li>
-              <li>Send your data to AI services (AWS Bedrock/Claude) for scenario analysis</li>
+              <li>Send your data to AI services (AWS Bedrock/Claude) for scenario analysis by the assistant inside Zensus. For the optional Claude connector, see section 4.7</li>
             </ul>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.2 Data Accuracy</h3>
@@ -227,7 +227,19 @@ export default function TermsPage() {
               <li>You can disconnect Slack at any time through your account settings or by removing the Zensus app from your workspace</li>
             </ul>
 
-            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.7 Data Privacy</h3>
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.7 Claude Connector</h3>
+            <p className="text-foreground/80 mb-3">If you connect Zensus to your own Claude account:</p>
+            <ul className="list-disc pl-6 space-y-1 text-foreground/80">
+              <li>You direct and authorize us to send financial information from your Zensus account to Claude, which is run by Anthropic, when Claude requests it</li>
+              <li>Anthropic can receive and process that information, which can include balances, forecasts, and customer, vendor and lender names</li>
+              <li>Your use of Claude is governed by your agreement with Anthropic, not by these Terms</li>
+              <li>You confirm that you are allowed to share this information with Anthropic on behalf of your business</li>
+              <li>The connection is read-only: it cannot move money or change your records</li>
+              <li>Claude may misstate or misinterpret figures. Check them in Zensus before you rely on them</li>
+              <li>You can disconnect Claude at any time in Settings. Disconnecting does not delete information already in your Claude account</li>
+            </ul>
+
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.8 Data Privacy</h3>
             <p className="text-foreground/80">
               We take the security of your financial data seriously. Our collection, use, and protection of your data is governed by our Privacy Policy at{' '}
               <a href={`${SITE_URL}/privacy`} className="text-primary hover:underline">{`${SITE_URL}/privacy`}</a>.
@@ -485,7 +497,7 @@ export default function TermsPage() {
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">9.4 Third-Party Services</h3>
             <p className="text-foreground/80">
-              We integrate with third-party services (Plaid, QuickBooks, HubSpot, Slack, Stripe, AWS). We do not warrant or assume responsibility for any third-party services. Your use of third-party services is governed by their terms.
+              We integrate with third-party services (Plaid, QuickBooks, HubSpot, Slack, Stripe, AWS, Anthropic (Claude)). We do not warrant or assume responsibility for any third-party services. Your use of third-party services is governed by their terms.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">9.5 Startup Disclosure</h3>
@@ -538,6 +550,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li>Stripe payment processing</li>
               <li>Data sync from Plaid, QuickBooks, HubSpot or Slack</li>
+              <li>Anthropic (Claude), if you connect your Claude account</li>
               <li>AWS/cloud infrastructure</li>
               <li>Internet connectivity</li>
             </ul>
