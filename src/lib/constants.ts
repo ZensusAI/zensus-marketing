@@ -27,17 +27,21 @@ export const APP_HOST = APP_URL.replace(/^https?:\/\//, "");
 export const TALK_TO_US_URL = "https://calendly.com/hello-zensus/introcall";
 export const SIGN_IN_URL = `${APP_URL}/login`;
 
-// "Get started" destination (the name is kept for analytics). Since free
-// access (2026-12-19) there is no paywall at signup, so new visitors go
-// straight into the app after sign-in, never to /subscribe.
+// The sign-up buttons' destination, labelled "Continue with Google" (the name
+// is kept for analytics). Since free access (2026-12-19) there is no paywall at
+// signup, so new visitors go straight into the app after sign-in, never to
+// /subscribe.
 //
-// It starts Google sign-in directly (user, 20 Dec 2026): the app's
-// /api/auth/login/google route redirects straight to Google's account screen,
-// skipping the app's login page, which took about 6 s to show its buttons on
-// a phone. Visitors without Google use "Sign in" (SIGN_IN_URL), which offers
-// the email link. Links to it carry rel="nofollow" (START_TRIAL_REL) so
-// crawlers do not start sign-ins.
-export const START_TRIAL_URL = `${APP_URL}/api/auth/login/google?redirect=${encodeURIComponent("/runway")}`;
+// It points at the app's /start entry, not at its Google route directly
+// (user, 20 Dec 2026): /start sends a visitor who already has a session to
+// /runway and starts Google sign-in for everyone else, skipping the app's
+// login page, which took about 6 s to show its buttons on a phone. Visitors
+// without Google use "Continue with email", which links to SIGN_IN_URL.
+//
+// rel="nofollow" (START_TRIAL_REL) only says the link is not an endorsement;
+// it does not stop a crawler fetching the URL. What keeps search crawlers off
+// /start and the Google route is the app's robots.txt, which disallows both.
+export const START_TRIAL_URL = `${APP_URL}/start`;
 export const START_TRIAL_REL = "nofollow";
 
 // The legal entity, its registered addresses and its support mailbox, as

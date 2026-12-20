@@ -4,10 +4,11 @@ import { useStaticPins } from "@/hooks/use-prefers-reduced-motion";
 import type { ScrollProgress } from "@/hooks/use-scroll-progress";
 import { PinnedSection } from "@/components/landing/PinnedSection";
 import { START_TRIAL_REL, START_TRIAL_URL } from "@/lib/constants";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { START_ACTIONS, trackCtaClick } from "@/lib/analytics/events";
+import { ContinueWithEmailLink } from "@/components/landing/TryItNowButton";
 import { clamp01, easeInOutCubic as ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { PRIMARY_BUTTON, SQUIRCLE } from "./styles";
+import { PRIMARY_BUTTON, SQUIRCLE, TEXT_LINK } from "./styles";
 
 /*
  * Pricing scroll section, handoff 14-pricing variant 27a: the price as a
@@ -332,14 +333,21 @@ const PriceScenario = () => {
               >
                 <a
                   href={START_TRIAL_URL} rel={START_TRIAL_REL}
-                  onClick={() => trackCtaClick("pricing_page", { destination: "trial", section: "scenario" })}
+                  onClick={() =>
+                    trackCtaClick("pricing_page", { destination: "trial", action: START_ACTIONS.GOOGLE, section: "scenario" })
+                  }
                   className={cn(PRIMARY_BUTTON, "px-[30px]")}
                 >
-                  Get started
+                  Continue with Google
                   <ArrowRight size={18} aria-hidden />
                 </a>
-                <span className="text-[13.5px] text-muted-foreground">
-                  No card to start. Cancel anytime.
+                <span className="flex flex-col gap-0.5 text-[13.5px] text-muted-foreground">
+                  <ContinueWithEmailLink
+                    source="pricing_page"
+                    trackProps={() => ({ section: "scenario" })}
+                    className={cn(TEXT_LINK, "self-start")}
+                  />
+                  <span>No card to start. Cancel anytime.</span>
                 </span>
               </div>
             </div>
