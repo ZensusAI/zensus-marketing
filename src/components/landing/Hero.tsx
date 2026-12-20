@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { H1_LINES, SUBHEAD } from "./hero-copy";
 import { HERO_MESH } from "./hero-mesh";
 import { HeroDemoCard, type DemoSelection } from "./HeroDemoCard";
-import { START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
+import { START_TRIAL_REL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
 import { EVENTS, track, trackCtaClick, trackWhenAllowed } from "@/lib/analytics/events";
 import { currentHeroArm } from "@/lib/hero-arm";
 import { weekLabel, type Question } from "@/lib/hero-demo";
@@ -32,7 +32,7 @@ const Arrow = () => <ArrowRight size={16} aria-hidden />;
 function StartTrial({ className }: { className: string }) {
   return (
     <a
-      href={START_TRIAL_URL}
+      href={START_TRIAL_URL} rel={START_TRIAL_REL}
       className={className}
       onClick={() => {
         const arm = currentHeroArm();

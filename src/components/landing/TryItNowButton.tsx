@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShineBorder } from "@/components/ui/shine-border";
-import { START_TRIAL_URL } from "@/lib/constants";
+import { START_TRIAL_REL, START_TRIAL_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { trackCtaClick } from "@/lib/analytics/events";
 
@@ -44,7 +44,7 @@ export const TryItNowButton = ({
 
   if (variant === "solid") {
     return (
-      <a href={START_TRIAL_URL} onClick={onClick} className={cn(SOLID, className)}>
+      <a href={START_TRIAL_URL} rel={START_TRIAL_REL} onClick={onClick} className={cn(SOLID, className)}>
         Start
         <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
       </a>
@@ -69,7 +69,7 @@ export const TryItNowButton = ({
           size === "lg" ? "h-12 px-8" : "h-10 px-6",
         )}
       >
-        <a href={START_TRIAL_URL}>
+        <a href={START_TRIAL_URL} rel={START_TRIAL_REL}>
           Start
           <ArrowRight
             size={16}

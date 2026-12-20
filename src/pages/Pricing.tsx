@@ -6,7 +6,7 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import PriceScenario from "@/components/pricing/PriceScenario";
 import { FOCUS_RING, PRIMARY_BUTTON, SQUIRCLE, TEXT_LINK } from "@/components/pricing/styles";
-import { SITE_URL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
+import { SITE_URL, START_TRIAL_REL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics/events";
 import { breadcrumbSchema, faqPageSchema, HOME_CRUMB } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
@@ -174,7 +174,7 @@ const FirstScreen = () => (
           ))}
         </ul>
         <a
-          href={START_TRIAL_URL}
+          href={START_TRIAL_URL} rel={START_TRIAL_REL}
           onClick={trialClick("first_screen")}
           className={cn(PRIMARY_BUTTON, "mt-[18px] flex w-full")}
         >

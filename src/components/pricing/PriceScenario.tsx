@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useStaticPins } from "@/hooks/use-prefers-reduced-motion";
 import type { ScrollProgress } from "@/hooks/use-scroll-progress";
 import { PinnedSection } from "@/components/landing/PinnedSection";
-import { START_TRIAL_URL } from "@/lib/constants";
+import { START_TRIAL_REL, START_TRIAL_URL } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics/events";
 import { clamp01, easeInOutCubic as ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -331,7 +331,7 @@ const PriceScenario = () => {
                 className="mt-3.5 flex flex-wrap items-center gap-x-[18px] gap-y-3 min-[760px]:mt-[38px]"
               >
                 <a
-                  href={START_TRIAL_URL}
+                  href={START_TRIAL_URL} rel={START_TRIAL_REL}
                   onClick={() => trackCtaClick("pricing_page", { destination: "trial", section: "scenario" })}
                   className={cn(PRIMARY_BUTTON, "px-[30px]")}
                 >

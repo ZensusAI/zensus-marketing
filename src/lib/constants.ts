@@ -30,7 +30,15 @@ export const SIGN_IN_URL = `${APP_URL}/login`;
 // "Get started" destination (the name is kept for analytics). Since free
 // access (2026-12-19) there is no paywall at signup, so new visitors go
 // straight into the app after sign-in, never to /subscribe.
-export const START_TRIAL_URL = `${SIGN_IN_URL}?redirect=${encodeURIComponent("/runway")}`;
+//
+// It starts Google sign-in directly (user, 20 Dec 2026): the app's
+// /api/auth/login/google route redirects straight to Google's account screen,
+// skipping the app's login page, which took about 6 s to show its buttons on
+// a phone. Visitors without Google use "Sign in" (SIGN_IN_URL), which offers
+// the email link. Links to it carry rel="nofollow" (START_TRIAL_REL) so
+// crawlers do not start sign-ins.
+export const START_TRIAL_URL = `${APP_URL}/api/auth/login/google?redirect=${encodeURIComponent("/runway")}`;
+export const START_TRIAL_REL = "nofollow";
 
 // The legal entity, its registered addresses and its support mailbox, as
 // published in the footer, the legal pages' contact blocks and /llm-info.
