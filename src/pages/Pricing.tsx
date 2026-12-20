@@ -175,8 +175,6 @@ const FirstScreen = () => (
         </ul>
         <a
           href={START_TRIAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           onClick={trialClick("first_screen")}
           className={cn(PRIMARY_BUTTON, "mt-[18px] flex w-full")}
         >

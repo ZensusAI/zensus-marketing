@@ -213,8 +213,6 @@ const PanelLabel = ({ children, className }: { children: ReactNode; className?: 
 const SignInLink = ({ source, className }: { source: string; className: string }) => (
   <a
     href={SIGN_IN_URL}
-    target="_blank"
-    rel="noopener noreferrer"
     className={className}
     onClick={() => trackCtaClick(source, { destination: "signin" })}
   >

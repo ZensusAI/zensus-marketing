@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShineBorder } from "@/components/ui/shine-border";
-import { SignupModal } from "./SignupModal";
+import { START_TRIAL_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { trackCtaClick } from "@/lib/analytics/events";
 
@@ -26,6 +26,8 @@ const SOLID =
   "transition-[transform,background-color] duration-300 ease-ui hover:-translate-y-px hover:bg-[hsl(150_70%_41%)] active:translate-y-0 motion-reduce:transform-none " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+// Goes straight to the app's sign-in page, with no dialog in between (user,
+// 20 Dec 2026), so it works before the app script loads.
 export const TryItNowButton = ({
   className,
   size = "md",
@@ -36,18 +38,16 @@ export const TryItNowButton = ({
     ? () =>
         trackCtaClick(source, {
           destination: "trial",
-          action: "open_signup_modal",
+          action: "open_app_login",
         })
     : undefined;
 
   if (variant === "solid") {
     return (
-      <SignupModal>
-        <button type="button" onClick={onClick} className={cn(SOLID, className)}>
-          Start
-          <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
-        </button>
-      </SignupModal>
+      <a href={START_TRIAL_URL} onClick={onClick} className={cn(SOLID, className)}>
+        Start
+        <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
+      </a>
     );
   }
 
@@ -61,22 +61,22 @@ export const TryItNowButton = ({
       transparentInner
       className={cn("inline-flex shrink-0", className)}
     >
-      <SignupModal>
-        <Button
-          type="button"
-          onClick={onClick}
-          className={cn(
-            "group rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-[15px] shadow-md transition-transform active:scale-[0.98]",
-            size === "lg" ? "h-12 px-8" : "h-10 px-6",
-          )}
-        >
+      <Button
+        asChild
+        onClick={onClick}
+        className={cn(
+          "group rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-[15px] shadow-md transition-transform active:scale-[0.98]",
+          size === "lg" ? "h-12 px-8" : "h-10 px-6",
+        )}
+      >
+        <a href={START_TRIAL_URL}>
           Start
           <ArrowRight
             size={16}
             className="ml-2 transition-transform group-hover:translate-x-1"
           />
-        </Button>
-      </SignupModal>
+        </a>
+      </Button>
     </ShineBorder>
   );
 };
