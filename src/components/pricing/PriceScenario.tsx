@@ -332,8 +332,6 @@ const PriceScenario = () => {
               >
                 <a
                   href={START_TRIAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onClick={() => trackCtaClick("pricing_page", { destination: "trial", section: "scenario" })}
                   className={cn(PRIMARY_BUTTON, "px-[30px]")}
                 >
