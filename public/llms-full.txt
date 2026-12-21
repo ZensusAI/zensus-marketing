@@ -428,6 +428,18 @@ What employers should check before their last 2026 payroll, the federal filing d
 - For 2027, update the Social Security wage base to $192,300 (from $184,500), load the new state unemployment rate and check minimum wage changes. California's 2026 FUTA rate is 2.1%, adding up to $105 per employee to Form 940.
 - January is often the tightest month for payroll cash: payroll taxes reset, year-end balances come due Feb 1, and bonuses and renewals land in the same weeks. Zensus shows payroll on its pay dates next to expected invoices in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
 
+### 1099 Threshold 2026: The New $2,000 Rule for 1099-NEC and 1099-MISC, Explained
+https://zensus.finance/blog/1099-threshold-2026
+
+What changed when the 1099 reporting threshold rose from $600 to $2,000, which thresholds stayed the same, the 2027 filing deadlines and a worked example. Key facts from the guide:
+
+- For payments made in 2026, Form 1099-NEC is required for a contractor paid $2,000 or more during the year, up from $600. The One Big Beautiful Bill Act, signed July 4, 2025, raised the section 6041 threshold for payments made after December 31, 2025. For payments made in 2027 the threshold is $2,100, adjusted for inflation each year after that.
+- Form 1099-MISC rents (box 1), prizes and other income (box 3) and medical payments (box 6) also use $2,000. Royalties (box 2) stay at $10 and gross proceeds paid to attorneys (box 10) stay at $600. Form 1099-K applies over $20,000 and over 200 transactions.
+- The threshold is per payee, per calendar year. Payments by card or payment app are reported by the payment company on Form 1099-K, not on Form 1099-NEC. Income under the threshold is still taxable.
+- Worked example: an agency paid six contractors $14,000, $8,500, $2,400, $1,950, $1,200 and $600 by bank transfer. It sent six forms under the $600 rule and sends three for 2026, to contractors paid $24,900 between them.
+- 2027 deadlines: Form 1099-NEC to recipients and the IRS by Mon, Feb 1, 2027 (Jan 31 is a Sunday). Form 1099-MISC to recipients by Mon, Feb 1; to the IRS by Mon, Mar 1 on paper (Feb 28 is a Sunday) or Wed, Mar 31 electronically.
+- Zensus shows contractor payments and client invoices on the dates they move, in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
+
 ### How Much Cash Reserves Should a Business Have? Set a Cash Floor That Fits
 https://zensus.finance/blog/business-cash-reserves
 
