@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: December 20, 2026
+            Last Updated: December 21, 2026
           </p>
         </header>
 
@@ -243,7 +243,7 @@ export default function PrivacyPolicy() {
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li>We use PostHog (PostHog, Inc.) for analytics across our marketing site (<a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>) and the product app (<a href={APP_URL} className="text-primary hover:underline">{APP_HOST}</a>). PostHog records page views, navigation, and funnel events, and sets a first-party analytics cookie scoped to whichever of the two sites you are on. The marketing site and the product app are separate domains, so that cookie is not shared between them and your activity on each is measured separately rather than linked into one profile. This data is stored in PostHog's US cloud.</li>
                   <li>On the marketing site only, PostHog also captures session recordings (replays of on-page interactions) to help us improve the site; form inputs are masked. Session recording does not run in the product app.</li>
-                  <li>This activity is pseudonymous (tied to a random identifier, not your name) until you sign in. See{' '}
+                  <li>This activity is pseudonymous: it is tied to a random identifier, and once you sign in to the product app, to your account's user ID. We do not send PostHog your name or email address, and PostHog does not store your IP address. See{' '}
                     <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PostHog's Privacy Policy</a>.</li>
                   <li>On the marketing site only, and only after you consent to analytics cookies, we also use Microsoft Clarity (Microsoft Corporation) for heatmaps and session recordings that show how visitors use our pages; form inputs are masked. Clarity sets first-party cookies (_clck and _clsk) and does not run in the product app. See the{' '}
                     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Microsoft Privacy Statement</a>.</li>
