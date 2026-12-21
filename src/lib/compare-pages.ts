@@ -108,7 +108,7 @@ export const FLOAT_COMPARE: ComparePageConfig = {
     "HubSpot subscription sync for annual and quarterly contract timing",
     "Built-in plain-English cash flow agent (no external AI connector)",
     "Slack threshold alerts on your 30-day cash projection",
-    "Flat $199/mo self-serve pricing, free for 45 days or 40 messages, no card to start",
+    "Flat $199/mo self-serve pricing; connect a bank or QuickBooks and the first 45 days or 40 messages are free, whichever comes first, with no card to start",
   ],
   pricingSummary: {
     competitor:
@@ -125,7 +125,7 @@ export const FLOAT_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "14 days, no credit card",
-      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
+      zensus: "Free access: 45 days or 40 messages, whichever comes first, after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "Primary data sources",
@@ -272,7 +272,7 @@ export const PULSE_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "30 days; card required at signup",
-      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
+      zensus: "Free access: 45 days or 40 messages, whichever comes first, after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "QuickBooks Online sync",
@@ -426,7 +426,7 @@ export const CASH_FLOW_FROG_COMPARE: ComparePageConfig = {
     {
       label: "Free trial",
       competitor: "14 days; no credit card",
-      zensus: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
+      zensus: "Free access: 45 days or 40 messages, whichever comes first, after you connect a bank or QuickBooks; no card to start",
     },
     {
       label: "Accounting systems",
@@ -710,7 +710,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
       sourceUrl: "/pricing",
       isZensus: true,
       price: "$199/mo, billed monthly (Zensus Pro)",
-      trial: "Free access: 45 days or 40 messages after you connect a bank or QuickBooks; no card to start",
+      trial: "Free access: 45 days or 40 messages, whichever comes first, after you connect a bank or QuickBooks; no card to start",
       accounting: "QuickBooks",
       bankFeed: "Yes, via Plaid",
       crm: "HubSpot subscriptions",
@@ -789,7 +789,7 @@ export const FLOAT_ALTERNATIVES: AlternativesPageConfig = {
     {
       question: "Do Float alternatives have free trials?",
       answer:
-        "Yes, all of them. Float, Cash Flow Frog, and Futrli offer 14 days with no credit card, and Cash Flow Frog adds a 30-day money-back guarantee. Helm offers 14 days; its page does not say whether a card is needed. Pulse offers 30 days and charges the card used at signup when the trial ends. Zensus gives free access, 45 days or 40 messages after you connect a bank or QuickBooks, with no card to start.",
+        "Yes, all of them. Float, Cash Flow Frog, and Futrli offer 14 days with no credit card, and Cash Flow Frog adds a 30-day money-back guarantee. Helm offers 14 days; its page does not say whether a card is needed. Pulse offers 30 days and charges the card used at signup when the trial ends. Zensus gives free access when you connect a bank or QuickBooks: 45 days or 40 messages, whichever comes first, with no card to start.",
     },
   ],
 };
