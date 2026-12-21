@@ -2,7 +2,7 @@
 // Regenerate with: node scripts/generate-blog-stats.mjs
 export const blogStats: Record<string, { wordCount: number; images: string[]; thumbnail?: { width: number; height: number } }> = {
   "1099-threshold-2026": {
-    "wordCount": 1501,
+    "wordCount": 1515,
     "images": [
       "https://zensus.finance/blog/1099-threshold-2026/1099-threshold-2026-hero.webp",
       "https://zensus.finance/blog/1099-threshold-2026/1099-threshold-2026-example.webp"
