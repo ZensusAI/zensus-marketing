@@ -8,7 +8,7 @@ import plaidLogo from "@/assets/integrations/plaid.svg";
 import quickbooksLogo from "@/assets/integrations/quickbooks-logo-black.png";
 import { PinnedSection } from "./PinnedSection";
 import { TalkToUsButton } from "./TalkToUsButton";
-import { TryItNowButton } from "./TryItNowButton";
+import { ContinueWithEmailLink, TryItNowButton } from "./TryItNowButton";
 
 /*
  * How it works from handoff 23 (locked 49a desktop, 49b mobile, 4 Nov 2026),
@@ -318,15 +318,18 @@ function StepCard({ step, p, tapped, onTap, thr, onThr, only }: CardProps) {
 function Cta({ visible, className }: { visible: boolean; className?: string }) {
   return (
     <div className={className} style={{ ...rise(visible), pointerEvents: visible ? "auto" : "none" }} {...(visible ? {} : { inert: "" })}>
-      <div className="flex gap-3">
-        <span className="flex flex-1 min-[1024px]:flex-none" onClickCapture={() => track(EVENTS.HIW_START_CLICK)}>
+      <div className="flex flex-col gap-3 min-[560px]:flex-row">
+        <span className="flex flex-1 min-[1024px]:flex-none" onClickCapture={() => track(EVENTS.HIW_START_CLICK, { method: "google" })}>
           <TryItNowButton variant="solid" source="how_it_works" className="h-12 w-full justify-center px-6 min-[1024px]:w-auto" />
         </span>
         <span className="flex flex-1 min-[1024px]:flex-none" onClickCapture={() => track(EVENTS.HIW_TALK_CLICK)}>
           <TalkToUsButton variant="outline" showArrow={false} className="h-12 w-full justify-center px-6 text-base min-[1024px]:w-auto" />
         </span>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">No card to start. Cancel anytime.</p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        <ContinueWithEmailLink source="how_it_works" onClick={() => track(EVENTS.HIW_START_CLICK, { method: "email" })} />
+      </p>
+      <p className="mt-1.5 text-sm text-muted-foreground">No card to start. Cancel anytime.</p>
     </div>
   );
 }

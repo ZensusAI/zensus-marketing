@@ -7,7 +7,7 @@ import meshInverted960 from "@/assets/hero-mesh-inverted-960.webp";
 import meshInverted1440 from "@/assets/hero-mesh-inverted-1440.webp";
 import { HERO_MESH } from "./hero-mesh";
 import { TalkToUsButton } from "./TalkToUsButton";
-import { TryItNowButton } from "./TryItNowButton";
+import { ContinueWithEmailLink, TryItNowButton } from "./TryItNowButton";
 
 /*
  * Final CTA, from handoff 12-final-cta (locked 21c): the forest finale band.
@@ -29,6 +29,10 @@ import { TryItNowButton } from "./TryItNowButton";
 const WORDS = "Stop rebuilding that spreadsheet every Monday.".split(" ");
 const MAGNET_PX = 140;
 const MAGNET_PULL = 0.18;
+
+/** Inline links on forest: light sage, underline on hover. */
+const FOREST_LINK =
+  "whitespace-nowrap rounded-sm font-medium text-sage-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-light focus-visible:ring-offset-2 focus-visible:ring-offset-forest";
 
 // `compact` (the About page, 22 Oct 2026): the same band at the same size,
 // with its copy and buttons about 15% smaller from 760px, matching that
@@ -209,12 +213,12 @@ const FinalCTABand = ({ compact = false }: { compact?: boolean }) => {
               )}
             />
           </div>
-          <p className={cn("mt-5 text-sm text-forest-muted-strong", compact && "min-[760px]:mt-4 min-[760px]:text-[13px]")}>
+          <p className={cn("mt-4 text-sm text-forest-muted-strong", compact && "min-[760px]:mt-3.5 min-[760px]:text-[13px]")}>
+            <ContinueWithEmailLink source="final_cta_band" className={FOREST_LINK} />
+          </p>
+          <p className={cn("mt-2 text-sm text-forest-muted-strong", compact && "min-[760px]:text-[13px]")}>
             Zensus Pro is $199 a month after free access.{" "}
-            <Link
-              to="/pricing"
-              className="whitespace-nowrap font-medium text-sage-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-light focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
-            >
+            <Link to="/pricing" className={FOREST_LINK}>
               See pricing
             </Link>
           </p>

@@ -3,8 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { H1_LINES, SUBHEAD } from "./hero-copy";
 import { HERO_MESH } from "./hero-mesh";
 import { HeroDemoCard, type DemoSelection } from "./HeroDemoCard";
-import { START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
-import { EVENTS, track, trackCtaClick, trackWhenAllowed } from "@/lib/analytics/events";
+import { START_TRIAL_REL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
+import { EVENTS, START_ACTIONS, track, trackCtaClick, trackWhenAllowed } from "@/lib/analytics/events";
+import { ContinueWithEmailLink } from "./TryItNowButton";
 import { currentHeroArm } from "@/lib/hero-arm";
 import { weekLabel, type Question } from "@/lib/hero-demo";
 
@@ -26,23 +27,38 @@ const caption = "m-0 mt-2.5 text-[13px] leading-[1.5] text-muted-foreground";
 
 const Arrow = () => <ArrowRight size={16} aria-hidden />;
 
-// A plain link straight to the app's sign-in page, with no dialog in between
-// (user, 20 Dec 2026): it works from the prerendered HTML before the app
-// script loads, and a visitor is one click from signing in.
+// "Continue with Google": a plain link to the app's /start entry, with no
+// dialog in between (user, 20 Dec 2026). It works from the prerendered HTML
+// before the app script loads; /start sends a signed-in visitor to the app and
+// starts Google sign-in for anyone else.
 function StartTrial({ className }: { className: string }) {
   return (
     <a
-      href={START_TRIAL_URL}
+      href={START_TRIAL_URL} rel={START_TRIAL_REL}
       className={className}
       onClick={() => {
         const arm = currentHeroArm();
-        track(EVENTS.HERO_START_CLICK, { arm });
-        trackCtaClick("hero", { destination: "trial", action: "open_app_login", arm });
+        track(EVENTS.HERO_START_CLICK, { arm, method: "google" });
+        trackCtaClick("hero", { destination: "trial", action: START_ACTIONS.GOOGLE, arm });
       }}
     >
-      Get started
+      Continue with Google
       <Arrow />
     </a>
+  );
+}
+
+// The sign-up path for visitors without Google, one line under the buttons.
+// The arm is read on click, as in StartTrial.
+function StartWithEmail() {
+  return (
+    <p className={caption}>
+      <ContinueWithEmailLink
+        source="hero"
+        trackProps={() => ({ arm: currentHeroArm() })}
+        onClick={() => track(EVENTS.HERO_START_CLICK, { arm: currentHeroArm(), method: "email" })}
+      />
+    </p>
   );
 }
 
@@ -62,8 +78,9 @@ function StartTrial({ className }: { className: string }) {
  * Changes from the handoff, agreed with the user: the subhead names agencies
  * and service firms (the homepage title's audience, 6 Dec 2026) rather than
  * "small businesses and finance teams"; the page title stays as it is; Get
- * started goes straight to the app's sign-in page (it opened a signup
- * dialog until 20 Dec 2026); the control
+ * started (now "Continue with Google", with a "Continue with email" link
+ * under the buttons) goes straight to sign-in (it opened a signup dialog
+ * until 20 Dec 2026); the control
  * arm's second button reads "Chat with Founder" and books the intro call;
  * the "Works with" logos stay in the proof strip below (TrustBar) rather
  * than the hero; and the hero is set one step smaller than the handoff
@@ -126,6 +143,7 @@ const Hero = () => {
             </a>
             <StartTrial className={secondary} />
           </div>
+          <StartWithEmail />
           <p className={caption}>No signup required for the demo.</p>
         </div>
 
@@ -148,6 +166,7 @@ const Hero = () => {
               <Arrow />
             </a>
           </div>
+          <StartWithEmail />
           <p className={caption}>No card to start. Cancel anytime.</p>
         </div>
 

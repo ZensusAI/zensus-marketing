@@ -6,8 +6,9 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import PriceScenario from "@/components/pricing/PriceScenario";
 import { FOCUS_RING, PRIMARY_BUTTON, SQUIRCLE, TEXT_LINK } from "@/components/pricing/styles";
-import { SITE_URL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { SITE_URL, START_TRIAL_REL, START_TRIAL_URL, TALK_TO_US_URL } from "@/lib/constants";
+import { START_ACTIONS, trackCtaClick } from "@/lib/analytics/events";
+import { ContinueWithEmailLink } from "@/components/landing/TryItNowButton";
 import { breadcrumbSchema, faqPageSchema, HOME_CRUMB } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 import poweredByAwsLogo from "@/assets/brand/powered-by-aws-horiz-gray850.svg";
@@ -99,7 +100,8 @@ const Tick = () => (
   </span>
 );
 
-const trialClick = (section: string) => () => trackCtaClick("pricing_page", { destination: "trial", section });
+const trialClick = (section: string) => () =>
+  trackCtaClick("pricing_page", { destination: "trial", action: START_ACTIONS.GOOGLE, section });
 
 const FirstScreen = () => (
   <section className="px-[18px] pb-14 pt-[calc(4rem+40px)] min-[760px]:px-10 min-[760px]:pb-[88px] min-[760px]:pt-[calc(4rem+72px)]">
@@ -174,14 +176,15 @@ const FirstScreen = () => (
           ))}
         </ul>
         <a
-          href={START_TRIAL_URL}
+          href={START_TRIAL_URL} rel={START_TRIAL_REL}
           onClick={trialClick("first_screen")}
           className={cn(PRIMARY_BUTTON, "mt-[18px] flex w-full")}
         >
-          Get started
+          Continue with Google
           <ArrowRight size={18} aria-hidden />
         </a>
         <div className="mt-3 flex flex-col items-center gap-1 text-center text-[13px] text-muted-foreground">
+          <ContinueWithEmailLink source="pricing_page" trackProps={() => ({ section: "first_screen" })} className={TEXT_LINK} />
           <span>Connect your bank or QuickBooks: 45 days or 40 messages free, whichever comes first. Then $199/month.</span>
           <span>
             Prefer a walkthrough first?{" "}

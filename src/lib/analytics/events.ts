@@ -310,6 +310,19 @@ export function trackWhenAllowed(event: EventName, props?: Record<string, unknow
   awaitingConsent.push({ name: event, props });
 }
 
+/**
+ * The `action` a sign-up click carries on marketing_cta_clicked (with
+ * destination "trial"): "Continue with Google" starts Google sign-in through
+ * the app's /start entry, "Continue with email" opens the app's login page for
+ * the email link. Until 20 Dec 2026 the Google button sent "open_app_login".
+ */
+export const START_ACTIONS = {
+  GOOGLE: "start_google",
+  EMAIL: "start_email",
+} as const;
+
+export type StartAction = (typeof START_ACTIONS)[keyof typeof START_ACTIONS];
+
 /** Convenience: record a CTA click with its on-page location. */
 export function trackCtaClick(
   location: string,

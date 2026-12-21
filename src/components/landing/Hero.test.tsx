@@ -42,9 +42,11 @@ describe("homepage hero (handoff 25-hero-v4)", () => {
     const demo = markup.match(/<div class="hero-arm-demo[\s\S]*?No signup required for the demo\.<\/p>/)?.[0] ?? "";
     const control = markup.match(/<div class="hero-arm-control[\s\S]*?No card to start\. Cancel anytime\.<\/p>/)?.[0] ?? "";
     expect(text(demo)).toContain("Explore live demo");
-    expect(text(demo)).toContain("Get started");
+    expect(text(demo)).toContain("Continue with Google");
+    expect(text(demo)).toContain("Continue with email");
     expect(demo).toContain('href="#hero-demo"');
-    expect(text(control)).toContain("Get started");
+    expect(text(control)).toContain("Continue with Google");
+    expect(text(control)).toContain("Continue with email");
     expect(text(control)).toContain("Chat with Founder");
     expect(control).toContain(`href="${TALK_TO_US_URL}"`);
   });
