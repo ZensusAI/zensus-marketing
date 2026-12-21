@@ -304,6 +304,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/1099-threshold-2026" className={linkCls}>
+                1099 threshold 2026: the new $2,000 rule for 1099-NEC and 1099-MISC, explained
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/business-cash-reserves" className={linkCls}>
                 How much cash reserves should a business have?
               </Link>
