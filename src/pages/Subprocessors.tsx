@@ -196,7 +196,7 @@ const CATEGORIES: Category[] = [
         purpose:
           "Product and marketing-site analytics, plus session replay on the marketing site only. Session replay does not run in the product app, and product analytics stay off until you consent.",
         dataCategories:
-          "Page views, product events, and email address. On the marketing site, session replays with form inputs masked.",
+          "Page views and product events, tied to a random identifier or, once you sign in, your account's user ID. No name or email address, and PostHog does not store IP addresses. On the marketing site, session replays with form inputs masked.",
       },
       {
         name: "Microsoft Clarity",
@@ -286,7 +286,7 @@ const Subprocessors = () => (
           Subprocessors
         </h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Last updated: December 17, 2026
+          Last updated: December 21, 2026
         </p>
         <p className="text-lg text-muted-foreground mb-12">
           Zensus uses trusted third-party services to operate our platform.
