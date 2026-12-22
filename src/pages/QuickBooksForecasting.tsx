@@ -33,6 +33,7 @@ const PAGE_DESCRIPTION =
   "QuickBooks Online cash flow forecasting software. Zensus reads QuickBooks Online, adds your bank feed and HubSpot, and projects cash weekly, with scenarios.";
 const OG_IMAGE = `${SITE_URL}/og/quickbooks-cash-flow-forecasting.png`;
 const INTUIT_REVIEWED = "October 2026";
+const DATE_MODIFIED = "2026-12-22";
 
 const INTUIT = {
   planner:
@@ -70,6 +71,7 @@ const webPageLd = {
   name: "QuickBooks Online cash flow forecasting software",
   description: PAGE_DESCRIPTION,
   inLanguage: "en-US",
+  dateModified: DATE_MODIFIED,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#software` },
   primaryImageOfPage: OG_IMAGE,
@@ -85,6 +87,11 @@ const FAQS = [
     question: "Is there a forecasting tool that connects to QuickBooks Online?",
     answer:
       "Yes. Intuit's own options are the Cash Flow Planner, the 13-week cash flow forecast grid, Forecasts in QuickBooks Online Advanced, and Intuit Intelligence forecasting. Third-party tools connect through Intuit's API with OAuth, and Zensus is one of them. It reads invoices, bills, payments, and purchases from QuickBooks Online, syncs once a day, and combines them with your bank feed and HubSpot subscriptions in one weekly cash flow projection.",
+  },
+  {
+    question: "What is the best cash flow forecasting software for QuickBooks?",
+    answer:
+      "It depends on what you need. QuickBooks' own Cash Flow Planner is free and enough for a simple view of up to 14 months ahead. Fathom suits accountants reporting on several companies. For a forecast that updates itself from your connected accounts, the main options are Float, Cash Flow Frog and Zensus; compare price, how often it updates, whether it connects directly to your bank, and whether it alerts you before cash gets tight.",
   },
   {
     question: "Does QuickBooks do sales or demand forecasting?",
@@ -152,6 +159,45 @@ const ROWS: { label: string; planner: React.ReactNode; zensus: string }[] = [
     planner: "Not available if Multicurrency is on",
     zensus:
       "Connects, forecasts in your home currency, and leaves out items in other currencies. No conversion",
+  },
+];
+
+// Monthly list prices, December 2026. Float, Cash Flow Frog and Pulse must match
+// src/lib/compare-pages.ts; change both together. Intuit stopped including
+// Fathom with QuickBooks Online Advanced on August 1, 2022, so do not list it as
+// included, even though some older Intuit pages still say so:
+// https://quickbooks.intuit.com/r/quickbooks-online/upcoming-changes-to-smart-reporting-by-fathom/
+const TOOLS: { tool: string; price: string; bestFor: string }[] = [
+  {
+    tool: "QuickBooks Cash Flow Planner",
+    price: "Included with QuickBooks Online",
+    bestFor: "A quick view inside QuickBooks, up to 14 months ahead in the 24-month view",
+  },
+  {
+    tool: "Float",
+    price: "From $130 a month (Essentials, monthly billing)",
+    bestFor: "Finance teams who want detailed scenarios and budgets",
+  },
+  {
+    tool: "Cash Flow Frog",
+    price: "From $69 a month (up to $1M annual revenue)",
+    bestFor: "Small businesses that want a low-cost automated forecast",
+  },
+  {
+    tool: "Pulse",
+    price: "$59 a month for the plan with QuickBooks sync",
+    bestFor: "Owners who want a simple manual cash flow table",
+  },
+  {
+    tool: "Fathom",
+    price: "Priced by the number of companies you connect (check Fathom's site)",
+    bestFor: "Accountants and advisers reporting on several clients",
+  },
+  {
+    tool: "Zensus",
+    price: "$199 a month",
+    bestFor:
+      "Agencies and service firms that want a weekly forecast from QuickBooks, their bank and HubSpot, with Slack alerts",
   },
 ];
 
@@ -411,6 +457,68 @@ const QuickBooksForecasting = () => (
             out: a weekly view past thirteen weeks, contracts billed from a CRM
             that are not yet in the books, and what-if changes tested without
             two years of history.
+          </p>
+        </Section>
+
+        <Section id="other-tools" title="Other cash flow forecasting tools that connect to QuickBooks">
+          <p>
+            QuickBooks' own planner is free and a good place to start. If you
+            need more, these are the main forecasting tools that connect to
+            QuickBooks Online. Prices are the monthly list prices we found in
+            December 2026; check each vendor's site before you buy.
+          </p>
+          <div className="overflow-x-auto">
+            <table
+              aria-label="Cash flow forecasting tools that connect to QuickBooks"
+              className="w-full min-w-[560px] border-collapse text-sm"
+            >
+              <thead>
+                <tr className="border-b border-border">
+                  <th scope="col" className="w-[24%] py-3 pr-4 text-left font-semibold text-foreground">
+                    Tool
+                  </th>
+                  <th scope="col" className="w-[34%] py-3 pr-4 text-left font-semibold text-foreground">
+                    Price
+                  </th>
+                  <th scope="col" className="py-3 text-left font-semibold text-foreground">
+                    Best for
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {TOOLS.map((row) => (
+                  <tr key={row.tool} className="border-b border-border align-top">
+                    <th scope="row" className="py-3 pr-4 text-left font-medium text-foreground">
+                      {row.tool}
+                    </th>
+                    <td className="py-3 pr-4 text-muted-foreground">{row.price}</td>
+                    <td className="py-3 text-muted-foreground">{row.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong className="text-foreground">How to choose:</strong> if you
+            mostly need to see the next few weeks of cash and you're happy
+            updating it yourself, QuickBooks' planner or Pulse may be enough.
+            If you report on several companies, Fathom is built for that. If
+            you want a forecast that updates itself from your connected
+            accounts, compare Float, Cash Flow Frog and Zensus; check whether
+            each connects directly to your bank and alerts you before cash gets
+            tight. Our comparisons of{" "}
+            <Link to="/compare/zensus-vs-float" className={linkCls}>
+              Zensus vs Float
+            </Link>
+            ,{" "}
+            <Link to="/compare/zensus-vs-cash-flow-frog" className={linkCls}>
+              Zensus vs Cash Flow Frog
+            </Link>{" "}
+            and{" "}
+            <Link to="/compare/zensus-vs-pulse" className={linkCls}>
+              Zensus vs Pulse
+            </Link>{" "}
+            go into more detail.
           </p>
         </Section>
 
