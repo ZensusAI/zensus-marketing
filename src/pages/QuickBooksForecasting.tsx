@@ -91,7 +91,7 @@ const FAQS = [
   {
     question: "What is the best cash flow forecasting software for QuickBooks?",
     answer:
-      "It depends on what you need. QuickBooks' own Cash Flow Planner is free and enough for a simple view of up to 14 months ahead. Fathom suits accountants reporting on several companies. For a forecast that updates itself from your bank and QuickBooks, the main options are Float, Cash Flow Frog and Zensus; compare price, how often it updates, and whether it alerts you before cash runs low.",
+      "It depends on what you need. QuickBooks' own Cash Flow Planner is free and enough for a simple view of up to 14 months ahead. Fathom suits accountants reporting on several companies. For a forecast that updates itself from your connected accounts, the main options are Float, Cash Flow Frog and Zensus; compare price, how often it updates, whether it connects directly to your bank, and whether it alerts you before cash gets tight.",
   },
   {
     question: "Does QuickBooks do sales or demand forecasting?",
@@ -190,7 +190,7 @@ const TOOLS: { tool: string; price: string; bestFor: string }[] = [
   },
   {
     tool: "Fathom",
-    price: "From $65 a month for one company",
+    price: "Priced by the number of companies you connect (check Fathom's site)",
     bestFor: "Accountants and advisers reporting on several clients",
   },
   {
@@ -503,9 +503,10 @@ const QuickBooksForecasting = () => (
             mostly need to see the next few weeks of cash and you're happy
             updating it yourself, QuickBooks' planner or Pulse may be enough.
             If you report on several companies, Fathom is built for that. If
-            you want your forecast to update itself from your bank and
-            QuickBooks, and to warn you before cash gets tight, compare Float,
-            Cash Flow Frog and Zensus. Our comparisons of{" "}
+            you want a forecast that updates itself from your connected
+            accounts, compare Float, Cash Flow Frog and Zensus; check whether
+            each connects directly to your bank and alerts you before cash gets
+            tight. Our comparisons of{" "}
             <Link to="/compare/zensus-vs-float" className={linkCls}>
               Zensus vs Float
             </Link>
