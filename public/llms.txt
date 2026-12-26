@@ -61,6 +61,7 @@ Businesses of any size with variable revenue, complex hiring plans, annual contr
 - [ARR vs Cash Flow](https://zensus.finance/blog/arr-vs-cash-for-founders)
 - [Cash Conversion Cycle](https://zensus.finance/blog/cash-conversion-cycle)
 - [What Is Overhead?](https://zensus.finance/blog/what-is-overhead)
+- [Fixed Costs: Formula, Examples and Break-Even Calculator](https://zensus.finance/blog/fixed-costs)
 - [Net Working Capital](https://zensus.finance/blog/net-working-capital)
 - [Retained Cash Flow](https://zensus.finance/blog/retained-cash-flow)
 - [How to Forecast Accounts Receivable](https://zensus.finance/blog/forecast-accounts-receivable)

@@ -294,6 +294,36 @@
     font-weight: 600;
     color: hsl(var(--sage-dark));
   }
+  /* LaTeX formulas, rendered to MathML at build time (vite.config.ts). The
+     words are set in the page's own type, not the browser's math font. */
+  .blog-article-body .katex {
+    display: block;
+    margin: 28px 0;
+    padding: 20px 6px;
+    overflow-x: auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: 20px;
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    text-align: center;
+  }
+  .blog-article-body .katex math {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+  .blog-article-body .katex mfrac > * {
+    padding: 0.2em 0.35em;
+  }
+  @media (min-width: 760px) {
+    .blog-article-body .katex {
+      padding: 26px 24px;
+    }
+    .blog-article-body .katex math {
+      font-size: 19px;
+    }
+  }
   .blog-article-body :where(strong) {
     font-weight: 600;
     color: hsl(var(--foreground));

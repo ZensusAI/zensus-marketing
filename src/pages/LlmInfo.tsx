@@ -254,6 +254,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/fixed-costs" className={linkCls}>
+                Fixed costs: formula, examples and break-even calculator
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/net-working-capital" className={linkCls}>
                 Net working capital
               </Link>

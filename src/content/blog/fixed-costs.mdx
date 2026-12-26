@@ -1,0 +1,364 @@
+export const meta = {
+  title: "Fixed Costs: Stop the Confusion About the Bills That Don't Shrink With Sales",
+  seoTitle: 'Fixed Costs: Formula, Examples and Break-Even Calculator',
+  description:
+    'Fixed costs stay the same when sales change. See the formula, examples and break-even math, and how a profitable agency can still end up $6,000 short.',
+  date: '2026-12-26',
+  dateModified: '2026-12-26',
+  category: 'Guide',
+  readTime: '13 min read',
+  slug: 'fixed-costs',
+  author: 'ajin',
+  topic: 'working-capital',
+  tags: ['Fixed Costs', 'Break-Even', 'Cash Flow', 'Small Business', 'Guides'],
+  thumbnail: '/blog/fixed-costs/fixed-costs-hero.webp',
+  thumbnailAlt:
+    'Fixed costs example for a marketing agency making $14,000 of operating profit: closing cash by week is $30,000, $53,000, $41,000 and $29,000 when a $35,000 invoice is paid on time, and $30,000, $18,000, $6,000 and −$6,000 when it is late',
+  ogImage: '/og/blog/fixed-costs.png',
+  ogTitle: 'Fixed Costs: Formula, Examples and Break-Even',
+  ogSubtitle: 'How a profitable agency ends up $6,000 short.',
+  breadcrumbTitle: 'Fixed Costs',
+  faqs: [
+    {
+      question: 'Is salary a fixed or variable cost?',
+      answer:
+        "Base salaries generally stay fixed over short periods. Commissions tied to sales are variable. Guaranteed hours plus additional shifts? That's a mixed cost. Classify each part according to the actual pay agreement.",
+    },
+    {
+      question: 'Is rent always fixed?',
+      answer:
+        'A flat lease payment is fixed during the period it applies. A lease that charges base rent plus a share of sales? Both fixed and variable.',
+    },
+    {
+      question: 'Are utilities fixed or variable?',
+      answer:
+        'Many utility bills include a standing charge plus a usage charge. Separate them if consumption changes materially with production. Check historical bills before assuming usage moves in proportion to sales.',
+    },
+    {
+      question: 'Is depreciation a fixed cost?',
+      answer:
+        "Straight-line depreciation generally stays fixed over the asset's useful life while the assumptions hold. Units-of-production depreciation changes with output. Neither creates a new cash withdrawal when the expense is recorded. This is a big one for cash flow!",
+    },
+    {
+      question: 'What is a good fixed cost ratio?',
+      answer:
+        "There's no universal target. Divide fixed costs by revenue and compare the result with your contribution margin ratio. Here, fixed costs absorb 51.7% of sales and the contribution margin is 75%. The difference is the agency's 23.3% operating margin. Compare the same figures for a slow month before committing to another recurring expense.",
+    },
+    {
+      question: 'How can a business reduce fixed costs?',
+      answer:
+        'Start with the largest commitments you can change soon. List renewal dates, cancellation windows, and minimum volumes. A $1,000 monthly reduction lowers break-even sales by about $1,333 at a 75% contribution margin. If the change adds usage fees, recalculate the contribution margin before accepting the offer.',
+    },
+    {
+      question: 'How do fixed costs affect cash runway?',
+      answer:
+        'Higher recurring payments generally shorten runway when collections stay flat and the business is burning cash. For a first estimate, divide available cash by monthly net cash burn. For uneven receipts, use a weekly zero-cash projection to see which payment first pushes the balance below zero.',
+      link: { text: 'weekly zero-cash projection', href: '/blog/zero-cash-date-for-founders' },
+    },
+  ],
+};
+
+import { BlogCallout } from '@/components/blog/BlogCallout';
+import { BlogFigure } from '@/components/blog/BlogFigure';
+import { BlogTable } from '@/components/blog/BlogTable';
+import { FixedCostCalculator } from '@/components/blog/FixedCostCalculator';
+
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground"><strong>Here's the deal with fixed costs:</strong> They're expenses that stay the same whether you're selling 10 units or 10,000, within reason. Think office rent, base salaries, and those frustrating software subscriptions that won't let you cancel mid-billing cycle.</p>
+
+**The fixed cost formula is simple:**
+
+$$
+\begin{aligned}
+&\text{Total fixed costs} \;=\; \text{Total costs} \\
+&\quad -\; \text{Total variable costs}
+\end{aligned}
+$$
+
+**And to find your break-even revenue:**
+
+$$
+\text{Break-even revenue} = \frac{\text{Monthly fixed costs}}{\text{Contribution margin ratio}}
+$$
+
+<a href="#free-fixed-cost-and-break-even-calculator" className="font-medium text-primary underline-offset-4 hover:underline">Use the free calculator below</a> to try both formulas with your own numbers.
+
+## A Quick Reality Check
+
+Here's something that'll make you pause: If two of your clients disappear tomorrow, which bills actually disappear with them?
+
+Let's say you run a marketing agency. If you lose two clients, you can probably cancel the freelance editing hours you'd booked for those accounts. Sure, you still owe your team their salaries and your landlord the rent. But that $3,000 in freelance work? Gone.
+
+Consider an agency with **$31,000 in monthly fixed costs** that keeps 75 cents of each sales dollar after paying variable expenses. They need about **$41,333 in monthly revenue** just to break even. At $60,000 in sales, they're making $14,000 in operating profit on paper. But then that one late payment hits, and boom, they're $6,000 short when it's time to write a check.
+
+## Fixed Costs vs. Variable Costs: The Difference Matters
+
+Start by picking a timeframe. A software contract with a one-year minimum? Fixed for next month's budget. When it renews, the owner can change the number of seats or switch plans. "Is this fixed or variable?" really depends on when you're making the decision.
+
+Next, ask yourself: What drives this cost?
+
+- **For an agency:** Active clients, billable hours, videos delivered
+- **For a manufacturer:** Units produced
+
+Here's where it gets interesting: An expense might stay flat across a range of activity and then jump when your team hits capacity. Accountants call that flat stretch the <a href="https://openstax.org/books/principles-managerial-accounting/pages/2-2-identify-and-apply-basic-cost-behavior-patterns" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">relevant range</a>.
+
+<BlogTable
+  caption="How fixed, variable, mixed and step costs change with the volume of work."
+  columns={['Cost type', 'How the bill changes', 'Real-world example']}
+  rows={[
+    ['Fixed', 'Stays flat (until capacity)', 'A $3,500 monthly office lease'],
+    ['Variable', 'Moves with the volume of work', 'A freelancer charging $200 per video'],
+    ['Mixed', 'Base fee + usage charges', '$100 platform fee plus $2 per report'],
+    ['Step', 'Jumps at a threshold', 'Second $500 software license pack after seat 10'],
+  ]}
+/>
+
+<BlogFigure
+  src="/blog/fixed-costs/fixed-costs-cost-types.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/fixed-costs/fixed-costs-cost-types-mobile.webp"
+  mobileWidth={720}
+  mobileHeight={1360}
+  alt="Four small charts of monthly cost against activity: a fixed $3,500 office lease stays flat, a variable freelancer cost rises by $200 per video, a mixed reporting platform starts at $100 and adds $2 per report to reach $700 at 300 reports, and a step cost for software licenses jumps from $500 to $1,000 after seat 10"
+  caption="The same four costs from the table, drawn against the activity that drives them."
+/>
+
+**Practical example:** For a reporting platform, you put $100 in fixed costs and $2 per report as variable. Run 300 reports? The $700 bill that month includes $600 that depends on usage. Treating the whole bill as "fixed" would overstate what you actually owe in a quiet month.
+
+### Can Fixed Costs Actually Change?
+
+Yes. Some are committed, like a lease you can't exit until June. Others are discretionary, like a monthly training budget you can pause next week. Both may stay flat as sales change. But only one can help you cover next Friday's payroll.
+
+### Are Fixed Costs the Same as Overhead?
+
+Nope. They answer different questions.
+
+- **Fixed** describes how a cost behaves as volume changes.
+- **<a href="/blog/what-is-overhead" className="font-medium text-primary underline-offset-4 hover:underline">Overhead</a>** describes costs you can't easily trace to a specific job or client.
+
+Picture this: A salaried designer works exclusively on one account. Their salary is a direct cost of serving that client and stays the same even in a slow month. A shared office electricity bill? That's overhead and can fluctuate with usage. This distinction matters when a client leaves. You need to know exactly which expenses vanish.
+
+## How to Calculate Fixed Costs for Your Small Business
+
+Grab a complete month of operating expenses. If you use QuickBooks, start with the profit and loss report and dig into big categories: payroll, contractors, software. Include delivery costs recorded under cost of services (looking only at admin expenses will leave you blind).
+
+Here's your step-by-step:
+
+1. **Pick one period.** Monthly amounts work best. For an annual insurance premium of $9,600 covering 12 months? Use $800 per month for this profitability calculation. Keep the actual payment date for cash forecasting.
+2. **Check the contracts behind each line item.** Separate guaranteed pay from commissions, minimum subscription fees from usage charges, committed contractor retainers from hours ordered per job.
+3. **Add the fixed portions.** Then reconcile your total against all operating costs less the variable portions. Count each expense exactly once.
+4. **Check what happens when capacity changes.** If adding another client would require hiring a project manager, calculate a second break-even point with that salary included.
+
+**The formula:**
+
+$$
+\begin{aligned}
+&\text{Total fixed costs} \;=\; \text{Total operating costs} \\
+&\quad -\; \text{Total variable operating costs}
+\end{aligned}
+$$
+
+**Our fictional agency's monthly cost breakdown** (they can handle current work without overtime, and they pay freelancers for any overflow):
+
+<BlogTable
+  caption="The agency's monthly fixed costs: $31,000."
+  columns={['Monthly commitment', 'Fixed amount']}
+  rows={[
+    ['Salaried team (including employer costs)', '$24,000'],
+    ['Office rent', '$3,500'],
+    ['Software subscriptions', '$1,500'],
+    ['Insurance', '$800'],
+    ['Accounting and administration', '$1,200'],
+    [<strong>Total fixed costs</strong>, <strong>$31,000</strong>],
+  ]}
+  numeric={[1]}
+  positiveRows={[5]}
+/>
+
+They also spend $15,000 on variable delivery costs. Operating expenses total $46,000. Subtract $15,000 and you get the same $31,000.
+
+**If the two methods disagree,** hunt for an expense buried in a different account. A common culprit: a contractor who receives both a monthly minimum and a per-project fee.
+
+### Fixed Cost Formula When You Know Cost Per Unit
+
+$$
+\begin{aligned}
+&\text{Fixed costs} \;=\; \text{Total costs} \\
+&\quad -\; (\text{Variable cost per unit} \;\times\; \text{Number of units})
+\end{aligned}
+$$
+
+If ten clients each require $1,500 in freelance work, subtract $15,000 from the $46,000 total. That leaves **$31,000**. This shortcut assumes a stable variable cost per unit. If each contract is different, add the individual delivery costs instead.
+
+### Average Fixed Cost Per Client
+
+$$
+\text{Average fixed cost} = \frac{\text{Total fixed costs}}{\text{Units served}}
+$$
+
+With ten active clients, the agency spreads $31,000 across them, or $3,100 each. Drop to eight clients? That jumps to $3,875 each. The two departures raise the average by $775 per remaining account, even though the total bill stays exactly flat.
+
+This average can help with pricing. But be careful using it to decide whether to drop a client. Canceling a contract that contributes $2,500 a month toward shared expenses could actually make your remaining business less profitable, even if that account falls short of its $3,100 allocation. First check how much spending you could eliminate and whether you could sell the freed capacity.
+
+## Free Fixed Cost and Break-Even Calculator
+
+Add up recurring commitments or subtract variable expenses from total operating costs. Whichever way works for you, enter your monthly sales and average client fee. The sales decline, hiring, and delayed invoices? Those only affect the scenario.
+
+Try the sample with just the late invoice selected. Compare operating profit, closing cash, and the amount you need to keep in the bank. Reset the example before testing the hire on its own.
+
+<FixedCostCalculator />
+
+## How Much Revenue Do You Need to Break Even?
+
+Your contribution margin is what's left after variable expenses. Each dollar of contribution goes toward fixed costs until you break even. Once you've covered those fixed costs, the rest becomes operating profit, assuming your fixed costs stay level (hey, that's hoping for the best, right?).
+
+<BlogTable
+  caption="Break-even revenue and operating profit for the agency."
+  columns={['Calculation', 'Agency example', 'Result']}
+  rows={[
+    ['Revenue less variable costs', '$60,000 − $15,000', '$45,000'],
+    ['Contribution margin ratio', '$45,000 ÷ $60,000', '75%'],
+    ['Break-even revenue', '$31,000 ÷ 0.75', '$41,333.33'],
+    ['Operating profit', '$45,000 − $31,000', '$14,000'],
+  ]}
+  numeric={[2]}
+/>
+
+**Break-even revenue formula:**
+
+$$
+\text{Break-even revenue} = \frac{\text{Fixed costs}}{\text{Contribution margin ratio}}
+$$
+
+<BlogFigure
+  src="/blog/fixed-costs/fixed-costs-break-even.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/fixed-costs/fixed-costs-break-even-mobile.webp"
+  mobileWidth={720}
+  mobileHeight={1040}
+  alt="Break-even chart for an agency with $31,000 of monthly fixed costs and a 75% contribution margin: total costs start at $31,000 and rise 25 cents per sales dollar, crossing revenue at $41,333; at $60,000 of sales, costs are $46,000 and operating profit is $14,000"
+  caption="Below $41,333 in monthly sales, the agency loses money. At $60,000, it makes $14,000."
+/>
+
+**Why divide by 0.75?** Every $1,000 in sales costs the agency $250 to deliver. That leaves $750 to pay the monthly commitments. At $31,000 in sales, the agency would still be $7,750 short of covering them.
+
+The <a href="https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">U.S. Small Business Administration's break-even calculator</a> does a similar calculation in units. For a service business, one unit can be a monthly retainer.
+
+### How Many Retainer Clients Does the Agency Need?
+
+At $6,000 per client with variable delivery costs of $1,500, each client contributes $4,500.
+
+**Break-even clients:** $31,000 ÷ $4,500 = 6.89, rounded up to **7 clients.**
+
+Six clients leave a $4,000 loss. Seven generate $500 of operating profit. The seventh contract gets the agency across the line, but even a small overrun could erase that profit.
+
+If your clients have different margins, add up the contribution from each contract instead. A $10,000 project requiring $7,000 in subcontractors contributes $3,000. A $6,000 retainer with $1,500 in delivery costs contributes $4,500. The smaller contract actually does more work covering your fixed expenses.
+
+## What Happens If Revenue Falls by 20%?
+
+Suppose the agency loses two of its ten clients. Monthly sales drop by $12,000. They save $3,000 on delivery, so operating profit falls by $9,000.
+
+<BlogTable
+  caption="Operating profit as sales fall, with fixed costs held at $31,000."
+  columns={['Sales decline', 'Revenue', 'Variable costs', 'Operating profit']}
+  rows={[
+    ['0%', '$60,000', '$15,000', '$14,000'],
+    ['10%', '$54,000', '$13,500', '$9,500'],
+    ['20%', '$48,000', '$12,000', '$5,000'],
+    ['30%', '$42,000', '$10,500', '$500'],
+    ['40%', '$36,000', '$9,000', '−$4,000'],
+  ]}
+  numeric={[1, 2, 3]}
+  negativeRows={[4]}
+/>
+
+A 20% sales decline cuts operating profit by roughly 64%. That's operating leverage in action on a slow month. The agency still owes the full $31,000.
+
+The **margin of safety** measures how far revenue can fall before hitting break-even. Subtract break-even sales from current sales, then divide by current sales. For this agency, that cushion is $18,666.67, roughly 31.1% of revenue.
+
+That estimate assumes delivery costs fall immediately. If a freelancer requires 30 days' notice, the first month after a cancellation could be a lot worse. Put the cancellation date and the last contractor payment on the same calendar.
+
+## Can the Agency Afford Another Employee?
+
+The owner wants to hire a project manager at a fully loaded cost of $7,500 per month. Assume the hire adds capacity while the cost of delivering each client's work stays the same.
+
+<BlogTable
+  caption="The agency's month before and after a $7,500 hire."
+  columns={['Monthly measure', 'Current team', 'With new hire']}
+  rows={[
+    ['Fixed costs', '$31,000', '$38,500'],
+    ['Break-even revenue', '$41,333', '$51,333'],
+    ['Minimum $6,000 retainers', '7', '9'],
+    ['Profit at $60,000 in sales', '$14,000', '$6,500'],
+    ['Profit at $48,000 in sales', '$5,000', '−$2,500'],
+  ]}
+  numeric={[1, 2]}
+  negativeRows={[4]}
+/>
+
+The hire looks affordable with all ten clients. But lose two accounts and that decision turns into a monthly loss.
+
+To preserve the original $14,000 profit, the agency needs **$10,000 in additional monthly revenue** at a 75% contribution margin. That's $7,500 divided by 0.75.
+
+If the new manager replaces $3,000 of existing monthly contractor spending at today's volume, the immediate increase in spending is only $4,500. Recalculate the margin on future projects based on who will deliver them.
+
+Before setting a start date, compare the first payroll withdrawal with the first expected deposit from the new work. The <a href="/blog/cash-flow-forecasting-for-agencies" className="font-medium text-primary underline-offset-4 hover:underline">agency cash flow guide</a> walks through retainers and milestone payments.
+
+## How a Profitable Agency Ends Up $6,000 Short
+
+Back to the original team. Keep sales at $60,000 and change just one thing. A client who owes $35,000 moves payment from week two to week five.
+
+For this timing test, replace the ten equal retainers with a mix of project invoices and retainers. Total revenue and costs stay exactly the same. The calculator's client count is an equivalent number of $6,000 retainers.
+
+The agency starts with $15,000 in the bank. They collect the other $25,000 in week one. Assume all $46,000 of expenses are paid during the first four weeks, with no other cash movements.
+
+<BlogTable
+  caption="Weekly closing cash with the $35,000 invoice paid on time and paid late."
+  columns={['Week', 'Cash movement', 'On-time closing cash', 'Late closing cash']}
+  rows={[
+    ['Opening', 'Starting bank balance', '$15,000', '$15,000'],
+    ['1', 'Collect $25,000 and pay $10,000', '$30,000', '$30,000'],
+    ['2', 'Pay $12,000 payroll. Only the on-time case collects $35,000', '$53,000', '$18,000'],
+    ['3', 'Pay $12,000 in other bills', '$41,000', '$6,000'],
+    ['4', 'Pay $12,000 payroll', '$29,000', <strong>−$6,000</strong>],
+  ]}
+  numeric={[2, 3]}
+  negativeRows={[4]}
+/>
+
+**Here's the kicker:** The income statement still shows $14,000 in operating profit under accrual accounting. But that late invoice? Still sitting in <a href="/blog/forecast-accounts-receivable" className="font-medium text-primary underline-offset-4 hover:underline">accounts receivable</a>. By week three, the bank balance covers only half of the <a href="/blog/will-i-make-payroll" className="font-medium text-primary underline-offset-4 hover:underline">next payroll</a>.
+
+That negative figure is a projected funding gap. If the bank won't extend credit, the agency needs another source of cash before payroll clears.
+
+Collecting $6,000 early would cover the gap exactly and leave nothing for an unexpected debit. Maintaining a $5,000 buffer? That requires **$11,000.**
+
+That gives the owner a very specific request to take to the client in week two:
+
+**Could you release $11,000 before payroll and pay the remaining $24,000 in week five?**
+
+## How to Put Fixed Expenses Into a 13-Week Cash Flow Forecast
+
+Start with your monthly cost list. Add a column for the next withdrawal date and another for the amount that will leave the bank. A monthly expense can produce a really uneven cash schedule.
+
+- **Payroll:** Use the payroll provider's funding date. Include employer taxes and benefits on their actual debit dates. Check whether any amounts are already included in the provider's withdrawal.
+- **Annual contracts:** If the $9,600 insurance premium renews in week seven, enter $9,600 that week. Remove the $800 monthly allocation from the cash schedule to avoid double-counting.
+- **Depreciation:** Keep it in operating profit. Exclude it from cash payments and record the actual equipment purchase or financing payments when due.
+- **Customer invoices:** Use expected deposit dates. Move the largest uncertain receipt back one payment cycle and compare the lowest balances.
+
+For each week, calculate the closing cash balance using this formula:
+
+$$
+\begin{aligned}
+&\text{Opening cash} \;+\; \text{Collections} \\
+&\quad -\; \text{Payments} \;=\; \text{Closing cash}
+\end{aligned}
+$$
+
+Carry that balance into the following week. Check individual dates whenever payroll and a large receipt fall in the same week. Friday's deposit cannot cover Wednesday's withdrawal without another source of funds.
+
+<BlogCallout>
+[Build your 13-week forecast with the free Zensus template](/tools/13-week-cash-flow-template).
+
+Enter the next payroll withdrawal first, then move your largest invoice past that date. The lowest balance tells you exactly how much time you have to act and how much cash you need.
+</BlogCallout>

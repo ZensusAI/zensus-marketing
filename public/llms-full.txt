@@ -297,6 +297,20 @@ How to forecast accounts receivable (AR) with days sales outstanding (DSO), why 
 - Use DSO for budgets and year-end AR, aging-bucket rates for monthly collections across many small customers, and invoice by invoice for the next 13 weeks and late-payment scenarios.
 - Zensus builds a cash flow forecast from bank (Plaid), QuickBooks and HubSpot data, shows open invoices on their due dates next to payroll and bills (overdue invoices moved two weeks out), and sends a Slack alert if the 30-day projection drops below a cash floor.
 
+### Fixed Costs: Stop the Confusion About the Bills That Don't Shrink With Sales
+https://zensus.finance/blog/fixed-costs
+
+What fixed costs are, how to calculate them, how they set break-even revenue, and how a profitable agency can still run short of cash. Key facts from the guide:
+
+- Fixed costs stay the same as sales change, within a range of activity: office rent, base salaries, software subscriptions. Variable costs move with the volume of work, mixed costs combine a base fee and usage charges, and step costs jump at a threshold.
+- Total fixed costs = total costs − total variable costs. Break-even revenue = fixed costs ÷ contribution margin ratio. Average fixed cost = total fixed costs ÷ units served.
+- Fixed describes how a cost behaves as volume changes. Overhead describes costs that can't easily be traced to a specific job or client.
+- Worked example: an agency with $31,000 of monthly fixed costs, $60,000 of sales and $15,000 of variable costs has a 75% contribution margin, breaks even at $41,333 of revenue (7 clients at $6,000 a month) and makes $14,000 of operating profit.
+- A 20% fall in sales cuts that profit to $5,000, about 64%, because the $31,000 stays. Hiring a project manager at $7,500 a month raises break-even revenue to $51,333.
+- The same profitable month ends $6,000 short in week four if one $35,000 invoice arrives in week five instead of week two. Collecting $11,000 early would cover payroll and keep a $5,000 buffer.
+- There is no universal target for a fixed cost ratio. Compare it with the contribution margin ratio.
+- The page has a free fixed cost and break-even calculator with sales decline, new hire and late invoice scenarios.
+
 ### What Is Overhead? Costs, Examples, Formulas & Cash Flow Impact
 https://zensus.finance/blog/what-is-overhead
 

@@ -76,7 +76,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-forecasting-for-agencies": {
-    "wordCount": 2048,
+    "wordCount": 2050,
     "images": [
       "https://zensus.finance/blog/cash-flow-forecasting-for-agencies/agency-five-week-cash-vs-floor.webp"
     ],
@@ -106,6 +106,18 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     "thumbnail": {
       "width": 1024,
       "height": 576
+    }
+  },
+  "fixed-costs": {
+    "wordCount": 2025,
+    "images": [
+      "https://zensus.finance/blog/fixed-costs/fixed-costs-hero.webp",
+      "https://zensus.finance/blog/fixed-costs/fixed-costs-cost-types.webp",
+      "https://zensus.finance/blog/fixed-costs/fixed-costs-break-even.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
     }
   },
   "forecast-accounts-receivable": {
@@ -275,7 +287,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "what-is-overhead": {
-    "wordCount": 3564,
+    "wordCount": 3569,
     "images": [
       "https://zensus.finance/blog/what-is-overhead/what-is-overhead-hero.webp"
     ],

@@ -4,6 +4,9 @@ import type { ComponentType } from "react";
 export interface BlogFaqItem {
   question: string;
   answer: string;
+  /** A phrase in `answer` to link on the page. The FAQPage JSON-LD keeps the
+   *  plain answer. */
+  link?: { text: string; href: string };
 }
 
 export interface BlogPostMeta {

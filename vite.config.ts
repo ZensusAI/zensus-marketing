@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import path from "path";
 
 import { LEGACY_SITE_HOST, SITE_HOST, SITE_URL } from "./scripts/site.mjs";
@@ -17,7 +19,12 @@ export default defineConfig(() => ({
       enforce: "pre" as const,
       ...mdx({
         providerImportSource: "@mdx-js/react",
-        remarkPlugins: [remarkGfm],
+        // LaTeX formulas in posts, written between $$ lines. Single dollars stay
+        // plain text, or every pair of prices in a paragraph would become math.
+        // The output is MathML rendered at build time: no script, stylesheet or
+        // font reaches the browser. Styled by .blog-article-body .katex.
+        remarkPlugins: [remarkGfm, [remarkMath, { singleDollarTextMath: false }]],
+        rehypePlugins: [[rehypeKatex, { output: "mathml" }]],
       }),
     },
     react(),

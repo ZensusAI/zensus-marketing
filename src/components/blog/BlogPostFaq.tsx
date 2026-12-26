@@ -3,6 +3,26 @@ import type { BlogFaqItem } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import { FOCUS_RING, SQUIRCLE } from "./PostCard";
 
+/** The answer, with its linked phrase as a link. While the panel is closed the
+    link stays out of the tab order, since nothing shows where focus went. */
+function Answer({ item, isOpen }: { item: BlogFaqItem; isOpen: boolean }) {
+  const at = item.link ? item.answer.indexOf(item.link.text) : -1;
+  if (!item.link || at < 0) return <>{item.answer}</>;
+  return (
+    <>
+      {item.answer.slice(0, at)}
+      <a
+        href={item.link.href}
+        tabIndex={isOpen ? undefined : -1}
+        className={cn("rounded-sm font-medium text-sage-dark underline-offset-4 hover:underline", FOCUS_RING)}
+      >
+        {item.link.text}
+      </a>
+      {item.answer.slice(at + item.link.text.length)}
+    </>
+  );
+}
+
 /**
  * The post's FAQ from meta.faqs (handoff 16-blog-post-template): the first
  * question open, one open at a time. Collapsed answers stay in the HTML,
@@ -69,7 +89,9 @@ export function BlogPostFaq({ items }: { items: BlogFaqItem[] }) {
                 )}
               >
                 <div className="overflow-hidden" aria-hidden={!isOpen}>
-                  <p className="text-pretty px-5 pb-5 text-[16px] leading-[1.65] text-muted-foreground">{item.answer}</p>
+                  <p className="text-pretty px-5 pb-5 text-[16px] leading-[1.65] text-muted-foreground">
+                    <Answer item={item} isOpen={isOpen} />
+                  </p>
                 </div>
               </div>
             </div>
