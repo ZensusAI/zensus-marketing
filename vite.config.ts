@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import path from "path";
 
+import { blogMeta } from "./scripts/blog-meta-plugin.mjs";
 import { LEGACY_SITE_HOST, SITE_HOST, SITE_URL } from "./scripts/site.mjs";
 
 // https://vitejs.dev/config/
@@ -15,6 +16,7 @@ export default defineConfig(() => ({
     port: 8080,
   },
   plugins: [
+    blogMeta(),
     {
       enforce: "pre" as const,
       ...mdx({

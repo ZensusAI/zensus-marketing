@@ -44,7 +44,7 @@ const Row = ({ title, count, open, onToggle, children }: RowProps) => {
             )}
             <Plus
               className={cn(
-                "h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
+                "h-4 w-4 transition-transform duration-300 ease-ui motion-reduce:transition-none",
                 open && "rotate-45",
               )}
               strokeWidth={2.2}
@@ -58,7 +58,7 @@ const Row = ({ title, count, open, onToggle, children }: RowProps) => {
         role="region"
         aria-labelledby={`${id}-button`}
         className={cn(
-          "grid transition-[grid-template-rows,visibility] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
+          "grid transition-[grid-template-rows,visibility] duration-300 ease-ui motion-reduce:transition-none",
           open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
         )}
       >

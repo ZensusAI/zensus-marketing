@@ -69,7 +69,7 @@ export function BlogPostFaq({ items }: { items: BlogFaqItem[] }) {
                   <span
                     aria-hidden
                     className={cn(
-                      "flex h-6 w-6 flex-none items-center justify-center rounded-full text-[15px] font-normal leading-none transition-[transform,background-color,color] duration-[250ms] motion-reduce:transition-none",
+                      "flex h-6 w-6 flex-none items-center justify-center rounded-full text-[15px] font-normal leading-none transition-[transform,background-color,color] duration-250 motion-reduce:transition-none",
                       isOpen ? "rotate-45 bg-primary text-forest" : "bg-[#F6EBD0] text-sage-dark",
                     )}
                   >

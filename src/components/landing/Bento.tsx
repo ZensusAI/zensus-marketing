@@ -384,7 +384,7 @@ const Bento = () => {
 
                 <div
                   className={cn(
-                    "absolute flex flex-col items-center justify-center gap-px rounded-[9px] border transition-colors duration-[400ms]",
+                    "absolute flex flex-col items-center justify-center gap-px rounded-[9px] border transition-colors duration-400",
                     zOn ? "border-forest bg-forest text-forest-foreground" : "border-border bg-card text-foreground",
                   )}
                   style={{ ...box(G.outs[0]), opacity: 0.25 + 0.75 * kO[0], transform: `scale(${lerp(0.92, 1, kO[0])})` }}

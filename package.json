@@ -105,5 +105,12 @@
     "vite": "^5.4.19",
     "vitest": "^4.1.7",
     "xlsx": "^0.18.5"
+  },
+  "allowScripts": {
+    "@swc/core": false,
+    "esbuild": false,
+    "core-js": false,
+    "fsevents": false,
+    "sharp": false
   }
 }

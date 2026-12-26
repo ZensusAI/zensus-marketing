@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/constants";
-import type { ComponentType } from "react";
+import { lazy, type ComponentType } from "react";
 
 export interface BlogFaqItem {
   question: string;
@@ -126,9 +126,17 @@ export interface BlogPostModule {
   meta: BlogPostMeta;
 }
 
-const postModules = import.meta.glob<BlogPostModule>("../content/blog/*.mdx", {
+// Every post's metadata, without the article text: `?meta` is served by
+// scripts/blog-meta-plugin.mjs. Lists, topics and search need only this.
+const postMetas = import.meta.glob<BlogPostMeta>("../content/blog/*.mdx", {
   eager: true,
+  query: "?meta",
+  import: "meta",
 });
+
+// The articles, one file each, downloaded when a post is opened. Keep this
+// lazy: an eager import here puts the text of every post on every blog page.
+const postLoaders = import.meta.glob<BlogPostModule>("../content/blog/*.mdx");
 
 function moduleSlug(path: string): string {
   const match = path.match(/\/([^/]+)\.mdx$/);
@@ -136,25 +144,29 @@ function moduleSlug(path: string): string {
 }
 
 export function getAllPosts(): BlogPostMeta[] {
-  return Object.entries(postModules)
-    .map(([, mod]) => mod.meta)
+  return Object.values(postMetas)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+const postsBySlug = new Map(
+  Object.entries(postMetas).map(([path, meta]) => [
+    moduleSlug(path),
+    // Created once per post: a new lazy component on each render would reload
+    // the article every time.
+    { meta, Content: lazy(postLoaders[path]) as ComponentType },
+  ]),
+);
+
+/** A post by slug. `Content` suspends until its article has loaded. */
 export function getPostBySlug(slug: string): {
   meta: BlogPostMeta;
   Content: ComponentType;
 } | null {
-  const entry = Object.entries(postModules).find(
-    ([path]) => moduleSlug(path) === slug,
-  );
-  if (!entry) return null;
-  const [, mod] = entry;
-  return { meta: mod.meta, Content: mod.default };
+  return postsBySlug.get(slug) ?? null;
 }
 
 export function getAllPostSlugs(): string[] {
-  return Object.keys(postModules).map(moduleSlug);
+  return Object.keys(postMetas).map(moduleSlug);
 }
 
 export function formatPostDate(isoDate: string): string {
