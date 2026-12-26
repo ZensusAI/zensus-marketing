@@ -270,7 +270,7 @@ const FAQ = () => {
                 key={q.key}
                 hidden={!shown}
                 className={cn(
-                  "rounded-[14px] border bg-card px-5 transition-[border-color,box-shadow] duration-[250ms] motion-reduce:transition-none",
+                  "rounded-[14px] border bg-card px-5 transition-[border-color,box-shadow] duration-250 motion-reduce:transition-none",
                   on ? "border-primary shadow-[0_18px_40px_-30px_rgba(26,42,40,.45)]" : "border-border",
                 )}
               >
@@ -292,7 +292,7 @@ const FAQ = () => {
                     {cat === "All" && (
                       <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground max-[759px]:hidden">{q.category}</span>
                     )}
-                    <span className={cn("text-lg leading-none text-sage-dark transition-transform duration-[250ms] motion-reduce:transition-none", on && "rotate-45")}>
+                    <span className={cn("text-lg leading-none text-sage-dark transition-transform duration-250 motion-reduce:transition-none", on && "rotate-45")}>
                       +
                     </span>
                   </span>
@@ -300,7 +300,7 @@ const FAQ = () => {
                 <div
                   id={panel}
                   className={cn(
-                    "grid transition-[grid-template-rows] duration-[350ms] ease-ui motion-reduce:transition-none",
+                    "grid transition-[grid-template-rows] duration-350 ease-ui motion-reduce:transition-none",
                     on ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                   )}
                 >

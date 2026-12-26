@@ -83,6 +83,12 @@ export function domToMarkdown(site) {
         const t = inner().trim();
         return t ? `_(${t})` : "";
       }
+      // Formulas keep the LaTeX they were written in (KaTeX stores it beside the
+      // MathML); flattened, a fraction would lose its division.
+      case "MATH": {
+        const tex = node.querySelector("annotation")?.textContent;
+        return tex ? `$$ ${squash(tex).trim()} $$` : squash(node.textContent);
+      }
       case "CODE":
         return `\`${node.textContent}\``;
       case "A": {

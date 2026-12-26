@@ -272,7 +272,7 @@ const Footer = () => {
           decoding="async"
           className={cn(
             "pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom opacity-60 [mask-image:linear-gradient(to_bottom,transparent_0%,black_70%)] [.theme-cream_&]:block",
-            !reduced && "transition-transform duration-[1200ms] ease-ui",
+            !reduced && "transition-transform duration-1200 ease-ui",
             !reduced && !arrived && "translate-y-[60px]",
           )}
         />

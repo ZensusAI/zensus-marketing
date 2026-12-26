@@ -28,6 +28,8 @@ export function bodyWords(source) {
   const text = source
     .replace(/^import\s.*$/gm, " ")
     .replace(/export const meta = \{[\s\S]*?\n\};?/, " ")
+    // LaTeX commands (\frac, \text) are markup; the words inside them are not.
+    .replace(/\$\$[\s\S]*?\$\$/g, (tex) => tex.replace(/\\(?:begin|end)\{\w+\}|\\[A-Za-z]+/g, " "))
     .replace(NON_TEXT_ATTRS, " ")
     .replace(/\]\([^)]*\)/g, " ")
     .replace(/<\/?[A-Za-z][\w.]*|\/?>|<\/?>/g, " ")

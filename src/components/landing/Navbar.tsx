@@ -275,7 +275,7 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
                   <span
                     aria-hidden
                     className={cn(
-                      "text-base text-primary transition-all duration-[250ms] motion-reduce:transition-none",
+                      "text-base text-primary transition-all duration-250 motion-reduce:transition-none",
                       on ? "translate-x-0 opacity-100" : "-translate-x-1.5 opacity-0",
                     )}
                   >
@@ -314,7 +314,7 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
                 width={NAV_ART_WIDTH}
                 height={NAV_ART_HEIGHT}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[450ms] motion-reduce:transition-none",
+                  "absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-450 motion-reduce:transition-none",
                   i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0",
                 )}
               />

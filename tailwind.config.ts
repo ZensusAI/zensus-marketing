@@ -111,6 +111,16 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      // Named here because tailwindcss-animate also defines `duration-*`: an
+      // arbitrary `duration-[250ms]` matches both and Tailwind drops it. Use
+      // `duration-250`, and `ease-ui` rather than an arbitrary curve.
+      transitionDuration: {
+        250: "250ms",
+        350: "350ms",
+        400: "400ms",
+        450: "450ms",
+        1200: "1200ms",
+      },
       transitionTimingFunction: {
         "in-out-cubic": "cubic-bezier(0.65, 0, 0.35, 1)",
         // Homepage redesign UI transitions (handoff 00-overview).

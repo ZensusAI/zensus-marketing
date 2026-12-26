@@ -126,6 +126,8 @@ cookie scope, the product subdomains and mail addresses through.
 
 **This project is pinned to npm.** `bun.lock`, `bun.lockb`, `pnpm-lock.yaml`, and `yarn.lock` are gitignored to prevent cross-tool drift. Do not commit or generate them; always use `npm install`.
 
+**Dependency install scripts are denied** (`allowScripts` in `package.json`). The build needs none of them, checked with a clean `npm ci` and a full build. If npm lists a new package as "not yet covered", confirm the build works without its script and run `npm install-scripts deny <pkg>`; approve one only if the build fails without it.
+
 ## Conventions
 
 - **No em-dashes.** Anywhere. Code, blog content, copy, comments, commit messages. Use commas, parentheses, semicolons, or split sentences instead. The site's voice reads as a series of plain declarative sentences; em-dashes break that rhythm and AI engines quote them awkwardly.
@@ -140,7 +142,7 @@ cookie scope, the product subdomains and mail addresses through.
 
 **Landing page composition (`src/pages/Index.tsx`):** Renders the prerendered content immediately (the old 300ms skeleton gate was removed because it delayed LCP), then hash-scrolls to any `#section` in the URL after mount. Section components live under `src/components/landing/` and are composed top-to-bottom inside `<Index>`. Four sections are pinned and scroll-scrubbed (`PinnedSection` + `useScrollProgress`); under reduced motion or on a viewport under 720px tall they render static (`useStaticPins`, mirrored by a CSS media query in `src/index.css`). The homepage is prerendered at 1440x900 with normal motion; other routes are prerendered with reduced motion.
 
-**Styling:** shadcn/ui (slate base) with CSS variables. `tailwind.config.ts` defines custom animations (`fade-in`, `fade-in-up`, `slide-in-*`, `pulse-glow`, `shine`) that the landing sections rely on; prefer these over adding new one-offs. Fonts are **Geist** (sans/display) and **Geist Mono**, wired through `fontFamily.sans`, `fontFamily.display`, and `fontFamily.mono` in `tailwind.config.ts`. They are **self-hosted**, not loaded from Google Fonts: the variable woff2 files live in `public/fonts/` (one file per family covers all weights, vendored from `@fontsource-variable/geist` + `@fontsource-variable/geist-mono`), `@font-face` declarations are at the top of `src/index.css`, and the sans file is preloaded in `index.html`. This removes a render-blocking cross-origin request to `fonts.googleapis.com`/`fonts.gstatic.com` that delayed first paint on slow connections. Do not re-add a Google Fonts `<link>`.
+**Styling:** shadcn/ui (slate base) with CSS variables. `tailwind.config.ts` defines custom animations (`fade-in`, `fade-in-up`, `slide-in-*`, `pulse-glow`, `shine`) that the landing sections rely on; prefer these over adding new one-offs. Never write an arbitrary `duration-[250ms]`, `delay-[...]` or `ease-[...]`: `tailwindcss-animate` defines the same utilities, so Tailwind finds the class ambiguous and leaves it out of the stylesheet. Add a named value to the config instead (`duration-250`, `ease-ui`); `src/lib/tailwind-timings.test.ts` checks this. Fonts are **Geist** (sans/display) and **Geist Mono**, wired through `fontFamily.sans`, `fontFamily.display`, and `fontFamily.mono` in `tailwind.config.ts`. They are **self-hosted**, not loaded from Google Fonts: the variable woff2 files live in `public/fonts/` (one file per family covers all weights, vendored from `@fontsource-variable/geist` + `@fontsource-variable/geist-mono`), `@font-face` declarations are at the top of `src/index.css`, and the sans file is preloaded in `index.html`. This removes a render-blocking cross-origin request to `fonts.googleapis.com`/`fonts.gstatic.com` that delayed first paint on slow connections. Do not re-add a Google Fonts `<link>`.
 
 ## SEO and prerender
 
@@ -153,6 +155,8 @@ Per-route `<title>`, description, canonical, and og/twitter tags are emitted by 
 ## Blog publishing
 
 **Add a post:** drop `src/content/blog/<slug>.mdx` exporting a `meta` object (slug must match filename). `scripts/blog-slugs.mjs` discovers it; sitemap, prerender, OG, and IndexNow pick it up on the next build. No edits to `App.tsx`, `STATIC_ROUTES`, or any script needed.
+
+**How posts load.** `src/lib/blog.ts` reads every post's `meta` through `<slug>.mdx?meta` (served by `scripts/blog-meta-plugin.mjs`, which needs the block to start with `export const meta = {` and close with `};` on its own line) and loads the article itself only when the post is opened. Keep the article import lazy: an eager one puts the text of every post on every blog page (300 KB compressed at 32 posts). `src/lib/blog-loading.test.ts` checks both.
 
 **Topic pages.** Every post sets one `topic` from `BLOG_TOPICS` in `src/lib/blog.ts`, and each topic has a prerendered hub at `/blog/topic/<id>` (`src/pages/BlogTopic.tsx`) with its own `seoTitle`, `metaDescription` and `intro`. A post's breadcrumb runs Home / Blog / topic / post through it. `scripts/blog-topics.mjs` repeats the ids, names and descriptions for prerender, sitemap and OG cards, and `blog-topics.test.ts` fails if the two lists differ. The old `/blog?topic=<id>` view is a permanent redirect in `vercel.json`. A topic id never changes once published; adding a topic means updating both lists and that redirect.
 

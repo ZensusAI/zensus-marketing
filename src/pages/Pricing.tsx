@@ -318,7 +318,7 @@ const PricingFaq = () => {
                     <span
                       aria-hidden
                       className={cn(
-                        "flex h-7 w-7 flex-none items-center justify-center rounded-full border text-lg font-normal text-sage-dark transition-transform duration-[250ms] motion-reduce:transition-none",
+                        "flex h-7 w-7 flex-none items-center justify-center rounded-full border text-lg font-normal text-sage-dark transition-transform duration-250 motion-reduce:transition-none",
                         isOpen ? "rotate-45 border-primary/55" : "border-border",
                       )}
                     >
