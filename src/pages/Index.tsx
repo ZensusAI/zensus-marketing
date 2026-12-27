@@ -53,8 +53,7 @@ const Index = () => {
             25-hero-v4, 7 Dec 2026): the demo and getting started. "and", not "&", keeps the title at
             Google's 60 characters (search-snippets.test.ts counts the raw
             "&amp;"). Do not add fractional CFOs until the app manages several
-            clients per login and Pricing and About stop framing a fractional
-            CFO as the alternative. The H1 still differs from the title, which
+            clients per login. The H1 still differs from the title, which
             keeps Google from swapping one for the other. og:/twitter: titles
             stay in step with the title. */}
         <title>Zensus: Cash Flow Forecasting for Agencies and Service Firms</title>
