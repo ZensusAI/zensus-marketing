@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_lib/vercel.js";
 
 // Jurisdictions that require prior opt-in for non-essential (analytics) cookies:
 // the EU-27 + the rest of the EEA (Iceland, Liechtenstein, Norway) + the UK +

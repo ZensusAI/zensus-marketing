@@ -9,8 +9,12 @@
 import { mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import xlsx from "xlsx";
+import * as fs from "node:fs";
+import * as xlsx from "xlsx";
 import { SITE_HOST } from "./site.mjs";
+
+// The ES module build of xlsx has no file access until it is given fs.
+xlsx.set_fs(fs);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = join(__dirname, "..", "public", "templates");
@@ -26,6 +30,9 @@ const set = (r, c, cell) => {
   rows[r][c] = cell;
 };
 const label = (r, text) => set(r, 0, { v: text, t: "s" });
+
+// A formula cell has no `t`: there is no saved result, and xlsx writes a number
+// cell without a value as an error.
 
 // Row indexes (0-based) for the layout
 const R = {
@@ -69,12 +76,12 @@ label(R.weekOf, "Week beginning (enter date)");
 // Week 1's date is typed in B5; each later week is seven days on, blank until then.
 for (let week = 2; week <= WEEKS; week += 1) {
   const prev = `${col(week - 1)}${xl(R.weekOf)}`;
-  set(R.weekOf, week, { t: "n", z: "yyyy-mm-dd", f: `IF(${prev}="","",${prev}+7)` });
+  set(R.weekOf, week, { z: "yyyy-mm-dd", f: `IF(${prev}="","",${prev}+7)` });
 }
 label(R.opening, "Opening balance");
 set(R.opening, 1, { v: 100000, t: "n" });
 for (let week = 2; week <= WEEKS; week += 1) {
-  set(R.opening, week, { t: "n", f: `${col(week - 1)}${xl(R.closing)}` });
+  set(R.opening, week, { f: `${col(week - 1)}${xl(R.closing)}` });
 }
 
 label(R.cashInHeader, "CASH IN");
@@ -104,10 +111,10 @@ for (let week = 1; week <= WEEKS; week += 1) {
   for (const r of [R.collections, R.contracts, R.otherIn, R.payroll, R.payrollTaxes, R.rent, R.software, R.marketing, R.otherOut]) {
     set(r, week, { v: 0, t: "n" });
   }
-  set(R.totalIn, week, { t: "n", f: `SUM(${c}${xl(R.collections)}:${c}${xl(R.otherIn)})` });
-  set(R.totalOut, week, { t: "n", f: `SUM(${c}${xl(R.payroll)}:${c}${xl(R.otherOut)})` });
-  set(R.net, week, { t: "n", f: `${c}${xl(R.totalIn)}-${c}${xl(R.totalOut)}` });
-  set(R.closing, week, { t: "n", f: `${c}${xl(R.opening)}+${c}${xl(R.net)}` });
+  set(R.totalIn, week, { f: `SUM(${c}${xl(R.collections)}:${c}${xl(R.otherIn)})` });
+  set(R.totalOut, week, { f: `SUM(${c}${xl(R.payroll)}:${c}${xl(R.otherOut)})` });
+  set(R.net, week, { f: `${c}${xl(R.totalIn)}-${c}${xl(R.totalOut)}` });
+  set(R.closing, week, { f: `${c}${xl(R.opening)}+${c}${xl(R.net)}` });
   set(R.bufferCheck, week, {
     t: "s",
     f: `IF(${c}${xl(R.closing)}<$B$${xl(R.floorLabel)},"BELOW FLOOR","OK")`,

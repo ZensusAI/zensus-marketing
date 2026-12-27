@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_lib/vercel.js";
 import { SESClient } from "@aws-sdk/client-ses";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import { validateInput } from "./_lib/validate.js";

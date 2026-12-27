@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_lib/vercel.js";
 import { verifyTurnstile } from "./_lib/turnstile.js";
 import { checkToolRateLimit } from "./_lib/tool-rate-limit.js";
 import { createApolloContact, type SignupSource } from "./_lib/apollo.js";
