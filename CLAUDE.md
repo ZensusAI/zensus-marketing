@@ -128,6 +128,8 @@ cookie scope, the product subdomains and mail addresses through.
 
 **Dependency install scripts are denied** (`allowScripts` in `package.json`). The build needs none of them, checked with a clean `npm ci` and a full build. If npm lists a new package as "not yet covered", confirm the build works without its script and run `npm install-scripts deny <pkg>`; approve one only if the build fails without it.
 
+**Dependency pins that exist for security.** `overrides` in `package.json` holds `katex`, `postcss-selector-parser` and `vite` at fixed versions their parents do not ask for yet; drop one once `npm ls` shows the parent asking for a safe version. `xlsx` installs from `vendor/xlsx-0.20.3.tgz` because SheetJS stopped publishing to npm and the npm copy has a known hole; the file is the unmodified download from `cdn.sheetjs.com` (SHA-256 `8dc73fc3b00203e72d176e85b50938627c7b086e607c682e8d3c22c02bb99fe8`). Do not add `@vercel/node` back: handlers take their request and response types from `api/_lib/vercel.ts`, and the package brings a whole function builder with its own vulnerable dependencies. `npm audit` should report 0.
+
 ## Conventions
 
 - **No em-dashes.** Anywhere. Code, blog content, copy, comments, commit messages. Use commas, parentheses, semicolons, or split sentences instead. The site's voice reads as a series of plain declarative sentences; em-dashes break that rhythm and AI engines quote them awkwardly.

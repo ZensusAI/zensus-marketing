@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel.js";
 import { SESClient } from "@aws-sdk/client-ses";
 import { verifyTurnstile } from "../_lib/turnstile.js";
 import { validateToolInput, type ToolEmailRequest } from "../_lib/tool-validate.js";
