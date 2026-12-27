@@ -107,8 +107,8 @@ const FirstScreen = () => (
   <section className="px-[18px] pb-14 pt-[calc(4rem+40px)] min-[760px]:px-10 min-[760px]:pb-[88px] min-[760px]:pt-[calc(4rem+72px)]">
     <div className="mx-auto grid max-w-[1120px] items-center gap-9 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,400px)] min-[760px]:gap-10 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,440px)] min-[1100px]:gap-[72px]">
       <div className="flex flex-col gap-5">
-        <h1 className="text-balance text-[38px] font-semibold leading-[1.03] tracking-[-0.04em] text-foreground min-[760px]:text-[46px] min-[1100px]:text-[60px]">
-          Your cash forecast, for less than <span className="text-sage-dark">one hour of a fractional CFO.</span>
+        <h1 className="text-balance text-[38px] font-semibold leading-[1.03] tracking-[-0.04em] text-foreground min-[760px]:text-[35px] min-[900px]:text-[46px] min-[1100px]:text-[56px]">
+          Your forecast, already built. <span className="block text-sage-dark">You make the decisions.</span>
         </h1>
         <p className="max-w-[500px] text-pretty text-base leading-[1.55] text-muted-foreground min-[760px]:text-[19px]">
           One flat monthly price with every integration included: Plaid, QuickBooks, HubSpot and Slack. Free for 45 days or 40 messages once you connect your bank or QuickBooks.
