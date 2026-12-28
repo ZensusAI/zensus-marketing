@@ -454,6 +454,18 @@ What changed when the 1099 reporting threshold rose from $600 to $2,000, which t
 - 2027 deadlines: Form 1099-NEC to recipients and the IRS by Mon, Feb 1, 2027 (Jan 31 is a Sunday). Form 1099-MISC to recipients by Mon, Feb 1; to the IRS by Mon, Mar 1 on paper (Feb 28 is a Sunday) or Wed, Mar 31 electronically.
 - Zensus shows contractor payments and client invoices on the dates they move, in a cash flow forecast built from the bank (through Plaid), QuickBooks and HubSpot.
 
+### FICA Limit 2027: Social Security Wage Base Rises to $192,300 (2027 Payroll Tax Rates)
+https://zensus.finance/blog/fica-limit-2027
+
+The 2027 FICA limit, the full set of 2027 federal payroll tax rates, what resets on January 1, FUTA and a worked example of when the limit kicks in. Key facts from the guide:
+
+- The 2027 Social Security wage base is $192,300, up from $184,500 in 2026. Employers and employees each pay 6.2% on wages up to it: a maximum of $11,922.60 each, up from $11,439.
+- Medicare tax is 1.45% for each side on all wages, with no limit. Employers withhold an extra 0.9% Additional Medicare Tax from employee wages above $200,000 and do not match it.
+- The FICA rate is still 7.65% for each side. Only the wage base changed. The limit is per employee, per employer, per calendar year, and resets on January 1.
+- FUTA stays at 6.0% on the first $7,000 of each employee's wages, or 0.6% for most employers after the state credit. For 2026, California's credit reduction makes its effective rate 2.1%.
+- Worked example: a $250,000 salary paid biweekly from January 8, 2027 crosses $192,300 on the 20th paycheck, October 1. Employer Social Security of $596.15 per paycheck stops for the last six paychecks of the year.
+- Payroll costs fall late in the year and rise again on the first January payday, when Social Security, FUTA and state unemployment restart together.
+
 ### How Much Cash Reserves Should a Business Have? Set a Cash Floor That Fits
 https://zensus.finance/blog/business-cash-reserves
 

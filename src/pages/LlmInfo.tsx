@@ -314,6 +314,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/fica-limit-2027" className={linkCls}>
+                FICA limit 2027: the $192,300 Social Security wage base and 2027 payroll tax rates
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/business-cash-reserves" className={linkCls}>
                 How much cash reserves should a business have?
               </Link>
