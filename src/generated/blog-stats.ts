@@ -109,7 +109,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "fica-limit-2027": {
-    "wordCount": 1342,
+    "wordCount": 1344,
     "images": [
       "https://zensus.finance/blog/fica-limit-2027/fica-limit-2027-hero.webp",
       "https://zensus.finance/blog/fica-limit-2027/fica-limit-2027-example.webp"
