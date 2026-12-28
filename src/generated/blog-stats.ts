@@ -108,6 +108,17 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
       "height": 576
     }
   },
+  "fica-limit-2027": {
+    "wordCount": 1344,
+    "images": [
+      "https://zensus.finance/blog/fica-limit-2027/fica-limit-2027-hero.webp",
+      "https://zensus.finance/blog/fica-limit-2027/fica-limit-2027-example.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
+    }
+  },
   "fixed-costs": {
     "wordCount": 2025,
     "images": [
@@ -192,7 +203,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "payroll-forecasting": {
-    "wordCount": 2370,
+    "wordCount": 2384,
     "images": [
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-hero.webp",
       "https://zensus.finance/blog/payroll-forecasting/payroll-forecasting-2027-employer-tax-chart.webp"
@@ -317,7 +328,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "year-end-payroll-checklist": {
-    "wordCount": 1663,
+    "wordCount": 1679,
     "images": [
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-hero.webp",
       "https://zensus.finance/blog/year-end-payroll-checklist/year-end-payroll-checklist-w2.webp"
