@@ -387,6 +387,12 @@ const PayrollCalendar = () => {
             holidays, 26 or 27 pay periods, three-paycheck months and the monthly cash impact.
             Download it as an Excel template or a CSV, add it to your calendar, or print it.
           </p>
+          <p className="text-sm text-muted-foreground mb-3">
+            How many biweekly pay periods are in 2027? Most biweekly schedules have 26 pay periods
+            in 2027. A Friday schedule with a January 1, 2027 payday has 27 only if that payday is
+            paid on January 4 instead of December 31, 2026. Semimonthly payroll always has 24, and
+            monthly has 12.
+          </p>
           <p className="text-sm text-muted-foreground mb-8">
             Wondering whether your payroll has 27 pay dates in 2026 or 2027? It comes down to one
             New Year payday:{" "}
