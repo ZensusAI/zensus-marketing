@@ -63,6 +63,7 @@ Businesses of any size with variable revenue, complex hiring plans, annual contr
 - [Cash Conversion Cycle](https://zensus.finance/blog/cash-conversion-cycle)
 - [What Is Overhead?](https://zensus.finance/blog/what-is-overhead)
 - [Fixed Costs: Formula, Examples and Break-Even Calculator](https://zensus.finance/blog/fixed-costs)
+- [What Is a Ledger Balance? Ledger vs Available Balance](https://zensus.finance/blog/ledger-balance)
 - [Net Working Capital](https://zensus.finance/blog/net-working-capital)
 - [Retained Cash Flow](https://zensus.finance/blog/retained-cash-flow)
 - [How to Forecast Accounts Receivable](https://zensus.finance/blog/forecast-accounts-receivable)

@@ -1,0 +1,228 @@
+export const meta = {
+  title: 'What Is a Ledger Balance? And Why Does It Matter?',
+  seoTitle: 'What Is a Ledger Balance? Ledger vs Available Balance',
+  description:
+    'A ledger balance is what your bank has posted. Your available balance is what you can spend now. See why they differ and how to check you can cover payroll.',
+  date: '2027-01-01',
+  dateModified: '2027-01-01',
+  category: 'Guide',
+  readTime: '5 min read',
+  slug: 'ledger-balance',
+  author: 'ajin',
+  topic: 'working-capital',
+  tags: ['Ledger Balance', 'Available Balance', 'Cash Flow', 'Small Business', 'Guides'],
+  thumbnail: '/blog/ledger-balance/ledger-balance-hero.webp',
+  thumbnailAlt:
+    'Ledger balance vs available balance on one business checking account: the ledger balance is $32,000 and the available balance is $28,000, because a $4,000 pending card purchase is on hold',
+  ogImage: '/og/blog/ledger-balance.png',
+  ogTitle: 'What Is a Ledger Balance?',
+  ogSubtitle: 'Ledger vs available balance, and how to check that payroll will clear.',
+  breadcrumbTitle: 'Ledger Balance',
+  faqs: [
+    {
+      question: 'Is "current balance" the same as ledger balance?',
+      answer:
+        'Some banks use these terms interchangeably. Check how your bank defines it. Does "current balance" include pending transactions or just posted ones?',
+    },
+    {
+      question: 'Why does my bank balance differ from QuickBooks?',
+      answer:
+        'You probably record a check in QuickBooks when you write it, but your bank records it as a debit only when it clears. During reconciliation, match the posted transactions and keep the outstanding check on your list until it clears.',
+    },
+    {
+      question: 'Can a ledger balance be negative?',
+      answer:
+        "Yes. If the bank posts enough debits that you've gone into the red, your ledger goes negative. A forecast showing a future shortfall gives you time to bring in funds before that happens.",
+    },
+  ],
+};
+
+import { BlogCallout } from '@/components/blog/BlogCallout';
+import { BlogFigure } from '@/components/blog/BlogFigure';
+import { BlogTable } from '@/components/blog/BlogTable';
+
+<p id="blog-article-lead" className="text-lg leading-relaxed text-muted-foreground">Here's the thing about banking: <strong>the numbers you see online don't always tell the whole story.</strong></p>
+
+When you look at your business account, you'll typically see two different balances: the **ledger balance** and the **available balance**. They sound pretty similar, but here's where they diverge:
+
+- **Ledger balance** = what the bank has officially <a href="https://moderntreasury.com/learn/what-is-a-ledger-balance" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">posted and recorded</a> through a certain cutoff time (usually the previous business day).
+- **Available balance** = what you can actually spend _right now_, after the bank has factored in holds and pending transactions.
+
+**Here's the rule of thumb:** If you're wondering how much you can withdraw today, look at your available balance. If you're trying to figure out what you can actually afford to pay out, you also need to know what payments are sitting there that <a href="https://www.wellsfargo.com/help/online-banking/activity-faqs/" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">the bank hasn't seen yet</a>.
+
+### A Real-World Example
+
+Let's say your business checking account shows a **$32,000 ledger balance** and **$28,000 available**. You need to pay a supplier **$9,000** today, but payroll is coming out tomorrow. **Can you pay the full amount today?**
+
+**Not likely.** Here's how to figure it out (we're working with Thursday morning):
+
+- Your $28,000 available balance already has a **$4,000 equipment purchase** in it (the bank authorized but hasn't finalized the charge).
+- You have **$18,000** coming out for payroll on Friday.
+- You wrote a **$3,000 check** earlier in the week that hasn't cleared yet.
+- You're expecting **$12,000** from a customer, but that doesn't hit the account until Monday.
+
+Doing the math, you're actually looking at a **$2,000 funding gap** on Friday.
+
+### So Here's What You _Can_ Do
+
+Let's assume your customer pays on Monday. If you keep at least **$2,000** in reserve through Friday, you could pay the supplier **$5,000 today**.
+
+**Here's the breakdown:**
+
+<BlogTable
+  caption="How much you can pay the supplier on Thursday and still cover Friday's payroll."
+  columns={['Transaction', 'Effect on Cash']}
+  rows={[
+    ['Available funds today', '$28,000'],
+    ['Less outstanding check', '−$3,000'],
+    ["Less Friday's payroll", '−$18,000'],
+    ['Less your cash reserve', '−$2,000'],
+    [<strong>What you can pay now</strong>, <strong>$5,000</strong>],
+  ]}
+  numeric={[1]}
+  positiveRows={[4]}
+/>
+
+**The takeaway:** Pay the $5,000 Thursday and the remaining $4,000 on Monday when that customer payment comes in. You're safe!
+
+## What's the Difference Between Ledger and Available Balance?
+
+Let's walk through a simple Thursday morning scenario to see how these balances play out.
+
+<BlogTable
+  caption="Ledger and available balance before, during and after a $4,000 debit card purchase."
+  columns={["What's Happening", 'Ledger Balance', 'Available Balance']}
+  rows={[
+    ['Before equipment purchase', '$32,000', '$32,000'],
+    ['You buy equipment with debit card', '$32,000', '$28,000'],
+    ["Merchant hasn't finalized the charge", '$32,000', '$28,000'],
+    ['After the charge posts', '$28,000', '$28,000'],
+  ]}
+  numeric={[1, 2]}
+/>
+
+**The key point:** While the authorization is pending, your _available_ balance drops by $4,000, but your ledger balance doesn't change until the merchant submits the final charge. Once that happens, both balances match.
+
+<BlogFigure
+  src="/blog/ledger-balance/ledger-balance-card-hold.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/ledger-balance/ledger-balance-card-hold-mobile.webp"
+  mobileWidth={1080}
+  mobileHeight={1440}
+  alt="Ledger and available balance through a $4,000 debit card purchase: both are $32,000 before the purchase, the ledger balance stays at $32,000 while the available balance drops to $28,000 during the pending authorization, and both are $28,000 after the charge posts"
+  caption="The same $4,000 purchase reduces the available balance first and the ledger balance later."
+/>
+
+**Bottom line:** You haven't actually lost $4,000; you've just reserved it. The bank is holding that money for the card transaction until the final charge goes through.
+
+## Can I Withdraw My Ledger Balance?
+
+**Short answer:** Only if it's in your _available_ balance.
+
+If your ledger says $32,000 but only $28,000 is available, that extra $4,000 **doesn't give you another $4,000 to withdraw**. You're trying to withdraw money that's already spoken for by a pending transaction.
+
+## Why Is My Ledger Balance Higher Than My Available Balance?
+
+**Start by subtracting the two numbers.** Then dig into what's causing the difference. Common culprits include:
+
+- **Pending card purchases** (authorizations that haven't finalized)
+- **Deposit holds** (you've deposited a check, but the bank <a href="https://www.helpwithmybank.gov/help-topics/bank-accounts/funds-availability/index-funds-availability.html" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">hasn't released all the funds yet</a>)
+- **Temporary authorizations** (think hotels, rental car companies, gas stations; they'll often <a href="https://www.td.com/us/en/personal-banking/learning/money-management/available-balance-vs-posted-balance" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">authorize more than the actual bill</a>)
+
+If the amounts don't add up, **ask your bank**. They'll tell you what's what in your ledger and what's still pending.
+
+## Why Is My Money "Stuck" in the Ledger?
+
+Think of your account as having **two views of the same money**. You generally can't "transfer" money from ledger to available; there's a real transaction waiting to happen.
+
+- **For a deposit?** Check the transaction details for any hold notices or funds availability dates. If a release date has passed, call the bank.
+- **For a card purchase?** See if the merchant has already submitted the final charge.
+
+## When Will My Money Be Available?
+
+It depends on the transaction type. Here's what affects timing:
+
+- Your bank's posting schedule (some post overnight, some during the day)
+- Deposit cutoff times
+- Weekends and holidays
+
+**Pro tip:** Use the release date your bank gives you for planning when to spend that money.
+
+## Can My Available Balance Be Higher Than My Ledger Balance?
+
+**Yes!** Your bank might let you spend an incoming payment before it officially posts. And sure, both balances can match too (like in our equipment example once the final charge posts).
+
+## Can I Pay a Vendor Today and Still Cover Payroll?
+
+**Use the projected cash balance approach.**
+
+Going back to our Thursday morning example with the $4,000 pending equipment charge:
+
+<BlogTable
+  caption="Projected balance from Thursday to Friday if you pay the supplier the full $9,000."
+  columns={['Event', 'Projected Balance']}
+  rows={[
+    ['Thursday morning (deposit not available)', '$28,000'],
+    ['Thursday: $3,000 check clears', '$25,000'],
+    ['Thursday: $9,000 supplier payment', '$16,000'],
+    ['Friday: $18,000 payroll withdrawal', <strong>−$2,000</strong>],
+  ]}
+  numeric={[1]}
+  negativeRows={[3]}
+/>
+
+<BlogFigure
+  src="/blog/ledger-balance/ledger-balance-payroll-gap.webp"
+  width={1600}
+  height={900}
+  mobileSrc="/blog/ledger-balance/ledger-balance-payroll-gap-mobile.webp"
+  mobileWidth={1080}
+  mobileHeight={1440}
+  alt="Projected bank balance if the customer pays on Monday: $28,000 available on Thursday morning, $25,000 after a $3,000 check clears, $16,000 after a $9,000 supplier payment, and −$2,000 after Friday's $18,000 payroll withdrawal"
+  caption="Paying the supplier in full on Thursday leaves Friday's payroll $2,000 short."
+/>
+
+**Here's the red flag:** If the customer pays on Thursday, you'll be fine. But if they don't pay until Monday, you're looking at an **overdraft of $2,000**.
+
+The bank could decline the payment, or worse, hit you with overdraft fees. **Don't rely on money that might not arrive on time.**
+
+## How Much Could You Pay the Supplier Today?
+
+Let's assume your customer pays on Monday and you want to keep **$2,000** as your <a href="/blog/business-cash-reserves" className="font-medium text-primary underline-offset-4 hover:underline">minimum cash reserve</a> through Friday.
+
+**The math:**
+
+<p>$28,000 (available)<br />− $3,000 (outstanding check)<br />− $18,000 (Friday payroll)<br />− $2,000 (your reserve)<br />= $5,000 (what you can pay the supplier today)</p>
+
+**Important:** Don't deduct the pending $4,000 card charge again; it's already been accounted for in your available balance.
+
+**Smart approach:** Pay the $5,000 now and the remaining $4,000 once Monday's deposit is available.
+
+**Before you act:** Check <a href="/blog/will-i-make-payroll" className="font-medium text-primary underline-offset-4 hover:underline">when your payroll provider actually withdraws funds</a>. That date might be earlier than you think, often <a href="https://support.gusto.com/article/999752211000000/Direct-deposit-payment-speeds-in-Gusto" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">before employees even see their checks</a>!
+
+## How to Build a Cash Flow Forecast
+
+If you use a spreadsheet or a connected bank feed, follow these <a href="/blog/what-is-cash-flow-forecasting" className="font-medium text-primary underline-offset-4 hover:underline">three steps</a>:
+
+1. **Start with the available balance** and note when you checked it. Exclude any restricted funds or credit.
+2. **Match pending items to their actual dates.** If a client's invoice is due Thursday but <a href="/blog/forecast-accounts-receivable" className="font-medium text-primary underline-offset-4 hover:underline">you expect payment on Monday</a>, use Monday as the date.
+3. **Find the lowest balance day** before your next receipt. Compare it to your minimum reserve, and pay special attention to payroll days.
+
+**One quick check that can save you:** For every upcoming payment, ask: **"Has this already reduced my starting balance?"** If yes, don't count it again.
+
+## Check Your Next 13 Weeks
+
+Don't just look at today's balance. In our example, a Monday balance of $10,000 makes it look like everything's fine, but that Monday hides the Friday payroll problem.
+
+**Do this:**
+
+1. Start with the first day money leaves your account
+2. Look ahead to the next payroll, rent, and major customer deposits
+3. **Find the week where your balance dips lowest**
+
+That's when your risks are highest.
+
+<BlogCallout>
+**Tool suggestion:** Use [Zensus's free 13-week cash flow template](/tools/13-week-cash-flow-template) to enter your numbers, spot the week your balance dips, and download your forecast for Excel.
+</BlogCallout>
