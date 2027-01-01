@@ -311,6 +311,18 @@ What fixed costs are, how to calculate them, how they set break-even revenue, an
 - There is no universal target for a fixed cost ratio. Compare it with the contribution margin ratio.
 - The page has a free fixed cost and break-even calculator with sales decline, new hire and late invoice scenarios.
 
+### What Is a Ledger Balance? And Why Does It Matter?
+https://zensus.finance/blog/ledger-balance
+
+What a ledger balance is, how it differs from the available balance, and how to check whether you can pay a supplier today and still cover payroll. Key facts from the guide:
+
+- Ledger balance is what the bank has officially posted through a cutoff time, usually the previous business day. Available balance is what you can spend now, after holds and pending transactions.
+- A pending $4,000 card purchase lowers the available balance from $32,000 to $28,000 while the ledger balance stays at $32,000. Both show $28,000 once the charge posts.
+- Common reasons the ledger balance is higher: pending card purchases, deposit holds, and temporary authorizations at hotels, rental car companies and gas stations.
+- The available balance can be higher than the ledger balance when a bank lets you spend an incoming payment before it posts.
+- Neither balance shows a check you wrote that has not reached the bank. Subtract it yourself, but do not subtract a pending card charge again.
+- Worked example: with $28,000 available, a $3,000 outstanding check, a $9,000 supplier payment and $18,000 of payroll leave the account $2,000 short on Friday. Keeping a $2,000 reserve, the business can pay the supplier $5,000 on Thursday and the remaining $4,000 on Monday, when a $12,000 customer payment arrives.
+
 ### What Is Overhead? Costs, Examples, Formulas & Cash Flow Impact
 https://zensus.finance/blog/what-is-overhead
 

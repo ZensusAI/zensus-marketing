@@ -66,7 +66,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "cash-flow-early-warning-system": {
-    "wordCount": 3588,
+    "wordCount": 3589,
     "images": [
       "https://zensus.finance/blog/cash-flow-early-warning-system/cash-balance-falling-below-cash-floor-warning.webp"
     ],
@@ -155,7 +155,7 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     }
   },
   "how-to-build-a-13-week-cash-flow-forecast-in-excel": {
-    "wordCount": 3674,
+    "wordCount": 3675,
     "images": [
       "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-cash-flow-forecast-excel-example.webp",
       "https://zensus.finance/blog/how-to-build-a-13-week-cash-flow-forecast-in-excel/13-week-excel-summary.webp"
@@ -173,6 +173,18 @@ export const blogStats: Record<string, { wordCount: number; images: string[]; th
     "thumbnail": {
       "width": 1024,
       "height": 576
+    }
+  },
+  "ledger-balance": {
+    "wordCount": 1137,
+    "images": [
+      "https://zensus.finance/blog/ledger-balance/ledger-balance-hero.webp",
+      "https://zensus.finance/blog/ledger-balance/ledger-balance-card-hold.webp",
+      "https://zensus.finance/blog/ledger-balance/ledger-balance-payroll-gap.webp"
+    ],
+    "thumbnail": {
+      "width": 1600,
+      "height": 900
     }
   },
   "mcp-vs-cli-for-finance-teams": {

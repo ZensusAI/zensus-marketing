@@ -259,6 +259,11 @@ const LlmInfo = () => (
               </Link>
             </li>
             <li>
+              <Link to="/blog/ledger-balance" className={linkCls}>
+                What is a ledger balance? Ledger vs available balance
+              </Link>
+            </li>
+            <li>
               <Link to="/blog/net-working-capital" className={linkCls}>
                 Net working capital
               </Link>
