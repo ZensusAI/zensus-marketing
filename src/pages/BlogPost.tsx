@@ -259,46 +259,57 @@ const BlogPost = () => {
             </div>
           </header>
 
-          {meta.thumbnail ? (
-            <div className="pt-10 min-[760px]:pt-16">
-              {/* The frame takes the cover's own shape (size read at build by
-                  generate-blog-stats), so nothing is cropped or letterboxed;
-                  16:9 is only the fallback for a cover with no recorded size. */}
-              <div
-                className={cn(
-                  "overflow-hidden rounded-[24px] border border-border bg-card min-[760px]:rounded-[36px]",
-                  !cover && "aspect-video",
-                  SQUIRCLE,
-                )}
-                style={cover ? { aspectRatio: `${cover.width} / ${cover.height}` } : undefined}
-              >
-                <img
-                  src={meta.thumbnail}
-                  alt={meta.thumbnailAlt ?? meta.title}
-                  width={cover?.width}
-                  height={cover?.height}
-                  loading="eager"
-                  decoding="async"
-                  className="block h-full w-full object-cover"
-                  {...HIGH_PRIORITY}
-                />
-              </div>
-            </div>
-          ) : null}
-
-          <div className={cn(GRID, "pt-12 min-[760px]:pt-20")}>
+          <div className={cn(GRID, "pt-10 min-[760px]:pt-16")}>
             <aside className="hidden min-[1100px]:block">
               <TocRail {...toc} />
             </aside>
-            <article data-article className={cn(COLUMN, "min-w-0")}>
-              <div className="blog-article-body">
-                <MDXProvider components={blogMdxComponents}>
-                  <Content />
-                </MDXProvider>
-              </div>
+            <div className={cn(COLUMN, "min-w-0")}>
+              {meta.thumbnail ? (
+                <div className="pb-10 min-[760px]:pb-12">
+                  {/* The frame takes the cover's own shape (size read at build by
+                      generate-blog-stats), so nothing is cropped or letterboxed;
+                      16:9 is only the fallback for a cover with no recorded size.
+                      It is as wide as the text, and a tall cover narrows further so
+                      it never takes more than 70% of the window's height. */}
+                  <div
+                    className={cn(
+                      "mx-auto overflow-hidden rounded-[24px] border border-border bg-card min-[1100px]:mx-0",
+                      !cover && "aspect-video",
+                      SQUIRCLE,
+                    )}
+                    style={
+                      cover
+                        ? {
+                            aspectRatio: `${cover.width} / ${cover.height}`,
+                            maxWidth: `calc(70svh * ${(cover.width / cover.height).toFixed(4)})`,
+                          }
+                        : undefined
+                    }
+                  >
+                    <img
+                      src={meta.thumbnail}
+                      alt={meta.thumbnailAlt ?? meta.title}
+                      width={cover?.width}
+                      height={cover?.height}
+                      loading="eager"
+                      decoding="async"
+                      className="block h-full w-full object-cover"
+                      {...HIGH_PRIORITY}
+                    />
+                  </div>
+                </div>
+              ) : null}
 
-              {meta.faqs?.length ? <BlogPostFaq items={meta.faqs} /> : null}
-            </article>
+              <article data-article>
+                <div className="blog-article-body">
+                  <MDXProvider components={blogMdxComponents}>
+                    <Content />
+                  </MDXProvider>
+                </div>
+
+                {meta.faqs?.length ? <BlogPostFaq items={meta.faqs} /> : null}
+              </article>
+            </div>
           </div>
 
           <div className="pb-[120px] min-[760px]:pb-[200px]">
