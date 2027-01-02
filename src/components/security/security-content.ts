@@ -111,7 +111,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Does Zensus use my data to train AI?",
     answer:
-      "No. Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude account, what Claude receives is covered by your agreement with Anthropic and your Claude settings.",
+      "No. Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude or ChatGPT account, what it receives is covered by your agreement with Anthropic or OpenAI and your settings there.",
   },
   {
     question: "Where is my financial data stored?",
@@ -212,7 +212,7 @@ export const REVIEWER_GROUPS: ReviewerGroup[] = [
       ],
       [
         "AI and your data",
-        "Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude account, what Claude receives is covered by your agreement with Anthropic and your Claude settings. We keep your chat history in your account so Claude can follow the conversation. The assistant can remember up to 30 short facts about your business, stored for your account only. No data crosses between accounts.",
+        "Your data never trains a model of ours or our providers'. Scenarios in Zensus run on Claude models hosted on AWS Bedrock in our AWS account, and Anthropic does not access the data we send to Bedrock. If you choose to connect your own Claude or ChatGPT account, what it receives is covered by your agreement with Anthropic or OpenAI and your settings there. We keep your chat history in your account so Claude can follow the conversation. The assistant can remember up to 30 short facts about your business, stored for your account only. No data crosses between accounts.",
       ],
       [
         "Staff access",

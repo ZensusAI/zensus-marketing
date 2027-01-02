@@ -86,7 +86,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   log("turnstile", "ok");
 
   const clientIp = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? "unknown";
-  const rate = checkToolRateLimit(clientIp, v.data.email.toLowerCase());
+  const rate = checkToolRateLimit(clientIp, v.data.email);
   if (!rate.allowed) {
     log("rate_limit", "rejected", rate.reason);
     return res.status(429).json({ error: "rate_limit" });

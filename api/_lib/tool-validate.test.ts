@@ -145,4 +145,8 @@ describe("validateToolInput", () => {
       if (r.ok) expect(r.data.marketingConsent).toBe(false);
     }
   });
+
+  it("rejects an email that is not one bare address", () => {
+    expect(validateToolInput({ ...runwayBody, email: "x<victim@example.com>" }).ok).toBe(false);
+  });
 });

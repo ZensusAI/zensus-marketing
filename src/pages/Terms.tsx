@@ -177,7 +177,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li>Process your data to provide the Services (forecasts, runway calculations)</li>
               <li>Store your data securely for retrieval and historical tracking</li>
-              <li>Send your data to AI services (AWS Bedrock/Claude) for scenario analysis by the assistant inside Zensus. For the optional Claude connector, see section 4.7</li>
+              <li>Send your data to AI services (AWS Bedrock/Claude) for scenario analysis by the assistant inside Zensus. For the optional Claude and ChatGPT connections, see section 4.7</li>
             </ul>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.2 Data Accuracy</h3>
@@ -227,16 +227,16 @@ export default function TermsPage() {
               <li>You can disconnect Slack at any time through your account settings or by removing the Zensus app from your workspace</li>
             </ul>
 
-            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.7 Claude Connector</h3>
-            <p className="text-foreground/80 mb-3">If you connect Zensus to your own Claude account:</p>
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.7 Claude and ChatGPT Connections</h3>
+            <p className="text-foreground/80 mb-3">If you connect Zensus to your own Claude or ChatGPT account:</p>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
-              <li>You direct and authorize us to send financial information from your Zensus account to Claude, which is run by Anthropic, when Claude requests it</li>
-              <li>Anthropic can receive and process that information, which can include balances, forecasts, and customer, vendor and lender names</li>
-              <li>Your use of Claude is governed by your agreement with Anthropic, not by these Terms</li>
-              <li>You confirm that you are allowed to share this information with Anthropic on behalf of your business</li>
+              <li>You direct and authorize us to send financial information from your Zensus account to the assistant you connect, when it requests it. Anthropic runs Claude, and OpenAI runs ChatGPT</li>
+              <li>That company can receive and process that information, which can include balances, forecasts, and customer, vendor and lender names</li>
+              <li>Your use of Claude or ChatGPT is governed by your agreement with Anthropic or OpenAI, not by these Terms</li>
+              <li>You confirm that you are allowed to share this information with that company on behalf of your business</li>
               <li>The connection is read-only: it cannot move money or change your records</li>
-              <li>Claude may misstate or misinterpret figures. Check them in Zensus before you rely on them</li>
-              <li>You can disconnect Claude at any time in Settings. Disconnecting does not delete information already in your Claude account</li>
+              <li>The assistant may misstate or misinterpret figures. Check them in Zensus before you rely on them</li>
+              <li>You can disconnect it at any time in Settings. Disconnecting does not delete information already in your Claude or ChatGPT account</li>
             </ul>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.8 Data Privacy</h3>
@@ -497,7 +497,7 @@ export default function TermsPage() {
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">9.4 Third-Party Services</h3>
             <p className="text-foreground/80">
-              We integrate with third-party services (Plaid, QuickBooks, HubSpot, Slack, Stripe, AWS, Anthropic (Claude)). We do not warrant or assume responsibility for any third-party services. Your use of third-party services is governed by their terms.
+              We integrate with third-party services (Plaid, QuickBooks, HubSpot, Slack, Stripe, AWS, Anthropic (Claude), OpenAI (ChatGPT)). We do not warrant or assume responsibility for any third-party services. Your use of third-party services is governed by their terms.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">9.5 Startup Disclosure</h3>
@@ -551,6 +551,7 @@ export default function TermsPage() {
               <li>Stripe payment processing</li>
               <li>Data sync from Plaid, QuickBooks, HubSpot or Slack</li>
               <li>Anthropic (Claude), if you connect your Claude account</li>
+              <li>OpenAI (ChatGPT), if you connect your ChatGPT account</li>
               <li>AWS/cloud infrastructure</li>
               <li>Internet connectivity</li>
             </ul>
