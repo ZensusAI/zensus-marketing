@@ -58,13 +58,13 @@ export function ConsentBanner() {
   };
 
   const decline = () => {
-    const withdrawn = readConsent() === "granted";
     writeConsent("denied");
-    denyCapturing();
+    const wasOn = denyCapturing();
     clearTrackingStorage();
     setVisible(false);
     // Scripts that already ran cannot be unloaded, so start from a clean page.
-    if (withdrawn) window.location.reload();
+    // Not read from the cookie: a browser that blocks cookies never stored the yes.
+    if (wasOn) window.location.reload();
   };
 
   return (

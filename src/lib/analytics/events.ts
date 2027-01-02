@@ -242,8 +242,12 @@ export function grantCapturing(): void {
   for (const e of awaitingConsent.splice(0)) track(e.name, e.props);
 }
 
-/** Stop capturing and clear analytics persistence (visitor declined). */
-export function denyCapturing(): void {
+/**
+ * Stop capturing and clear analytics persistence (visitor declined). True when
+ * the trackers were started on this page, so the caller must reload it.
+ */
+export function denyCapturing(): boolean {
+  const wasOn = optInRequested;
   optOutRequested = true;
   optInRequested = false;
   stopApollo();
@@ -255,6 +259,7 @@ export function denyCapturing(): void {
   pendingEvents.length = 0;
   awaitingConsent.length = 0;
   if (ph) ph.opt_out_capturing();
+  return wasOn;
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────

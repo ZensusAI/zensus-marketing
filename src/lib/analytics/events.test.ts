@@ -102,6 +102,14 @@ describe("marketing analytics helpers", () => {
     });
   });
 
+  it("tells the banner whether trackers ran on this page, without asking the cookie", async () => {
+    const { events } = await loadFresh();
+    expect(events.denyCapturing()).toBe(false);
+    events.grantCapturing();
+    expect(events.denyCapturing()).toBe(true);
+    expect(events.denyCapturing()).toBe(false);
+  });
+
   it("buffers capture before the SDK loads (no capture until then)", async () => {
     const { posthog, events } = await loadFresh();
     events.track(events.EVENTS.CTA_CLICKED, { location: "navbar_desktop" });
