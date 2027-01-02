@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { readConsent, writeConsent, requiresConsent } from "./consent";
+import { clearTrackingStorage, readConsent, refusesBySignal, writeConsent } from "./consent";
 
 // Minimal document.cookie jar (set replaces/deletes by name; get joins).
 function makeCookieJar() {
@@ -43,56 +43,59 @@ describe("cookie consent state", () => {
   it("round-trips a granted decision", () => {
     writeConsent("granted");
     expect(readConsent()).toBe("granted");
-    expect(document.cookie).toContain("zensus_cookie_consent=granted");
+    expect(document.cookie).toContain("zensus_cookie_choice=granted");
   });
 
   it("round-trips a denied decision", () => {
     writeConsent("denied");
     expect(readConsent()).toBe("denied");
   });
+
+  it("does not count a \"granted\" from the old cookie, which the site could write by itself", () => {
+    document.cookie = "zensus_cookie_consent=granted; path=/";
+    expect(readConsent()).toBeNull();
+  });
+
+  it("still honours a \"denied\" from the old cookie, which only a person could set", () => {
+    document.cookie = "zensus_cookie_consent=denied; path=/";
+    expect(readConsent()).toBe("denied");
+  });
+
+  it("lets a new choice win over the old cookie", () => {
+    document.cookie = "zensus_cookie_consent=denied; path=/";
+    writeConsent("granted");
+    expect(readConsent()).toBe("granted");
+  });
 });
 
-describe("requiresConsent (geo gate)", () => {
-  beforeEach(() => {
-    vi.stubGlobal("window", { location: { hostname: "zensus.app" } });
-  });
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
+describe("refusesBySignal (Global Privacy Control)", () => {
+  afterEach(() => vi.unstubAllGlobals());
 
-  it("is true when the geo endpoint says so (EEA/UK/CH)", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ country: "DE", requiresConsent: true }),
-      }),
-    );
-    await expect(requiresConsent()).resolves.toBe(true);
+  it("is true only when the browser sends the signal", () => {
+    vi.stubGlobal("navigator", { globalPrivacyControl: true });
+    expect(refusesBySignal()).toBe(true);
+    vi.stubGlobal("navigator", {});
+    expect(refusesBySignal()).toBe(false);
   });
+});
 
-  it("is false for a non-consent country (implied consent)", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ country: "US", requiresConsent: false }),
-      }),
-    );
-    await expect(requiresConsent()).resolves.toBe(false);
-  });
+describe("clearTrackingStorage", () => {
+  afterEach(() => vi.unstubAllGlobals());
 
-  it("fails safe to true on a network error", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    await expect(requiresConsent()).resolves.toBe(true);
-  });
-
-  it("fails safe to true on a non-OK response", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }),
-    );
-    await expect(requiresConsent()).resolves.toBe(true);
+  it("removes tracker cookies and storage, and keeps everything else", () => {
+    vi.stubGlobal("document", makeCookieJar());
+    vi.stubGlobal("window", { location: { hostname: "zensus.finance", protocol: "https:" } });
+    const store = new Map([["ph_phc_x_posthog", "1"], ["formSubmissionRateLimit", "1"]]);
+    vi.stubGlobal("localStorage", {
+      get length() { return store.size; },
+      key: (i: number) => [...store.keys()][i] ?? null,
+      removeItem: (k: string) => store.delete(k),
+    });
+    for (const c of ["ph_phc_x_posthog", "_ga", "_ga_ABC", "_fbp", "_fbc", "_clck", "_clsk", "hero_cta", "zensus_cookie_choice"]) {
+      document.cookie = `${c}=v; path=/`;
+    }
+    clearTrackingStorage();
+    expect(document.cookie).toBe("hero_cta=v; zensus_cookie_choice=v");
+    expect([...store.keys()]).toEqual(["formSubmissionRateLimit"]);
   });
 });

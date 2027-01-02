@@ -58,7 +58,7 @@ const CATEGORIES: Category[] = [
         name: "Amazon Web Services",
         country: "United States",
         purpose:
-          "Sends the results emails you request from the free calculators (SES), and holds copies from before we moved our main hosting in November 2026. AI inference on AWS is listed separately below.",
+          "Sends the results emails you request from the free calculators and the confirmation for support messages (SES), and holds copies from before we moved our main hosting in November 2026. AI inference on AWS is listed separately below.",
         dataCategories:
           "Email address and calculator results. Earlier database copies and application logs, kept until we delete them.",
       },
@@ -115,7 +115,7 @@ const CATEGORIES: Category[] = [
         purpose:
           "Read-only sync of CRM data and subscription tracking for accounts-receivable forecasting.",
         dataCategories:
-          "OAuth tokens, invoices, subscriptions, admin email (only if you connect HubSpot). Read access also covers contacts, companies, and line items, which are not stored.",
+          "OAuth tokens, invoices, subscriptions, admin email (only if you connect HubSpot). We may also store the name and HubSpot ID of the company each invoice or subscription belongs to. Contacts and line items are not stored.",
       },
       {
         name: "BILL (Bill.com)",
@@ -163,7 +163,7 @@ const CATEGORIES: Category[] = [
         purpose:
           "Hosted inference for the AI features used to generate scenarios, categorize transactions, and power the conversational assistants. In this configuration, Anthropic (the maker of the Claude models) does not access the data we send to Bedrock.",
         dataCategories:
-          "User prompts, conversation history, financial context (cash, MRR, expense breakdown, billing timeline), sanitized transaction descriptors.",
+          "User prompts, conversation history, financial context (cash, MRR, expense breakdown, billing timeline), sanitized transaction descriptors, and the contents of documents you attach.",
       },
     ],
   },
@@ -194,7 +194,7 @@ const CATEGORIES: Category[] = [
         name: "PostHog",
         country: "United States",
         purpose:
-          "Product and marketing-site analytics, plus session replay on the marketing site only. Session replay does not run in the product app, and product analytics stay off until you consent.",
+          "Product and marketing-site analytics, plus session replay on the marketing site only. Session replay does not run in the product app, and analytics stay off until you accept on either site.",
         dataCategories:
           "Page views, product events, and email address. On the marketing site, session replays with form inputs masked.",
       },
@@ -202,23 +202,31 @@ const CATEGORIES: Category[] = [
         name: "Microsoft Clarity",
         country: "United States",
         purpose:
-          "Heatmaps and session recordings on the marketing site only, after the visitor consents to analytics cookies. Clarity does not run in the product app.",
+          "Heatmaps and session recordings on the marketing site only, after the visitor accepts cookies. Clarity does not run in the product app.",
         dataCategories:
           "Page views, clicks, scrolls, and session replays with form inputs masked; device, browser, and approximate location derived from IP address.",
       },
       {
-        name: "Google (Tag Manager)",
+        name: "Google (Tag Manager and Analytics)",
         country: "United States",
         purpose:
-          "Loads the marketing and measurement tags we configure for the marketing site, after the visitor consents to analytics cookies. Google Consent Mode keeps advertising storage denied. Tag Manager does not run in the product app.",
+          "Loads Google Analytics and the Meta Pixel on the marketing site, after the visitor accepts cookies. Google Consent Mode keeps Google's advertising storage denied. Tag Manager does not run in the product app.",
         dataCategories:
-          "Page URL, browser and device details, and IP address, plus whatever each configured tag collects.",
+          "Page URL, browser and device details, and IP address, and the pages and actions of the visit.",
+      },
+      {
+        name: "Meta (Meta Pixel)",
+        country: "United States",
+        purpose:
+          "Measures whether our Facebook and Instagram ads bring visitors to the marketing site, after the visitor accepts cookies. Meta may also use this data under its own policy. It does not run in the product app.",
+        dataCategories:
+          "Pages viewed and actions taken on the marketing site, IP address, browser details, and Meta cookie identifiers.",
       },
       {
         name: "Apollo.io",
         country: "United States",
         purpose:
-          "Marketing-site visitor identification for outbound sales, and the contact record for visitors who sign up from the homepage. Apollo matches visitor IP addresses against its database of company IPs and reports which businesses are browsing our site. When you enter your email in the homepage signup, it is saved in Apollo so we can send your setup follow-ups.",
+          "Marketing-site visitor identification for outbound sales, and the contact record for visitors who sign up from the homepage. Apollo matches visitor IP addresses against its database of company IPs and reports which businesses are browsing our site. The tracker runs only after the visitor accepts cookies. When you enter your email in the homepage signup, it is saved in Apollo so we can send your setup follow-ups.",
         dataCategories:
           "Visitor IP, user-agent, pageview events; email address entered in the homepage signup.",
       },
@@ -235,6 +243,30 @@ const CATEGORIES: Category[] = [
   {
     title: "Customer support",
     vendors: [
+      {
+        name: "Forminit",
+        country: "United States",
+        purpose:
+          "Carries messages from the marketing-site support form, and requests for a calculator breakdown by email, to our team.",
+        dataCategories:
+          "Name, email address, subject and message. For a calculator request: email address, the tool used, and the main figures or dates you entered.",
+      },
+      {
+        name: "Calendly",
+        country: "United States",
+        purpose:
+          "Scheduling for calls you book with us.",
+        dataCategories:
+          "Name, email address, meeting time, and the answers you enter when booking.",
+      },
+      {
+        name: "Google Workspace",
+        country: "United States",
+        purpose:
+          "Our company email, including messages you send to our support address.",
+        dataCategories:
+          "Your email address and the content of your message.",
+      },
       {
         name: "Linear",
         country: "United States",
@@ -286,7 +318,7 @@ const Subprocessors = () => (
           Subprocessors
         </h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Last updated: December 17, 2026
+          Last updated: January 1, 2027
         </p>
         <p className="text-lg text-muted-foreground mb-12">
           Zensus uses trusted third-party services to operate our platform.

@@ -49,7 +49,7 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: December 20, 2026
+            Last Updated: January 1, 2027
           </p>
         </header>
 
@@ -214,7 +214,7 @@ export default function TermsPage() {
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.5 HubSpot Integration</h3>
             <p className="text-foreground/80 mb-3">If you connect HubSpot to your Zensus account:</p>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
-              <li>You authorize us to read contacts, companies, line items, invoices, and subscriptions in your HubSpot account; we sync and store invoices and subscriptions only</li>
+              <li>You authorize us to read the data listed on HubSpot's permission screen. We sync and store invoices and subscriptions, and we may store the name and HubSpot ID of the company each one belongs to</li>
               <li>We use this data to project recurring billing into your forecast</li>
               <li>You can disconnect HubSpot at any time through your account settings</li>
             </ul>

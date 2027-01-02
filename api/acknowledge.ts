@@ -1,17 +1,21 @@
 import type { VercelRequest, VercelResponse } from "./_lib/vercel.js";
 import { SESClient } from "@aws-sdk/client-ses";
-import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import { validateInput } from "./_lib/validate.js";
 import { verifyTurnstile } from "./_lib/turnstile.js";
-import { generateIntro, FALLBACK_INTRO } from "./_lib/intro.js";
-import { sanitizeIntro } from "./_lib/sanitize.js";
 import { sendAck } from "./_lib/email.js";
 import { isAllowedOrigin } from "./_lib/site.js";
+import { checkToolRateLimit } from "./_lib/tool-rate-limit.js";
+
+// Fixed on purpose. Nobody proves they own the address they type, so nothing
+// the sender writes may reach this email. An AI sentence about their message
+// was used here until January 2027.
+const INTRO =
+  "Thanks for reaching out to Zensus. We've received your message and a member of our team will get back to you soon.";
 
 export const config = { maxDuration: 15 };
 
 const REQUIRED_ENV = [
-  "SES_FROM", "SES_REGION", "BEDROCK_REGION", "BEDROCK_MODEL_ID", "TURNSTILE_SECRET_KEY",
+  "SES_FROM", "SES_REGION", "TURNSTILE_SECRET_KEY",
   "ACK_AWS_ACCESS_KEY_ID", "ACK_AWS_SECRET_ACCESS_KEY",
 ];
 
@@ -81,21 +85,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   log("turnstile", "ok");
 
-  const bedrock = new BedrockRuntimeClient({
-    region: process.env.BEDROCK_REGION,
-    credentials: ackCredentials(),
-  });
-  const { intro: raw, usedFallback } = await generateIntro(
-    { name: v.data.name, subject: v.data.subject, message: v.data.message },
-    {
-      client: bedrock,
-      modelId: process.env.BEDROCK_MODEL_ID as string,
-      timeoutMs: Number(process.env.BEDROCK_TIMEOUT_MS ?? 8000),
-    },
-  );
-  const clean = sanitizeIntro(raw) ?? FALLBACK_INTRO;
-  const introWasFallback = usedFallback || clean === FALLBACK_INTRO;
-  log("ai", introWasFallback ? "fallback" : "ok");
+  const clientIp = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? "unknown";
+  const rate = checkToolRateLimit(clientIp, v.data.email.toLowerCase());
+  if (!rate.allowed) {
+    log("rate_limit", "rejected", rate.reason);
+    return res.status(429).json({ error: "rate_limit" });
+  }
 
   try {
     const sesClient = new SESClient({
@@ -103,7 +98,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       credentials: ackCredentials(),
     });
     const result = await sendAck(
-      { to: v.data.email, name: v.data.name, intro: clean },
+      { to: v.data.email, name: v.data.name, intro: INTRO },
       { client: sesClient, from: process.env.SES_FROM as string, dryRun: process.env.ACK_DRY_RUN === "true" },
     );
     log("ses", result.dryRun ? "dry_run" : "sent");

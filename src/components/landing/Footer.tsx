@@ -10,6 +10,7 @@ import {
   TALK_TO_US_URL,
 } from "@/lib/constants";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { cn } from "@/lib/utils";
 import zensusLogo from "@/assets/zensus-logo-64.webp";
 import chatgptLogo from "@/assets/ai/chatgpt.svg";
@@ -408,6 +409,9 @@ const Footer = () => {
                 <FooterLinkItem link={link} />
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className={linkClass} />
+            </li>
           </ul>
         </div>
         {/* Trademark line from handoff 18-hero-v2 (brand compliance review,

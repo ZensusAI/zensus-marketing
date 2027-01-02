@@ -24,15 +24,11 @@
  * Events still land in one project, so the two funnels can be reported next to
  * each other; they just cannot be joined per person.
  *
- * Loading: posthog-js (~150KB) is **lazy-loaded** via dynamic import so it never
- * ships in the eager homepage bundle. Until the chunk resolves, capture intent
- * is buffered in this module and flushed on load. Buffered intent is only
- * flushed when the visitor is opted in, so nothing is ever captured before
- * consent, and the buffered pageview is a single last-write-wins slot so an
- * implied-consent opt-in that races the load cannot emit a duplicate entry
- * $pageview. This preserves the returning-consented-visitor entry pageview
- * (main.tsx opts in before render; PostHogPageview fires on mount) while keeping
- * the SDK off the critical path.
+ * Loading: nothing here runs before the visitor accepts. posthog-js (~150KB)
+ * is **lazy-loaded** by grantCapturing, never earlier, because the library
+ * stores a visitor id and contacts PostHog as soon as it starts, even when it
+ * is opted out. Events after the accept are buffered until the chunk resolves;
+ * events before it are dropped, except impressions held by trackWhenAllowed.
  *
  * Safe-by-default:
  * - No-ops when VITE_PUBLIC_POSTHOG_KEY is unset (e.g. Vercel preview builds).
@@ -40,11 +36,11 @@
  *   set by scripts/prerender.mjs) so the build server never emits bot pageviews.
  * - autocapture is OFF: the funnel only needs $pageview + marketing_cta_clicked;
  *   leaving it on would multiply event volume on launch-spike traffic and
- *   broaden what we collect from EU visitors while the consent banner is a
- *   deferred follow-on.
+ *   broaden what we collect.
  */
 
 import type { PostHog } from "posthog-js";
+import { startApollo, stopApollo } from "./apollo";
 import { startClarity, stopClarity } from "./clarity";
 import { startTagManager, stopTagManager } from "./gtm";
 
@@ -112,8 +108,8 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 
 /** The posthog-js singleton, set once the dynamic import resolves and init runs. */
 let ph: PostHog | null = null;
-/** Guards against kicking off the import more than once. */
-let loadStarted = false;
+/** The load in progress or finished; cleared if a decline stopped it. */
+let loading: Promise<void> | null = null;
 /** Opt intent recorded before the SDK finished loading. */
 let optInRequested = false;
 let optOutRequested = false;
@@ -122,17 +118,17 @@ let optOutRequested = false;
  * visitor navigates client-side during the brief chunk-load window only the
  * last route's pageview survives; the funnel-critical entry pageview is never
  * the casualty (it flushes on the first resolve, or ConsentBanner re-captures
- * it on implied consent). One slot also collapses an implied-consent re-capture
- * of the same URL to a single $pageview.
+ * it on accept). One slot also collapses a re-capture of the same URL to a
+ * single $pageview.
  */
 let pendingPageview: string | null = null;
 /** True while listeners wait for the first interaction to start session replay. */
 let recordingArmed = false;
 
 /**
- * Impressions waiting for a consent decision (trackWhenAllowed). The load
- * flush drops pendingEvents for a visitor not yet opted in, so an event fired
- * on mount, before the banner resolves, would otherwise never be recorded.
+ * Impressions waiting for a consent decision (trackWhenAllowed). track()
+ * drops events before the visitor accepts, so an event fired on mount, before
+ * the banner is answered, would otherwise never be recorded.
  * Replayed by grantCapturing, dropped by denyCapturing.
  */
 const awaitingConsent: Array<{ name: EventName; props?: Record<string, unknown> }> = [];
@@ -152,24 +148,23 @@ function isPrerender(): boolean {
 // ─── Init ────────────────────────────────────────────────────────────────────
 
 /**
- * Lazy-load and initialise PostHog once, on the client only. No-ops when the
- * key is unset or during prerender. Returns the load promise so callers/tests
- * can await readiness; main.tsx calls it fire-and-forget before rendering.
+ * Lazy-load and initialise PostHog once, on the client only, for a visitor who
+ * accepted. No-ops before that, when the key is unset and during prerender.
+ * grantCapturing calls it; tests call it again to await readiness.
  */
 export function initAnalytics(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (isPrerender()) return Promise.resolve();
-  if (!POSTHOG_KEY) return Promise.resolve();
-  if (loadStarted) return Promise.resolve();
-  loadStarted = true;
+  if (!POSTHOG_KEY || !optInRequested) return Promise.resolve();
+  loading ??= load();
+  return loading;
+}
 
+function load(): Promise<void> {
   return import("posthog-js").then(({ default: posthog }) => {
-    // Defensive: posthog.init() runs only here, guarded by loadStarted, so in
-    // practice __loaded is always false at this point. If a second init path is
-    // ever added, adopt the existing instance rather than re-initialising (the
-    // buffered intent below is only meaningful on the first, real init).
-    if (posthog.__loaded) {
-      ph = posthog;
+    // Declined while the chunk was loading: never start the library.
+    if (!optInRequested) {
+      loading = null;
       return;
     }
     posthog.init(POSTHOG_KEY, {
@@ -195,29 +190,18 @@ export function initAnalytics(): Promise<void> {
       // Marketing visitors and product users are therefore separate PostHog
       // people by design; see the domain-move notes before "fixing" this.
       cross_subdomain_cookie: true,
-      // Start opted OUT: no capture and no analytics cookie until consent is
-      // resolved. ConsentBanner calls grantCapturing()/denyCapturing() based on
-      // the visitor's region + choice; main.tsx opts in synchronously for a
-      // returning "granted" visitor. (See lib/consent.ts + ConsentBanner.tsx.)
+      // A second lock behind the gate above. load() runs only after an accept,
+      // and opt_in_capturing below is what lets anything through.
       opt_out_capturing_by_default: true,
+      opt_out_persistence_by_default: true,
     });
     ph = posthog;
-
-    // Apply opt intent recorded while the SDK was loading.
-    if (optOutRequested) {
-      posthog.opt_out_capturing();
-    } else if (optInRequested) {
-      posthog.opt_in_capturing();
+    posthog.opt_in_capturing({ captureEventName: false });
+    if (pendingPageview) {
+      posthog.capture("$pageview", { $current_url: pendingPageview });
     }
-    // Flush buffered intent ONLY when the visitor is opted in, so we never
-    // capture before consent.
-    if (optInRequested && !optOutRequested) {
-      if (pendingPageview) {
-        posthog.capture("$pageview", { $current_url: pendingPageview });
-      }
-      for (const e of pendingEvents) posthog.capture(e.name, e.props);
-      startRecordingOnFirstInteraction();
-    }
+    for (const e of pendingEvents) posthog.capture(e.name, e.props);
+    startRecordingOnFirstInteraction();
     pendingPageview = null;
     pendingEvents.length = 0;
   });
@@ -241,16 +225,19 @@ function startRecordingOnFirstInteraction(): void {
   for (const name of triggers) window.addEventListener(name, start, { passive: true });
 }
 
-/** Start capturing (call once the visitor has consented / implied consent). */
+/** Start capturing. Call only after the visitor accepted. */
 export function grantCapturing(): void {
   optInRequested = true;
   optOutRequested = false;
-  // Clarity and Tag Manager follow the same consent decision.
+  // Every tracker on the site follows this one decision.
+  startApollo();
   startClarity();
   startTagManager();
   if (ph) {
-    ph.opt_in_capturing();
+    ph.opt_in_capturing({ captureEventName: false });
     startRecordingOnFirstInteraction();
+  } else {
+    void initAnalytics();
   }
   for (const e of awaitingConsent.splice(0)) track(e.name, e.props);
 }
@@ -259,6 +246,7 @@ export function grantCapturing(): void {
 export function denyCapturing(): void {
   optOutRequested = true;
   optInRequested = false;
+  stopApollo();
   stopClarity();
   stopTagManager();
   // Drop anything buffered before the decision; a declined visitor is not
@@ -277,6 +265,7 @@ export function capturePageview(url: string): void {
     ph.capture("$pageview", { $current_url: url });
     return;
   }
+  if (!optInRequested) return;
   pendingPageview = url;
 }
 
@@ -292,6 +281,7 @@ export function track(event: EventName, props?: Record<string, unknown>): void {
     ph.capture(event, props);
     return;
   }
+  if (!optInRequested) return;
   pendingEvents.push({ name: event, props });
 }
 

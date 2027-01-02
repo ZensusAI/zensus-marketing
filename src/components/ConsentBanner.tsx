@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { readConsent, writeConsent, requiresConsent } from "@/lib/consent";
+import {
+  clearTrackingStorage,
+  COOKIE_SETTINGS_EVENT,
+  readConsent,
+  refusesBySignal,
+  writeConsent,
+} from "@/lib/consent";
 import {
   grantCapturing,
   denyCapturing,
@@ -16,16 +22,15 @@ function currentUrl(): string {
 }
 
 /**
- * Geo-gated cookie-consent banner.
+ * Cookie-consent banner, shown to every visitor in every country.
  *
- * PostHog initialises opted-OUT (opt_out_capturing_by_default in events.ts), so
- * nothing is captured and no analytics cookie is set until we decide here:
+ * No tracker loads until the visitor accepts: PostHog, Clarity, Apollo and Tag
+ * Manager (with Google Analytics and the Meta Pixel in it) all start from
+ * grantCapturing. The public privacy policy promises this, so do not add a
+ * country or a case where the site answers for the visitor.
  *
- * - A decision is already stored (.zensus.app cookie): "granted" is applied
- *   synchronously in main.tsx; "denied" stays opted out; either way, no banner.
- * - No decision yet → ask /api/geo:
- *     • EEA / UK / CH → show this banner; stay opted out until the visitor chooses.
- *     • elsewhere     → implied consent: opt in immediately and record the entry pageview.
+ * Not shown when a choice is stored, or when the browser sends Global Privacy
+ * Control. The footer's "Cookie settings" opens it again at any time.
  *
  * Renders nothing by default, so the Puppeteer prerender never bakes a visible
  * banner into the static HTML; it only appears after the client-side check.
@@ -34,41 +39,32 @@ export function ConsentBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     if ((window as unknown as { __PRERENDER__?: boolean }).__PRERENDER__) return;
-    if (readConsent()) return; // already decided elsewhere
-
-    let cancelled = false;
-    requiresConsent().then((needsBanner) => {
-      if (cancelled) return;
-      if (needsBanner) {
-        setVisible(true);
-      } else {
-        // Implied consent (outside the EEA/UK/CH): start capturing and record
-        // the entry pageview the opted-out tracker dropped on first load.
-        writeConsent("granted");
-        grantCapturing();
-        capturePageview(currentUrl());
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
+    if (!readConsent() && !refusesBySignal()) setVisible(true);
+    const open = () => setVisible(true);
+    window.addEventListener(COOKIE_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
   }, []);
 
   if (!visible) return null;
 
   const accept = () => {
+    const alreadyAccepted = readConsent() === "granted";
     writeConsent("granted");
+    setVisible(false);
+    if (alreadyAccepted) return;
     grantCapturing();
     capturePageview(currentUrl());
-    setVisible(false);
   };
 
   const decline = () => {
+    const withdrawn = readConsent() === "granted";
     writeConsent("denied");
     denyCapturing();
+    clearTrackingStorage();
     setVisible(false);
+    // Scripts that already ran cannot be unloaded, so start from a clean page.
+    if (withdrawn) window.location.reload();
   };
 
   return (
@@ -79,7 +75,8 @@ export function ConsentBanner() {
       className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xs rounded-lg border border-border bg-background/95 p-3 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:inset-x-auto sm:right-4 sm:mx-0"
     >
       <p className="text-xs leading-snug text-foreground/80">
-        We use cookies for analytics to improve Zensus. See our{" "}
+        If you accept, we and our partners use cookies and session recordings to
+        improve this site and measure our ads. See our{" "}
         <a href="/privacy" className="font-medium text-primary hover:underline">
           Privacy Policy
         </a>
