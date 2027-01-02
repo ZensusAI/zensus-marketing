@@ -13,9 +13,21 @@ vi.mock("posthog-js", () => ({
   },
 }));
 
+const trackers = vi.hoisted(() => ({
+  startApollo: vi.fn(), stopApollo: vi.fn(),
+  startClarity: vi.fn(), stopClarity: vi.fn(),
+  startTagManager: vi.fn(), stopTagManager: vi.fn(),
+}));
+vi.mock("./apollo", () => trackers);
+vi.mock("./clarity", () => trackers);
+vi.mock("./gtm", () => trackers);
+
+let current: typeof import("./events") | undefined;
+
 async function loadFresh() {
   const posthog = (await import("posthog-js")).default;
   const events = await import("./events");
+  current = events;
   return { posthog, events };
 }
 
@@ -29,13 +41,16 @@ describe("marketing analytics helpers", () => {
     vi.stubEnv("VITE_PUBLIC_POSTHOG_KEY", "phc_test");
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    // Let a load started by grantCapturing finish while window is still stubbed.
+    await current?.initAnalytics();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
   });
 
   it("keeps session recording and surveys off at load", async () => {
     const { posthog, events } = await loadFresh();
+    events.grantCapturing();
     await events.initAnalytics();
     expect(posthog.init).toHaveBeenCalledWith(
       "phc_test",
@@ -87,6 +102,14 @@ describe("marketing analytics helpers", () => {
     });
   });
 
+  it("tells the banner whether trackers ran on this page, without asking the cookie", async () => {
+    const { events } = await loadFresh();
+    expect(events.denyCapturing()).toBe(false);
+    events.grantCapturing();
+    expect(events.denyCapturing()).toBe(true);
+    expect(events.denyCapturing()).toBe(false);
+  });
+
   it("buffers capture before the SDK loads (no capture until then)", async () => {
     const { posthog, events } = await loadFresh();
     events.track(events.EVENTS.CTA_CLICKED, { location: "navbar_desktop" });
@@ -95,13 +118,51 @@ describe("marketing analytics helpers", () => {
     expect(posthog.init).not.toHaveBeenCalled();
   });
 
-  it("drops buffered intent on load when the visitor never opted in", async () => {
+  it("starts every other tracker on accept and stops it on decline", async () => {
+    const { events } = await loadFresh();
+    await events.initAnalytics();
+    for (const fn of Object.values(trackers)) expect(fn).not.toHaveBeenCalled();
+    events.grantCapturing();
+    for (const fn of [trackers.startApollo, trackers.startClarity, trackers.startTagManager]) expect(fn).toHaveBeenCalledTimes(1);
+    events.denyCapturing();
+    for (const fn of [trackers.stopApollo, trackers.stopClarity, trackers.stopTagManager]) expect(fn).toHaveBeenCalledTimes(1);
+  });
+
+  it("never starts PostHog before the visitor accepts", async () => {
     const { posthog, events } = await loadFresh();
     events.capturePageview("https://zensus.app/");
     await events.initAnalytics();
-    expect(posthog.init).toHaveBeenCalled();
-    // Not opted in: the buffered pageview must not be captured.
+    expect(posthog.init).not.toHaveBeenCalled();
+  });
+
+  it("starts PostHog on accept, without sending what happened before it", async () => {
+    const { posthog, events } = await loadFresh();
+    events.capturePageview("https://zensus.app/before");
+    events.track(events.EVENTS.CTA_CLICKED, { location: "before" });
+    events.grantCapturing();
+    await events.initAnalytics();
+    expect(posthog.init).toHaveBeenCalledTimes(1);
     expect(posthog.capture).not.toHaveBeenCalled();
+  });
+
+  it("does not start PostHog if the visitor declines while it is loading", async () => {
+    const { posthog, events } = await loadFresh();
+    events.grantCapturing();
+    const loading = events.initAnalytics();
+    events.denyCapturing();
+    await loading;
+    expect(posthog.init).not.toHaveBeenCalled();
+  });
+
+  it("starts PostHog if the visitor declines while it is loading, then accepts", async () => {
+    const { posthog, events } = await loadFresh();
+    events.grantCapturing();
+    const loading = events.initAnalytics();
+    events.denyCapturing();
+    await loading;
+    events.grantCapturing();
+    await events.initAnalytics();
+    expect(posthog.init).toHaveBeenCalledTimes(1);
   });
 
   it("flushes the entry pageview once a consented visitor's SDK loads", async () => {
@@ -121,7 +182,7 @@ describe("marketing analytics helpers", () => {
     const { posthog, events } = await loadFresh();
     events.grantCapturing();
     events.capturePageview("https://zensus.app/"); // entry (PostHogPageview mount)
-    events.capturePageview("https://zensus.app/"); // implied-consent re-capture
+    events.capturePageview("https://zensus.app/"); // re-capture on accept
     await events.initAnalytics();
     const pageviewCalls = vi.mocked(posthog.capture).mock.calls.filter(
       (c) => c[0] === "$pageview",
@@ -177,6 +238,7 @@ describe("marketing analytics helpers", () => {
     expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
     events.grantCapturing();
     events.grantCapturing();
+    await events.initAnalytics();
     const calls = vi.mocked(posthog.capture).mock.calls.filter(([name]) => name === "hero_view");
     expect(calls).toEqual([["hero_view", { arm: "demo" }]]);
   });
@@ -190,12 +252,20 @@ describe("marketing analytics helpers", () => {
     expect(posthog.capture).not.toHaveBeenCalledWith("hero_view", expect.anything());
   });
 
-  it("opting out drops buffered intent and opts out on load", async () => {
+  it("opts a running PostHog out when the visitor declines", async () => {
+    const { posthog, events } = await loadFresh();
+    events.grantCapturing();
+    await events.initAnalytics();
+    events.denyCapturing();
+    expect(posthog.opt_out_capturing).toHaveBeenCalledTimes(1);
+  });
+
+  it("opting out drops buffered intent and never starts PostHog", async () => {
     const { posthog, events } = await loadFresh();
     events.capturePageview("https://zensus.app/");
     events.denyCapturing();
     await events.initAnalytics();
-    expect(posthog.opt_out_capturing).toHaveBeenCalled();
+    expect(posthog.init).not.toHaveBeenCalled();
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 });

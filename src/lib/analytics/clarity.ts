@@ -9,7 +9,7 @@
  * records, so it is paired with Clarity's "stop" command).
  * Clarity requires an explicit consent signal for visitors in the EEA, UK and
  * Switzerland, so every load sends consentV2 with analytics granted and ad
- * storage denied (this site runs no ads).
+ * storage denied (Clarity needs none).
  *
  * Off the critical path. The Clarity tag is a second script that records from
  * the moment it runs, so it starts on the first scroll, tap or key press, or 10

@@ -2,11 +2,10 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { mockClient } from "aws-sdk-client-mock";
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
-import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import handler from "../acknowledge";
+import { resetToolRateLimitForTests } from "../_lib/tool-rate-limit";
 
 const ses = mockClient(SESClient);
-const bedrock = mockClient(BedrockRuntimeClient);
 
 function res() {
   const r: any = {};
@@ -18,17 +17,14 @@ const body = { name: "Ada", email: "ada@example.com", subject: "Runway", message
 
 beforeEach(() => {
   ses.reset();
-  bedrock.reset();
+  resetToolRateLimitForTests();
   process.env.SES_FROM = "hello@zensus.app";
   process.env.SES_REGION = "us-east-1";
-  process.env.BEDROCK_REGION = "us-east-1";
-  process.env.BEDROCK_MODEL_ID = "model";
   process.env.TURNSTILE_SECRET_KEY = "secret";
   process.env.ACK_AWS_ACCESS_KEY_ID = "x";
   process.env.ACK_AWS_SECRET_ACCESS_KEY = "y";
   delete process.env.ACK_DRY_RUN;
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => ({ success: true }) }));
-  bedrock.on(ConverseCommand).resolves({ output: { message: { role: "assistant", content: [{ text: "Thanks for asking about runway." }] } } });
   ses.on(SendEmailCommand).resolves({ MessageId: "1" });
 });
 afterEach(() => vi.restoreAllMocks());
@@ -64,12 +60,23 @@ describe("acknowledge handler", () => {
     await handler(req() as any, r as any);
     expect(r.status).toHaveBeenCalledWith(403);
   });
-  it("still 200 + sends when Bedrock fails (fallback intro)", async () => {
-    bedrock.on(ConverseCommand).rejects(new Error("down"));
+  it("puts nothing the sender wrote into the email", async () => {
+    const r = res();
+    await handler(
+      req({ body: { name: "Call 555-0100", email: "ada@example.com", subject: "Visit evil.example", message: "Refund at evil.example", turnstileToken: "tok" } }) as any,
+      r as any,
+    );
+    const sent = JSON.stringify(ses.commandCalls(SendEmailCommand)[0].args[0].input.Message);
+    expect(sent).not.toMatch(/555-0100|evil\.example|Refund/);
+  });
+  it("stops after 3 emails an hour to one address, however it is typed", async () => {
+    for (const email of ["ada@example.com", "ADA@example.com", "Ada@Example.com"]) {
+      await handler(req({ body: { ...body, email, turnstileToken: "tok" } }) as any, res() as any);
+    }
     const r = res();
     await handler(req() as any, r as any);
-    expect(r.status).toHaveBeenCalledWith(200);
-    expect(ses.commandCalls(SendEmailCommand).length).toBe(1);
+    expect(r.status).toHaveBeenCalledWith(429);
+    expect(ses.commandCalls(SendEmailCommand).length).toBe(3);
   });
   it("does not send in dry-run", async () => {
     process.env.ACK_DRY_RUN = "true";

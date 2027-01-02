@@ -5,10 +5,10 @@
  * visitor is opted in (ConsentBanner, or main.tsx for a returning "granted"
  * visitor). Google Consent Mode v2 defaults are set before the container
  * runs: analytics storage granted, and ad storage, ad user data and ad
- * personalization denied, because the cookie banner asks about analytics
- * only. Google's own tags in the container (GA4, Google Ads) follow those
- * signals; tags from other vendors added in GTM do not, so configure their
- * consent checks in GTM before publishing one.
+ * personalization denied. Google's own tags in the container (GA4, Google Ads) follow those
+ * signals. The Meta Pixel in the container does not; it is covered by the
+ * banner, which names ad measurement, and by the privacy policy. Name any
+ * other vendor on both legal pages before publishing its tag.
  *
  * A later "denied" updates Consent Mode to deny everything. A loaded
  * container cannot be unloaded, so non-Google tags that already ran stay

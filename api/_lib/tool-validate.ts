@@ -1,3 +1,5 @@
+import { EMAIL_RE } from "./validate.js";
+
 export type ToolId = "runway" | "payroll" | "thirteen-week";
 
 export type PayFrequency = "weekly" | "biweekly" | "semimonthly" | "monthly";
@@ -68,7 +70,6 @@ export type ValidateToolResult =
   | { ok: true; data: ToolEmailRequest }
   | { ok: false; error: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PAY_FREQUENCIES = new Set<PayFrequency>([
   "weekly",

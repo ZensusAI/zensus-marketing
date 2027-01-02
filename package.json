@@ -17,7 +17,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@aws-sdk/client-bedrock-runtime": "^3.1053.0",
     "@aws-sdk/client-ses": "^3.1053.0",
     "@marsidev/react-turnstile": "^1.5.2",
     "@mdx-js/react": "^3.1.1",

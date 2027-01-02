@@ -8,6 +8,7 @@ import {
   SITE_URL,
 } from "@/lib/constants";
 import { Helmet } from "react-helmet-async";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { breadcrumbSchema, HOME_CRUMB } from "@/lib/structured-data";
 
 const PAGE_URL = `${SITE_URL}/privacy`;
@@ -49,7 +50,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-muted-foreground">
-            Last Updated: December 20, 2026
+            Last Updated: January 1, 2027
           </p>
         </header>
 
@@ -130,6 +131,7 @@ export default function PrivacyPolicy() {
                   <li>Calculator inputs you enter (cash, revenue, expenses, pay dates, payroll amounts, and related fields)</li>
                   <li>Your email address, only if you choose to request a detailed breakdown by email</li>
                   <li>We use your inputs to generate the on-page results in your browser and, when requested, to compose and send a breakdown email via AWS SES</li>
+                  <li>If you request the email, we also send your email address, the tool you used and the main figures or dates you entered to our team through Forminit, our form provider, so that we can follow up. Whether you opted in to product updates is recorded with it</li>
                   <li>If you opt in, we may send occasional product updates; you can unsubscribe from those at any time</li>
                 </ul>
               </div>
@@ -175,7 +177,7 @@ export default function PrivacyPolicy() {
               <div>
                 <p className="font-semibold text-foreground mb-2">HubSpot CRM Integration (Optional):</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
-                  <li>If you connect HubSpot, we request read-only access to contacts, companies, line items, invoices, and subscriptions in your CRM. We sync and store invoices and subscriptions only; contacts, companies, and line items are not stored</li>
+                  <li>If you connect HubSpot, we read invoices and subscriptions, and the companies they belong to, with read-only access. We store the invoices and subscriptions, and we may store the name and HubSpot ID of each company so that we can show who a bill belongs to. HubSpot's permission screen may also list contacts and line items; we do not store those</li>
                   <li>Used to project recurring billing into your runway forecast</li>
                   <li>You can disconnect HubSpot at any time from your account settings</li>
                 </ul>
@@ -193,7 +195,7 @@ export default function PrivacyPolicy() {
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-5 my-4">
               <p className="font-semibold text-foreground mb-2">Data Processing Note:</p>
               <p className="text-foreground/80 text-sm">
-                Financial data you upload is processed to generate forecasts and runway calculations. We do not share your raw financial data with third parties except as described in Section 3. Your uploaded files are processed and the extracted data is used only to provide the Services you request. We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude account, Anthropic's terms and your Claude settings apply to what is sent there (section 3.1a).
+                Financial data you upload is processed to generate forecasts and runway calculations. We do not share your raw financial data with third parties except as described in Section 3. Your uploaded files are processed and the extracted data is used only to provide the Services you request. We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude or ChatGPT account, the terms of Anthropic or OpenAI and your settings there apply to what is sent there (section 3.1a).
               </p>
             </div>
 
@@ -232,7 +234,7 @@ export default function PrivacyPolicy() {
               <div>
                 <p className="font-semibold text-foreground mb-2">Marketing-site Sales Intelligence:</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
-                  <li>On the public marketing site at <a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>, we run Apollo.io's website tracker. Apollo performs reverse-IP lookups against its business database to identify the company an anonymous visitor's IP is associated with; the tracker does not identify the individual visitor</li>
+                  <li>On the public marketing site at <a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>, and only after you accept cookies, we run Apollo.io's website tracker. Apollo performs reverse-IP lookups against its business database to identify the company an anonymous visitor's IP is associated with; the tracker does not identify the individual visitor. It may set a cookie of its own</li>
                   <li>When you enter your email in the homepage signup, we save that address as a contact in Apollo, so we can follow up with a few emails to help you set up, or to pick up a signup you did not finish. Every one carries an unsubscribe link</li>
                   <li>This only runs on the marketing site, not inside the authenticated product app</li>
                 </ul>
@@ -241,14 +243,24 @@ export default function PrivacyPolicy() {
               <div>
                 <p className="font-semibold text-foreground mb-2">Product &amp; Marketing Analytics:</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
-                  <li>We use PostHog (PostHog, Inc.) for analytics across our marketing site (<a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>) and the product app (<a href={APP_URL} className="text-primary hover:underline">{APP_HOST}</a>). PostHog records page views, navigation, and funnel events, and sets a first-party analytics cookie scoped to whichever of the two sites you are on. The marketing site and the product app are separate domains, so that cookie is not shared between them and your activity on each is measured separately rather than linked into one profile. This data is stored in PostHog's US cloud.</li>
+                  <li>After you accept cookies, we use PostHog (PostHog, Inc.) for analytics across our marketing site (<a href={SITE_URL} className="text-primary hover:underline">{SITE_HOST}</a>) and the product app (<a href={APP_URL} className="text-primary hover:underline">{APP_HOST}</a>). PostHog records page views, navigation, and funnel events, and sets a first-party analytics cookie scoped to whichever of the two sites you are on. The marketing site and the product app are separate domains, so that cookie is not shared between them and your activity on each is measured separately rather than linked into one profile. This data is stored in PostHog's US cloud.</li>
                   <li>On the marketing site only, PostHog also captures session recordings (replays of on-page interactions) to help us improve the site; form inputs are masked. Session recording does not run in the product app.</li>
                   <li>This activity is pseudonymous (tied to a random identifier, not your name) until you sign in. See{' '}
                     <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PostHog's Privacy Policy</a>.</li>
-                  <li>On the marketing site only, and only after you consent to analytics cookies, we also use Microsoft Clarity (Microsoft Corporation) for heatmaps and session recordings that show how visitors use our pages; form inputs are masked. Clarity sets first-party cookies (_clck and _clsk) and does not run in the product app. See the{' '}
+                  <li>On the marketing site only, and only after you accept cookies, we also use Microsoft Clarity (Microsoft Corporation) for heatmaps and session recordings that show how visitors use our pages; form inputs are masked. Clarity sets first-party cookies (_clck and _clsk) and does not run in the product app. See the{' '}
                     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Microsoft Privacy Statement</a>.</li>
-                  <li>On the marketing site only, and only after you consent to analytics cookies, we load Google Tag Manager (Google LLC), which runs the measurement and marketing tags we configure. Google Consent Mode is set to deny advertising storage. Tag Manager does not run in the product app. See{' '}
+                  <li>On the marketing site only, and only after you accept cookies, we load Google Tag Manager (Google LLC), which runs Google Analytics and the Meta Pixel. Google Consent Mode is set to deny Google's advertising storage. Tag Manager does not run in the product app. See{' '}
                     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google's Privacy Policy</a>.</li>
+                  <li>The Meta Pixel (Meta Platforms, Inc.) tells us whether our ads on Facebook and Instagram bring people to our site. It sends Meta the pages you view and your actions on them, your IP address, browser details, and Meta's own cookie identifiers (_fbp and _fbc). Meta may link this to your Facebook or Instagram account and use it for advertising, under its own policy. It runs on the marketing site only, only after you accept cookies, and never in the product app. See{' '}
+                    <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Meta's Privacy Policy</a>.</li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-semibold text-foreground mb-2">Support Messages and Booked Calls:</p>
+                <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
+                  <li>When you use the contact form on our support page, your name, email address, subject and message go to our team through Forminit, our form provider. We may send an automatic confirmation to your email address through AWS SES</li>
+                  <li>When you book a call with us, Calendly collects the name, email address and answers you enter, and shares them with us</li>
                 </ul>
               </div>
 
@@ -279,13 +291,18 @@ export default function PrivacyPolicy() {
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">1.5 Cookies and Local Storage</h3>
             <p className="text-foreground/80 mb-3">We use cookies and browser storage for:</p>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
-              <li><strong className="text-foreground">Essential Cookies:</strong> Authentication session management (httpOnly, secure)</li>
+              <li><strong className="text-foreground">Essential Cookies:</strong> They keep you signed in, and are sent over encrypted connections only. Some are httpOnly, which means scripts on the page cannot read them. The sign-in cookies from our identity provider are not, because the app reads them to keep your session active</li>
+              <li><strong className="text-foreground">Your Cookie Choice:</strong> On the marketing site, zensus_cookie_choice remembers whether you accepted or declined, for one year. A second cookie, hero_cta, remembers for 180 days which version of the homepage you were shown. It holds one of two words and no identifier</li>
               <li><strong className="text-foreground">Security Cookie (zensus_device):</strong> On the product app at <a href={APP_URL} className="text-primary hover:underline">{APP_HOST}</a> only, set when you sign in. It holds a random identifier for your browser, contains no personal information, and lasts up to 400 days. Only the app reads it (httpOnly, secure). We store a keyed hash of it with your account to limit free access to one period per business, as described in section 1.3. It is not used for analytics or advertising. If you delete it, the app sets a new one at your next sign-in</li>
-              <li><strong className="text-foreground">Analytics Cookies:</strong> PostHog sets a first-party analytics cookie scoped to the site you are on, to measure usage and funnels, as described in section 1.3. Our marketing site and product app are separate domains, so this cookie is not shared between them. On the marketing site, Microsoft Clarity sets its own first-party cookies (_clck and _clsk) once you consent to analytics cookies</li>
+              <li><strong className="text-foreground">Analytics Cookies:</strong> Set only after you accept. PostHog sets a first-party analytics cookie scoped to the site you are on, to measure usage and funnels, as described in section 1.3. Our marketing site and product app are separate domains, so this cookie is not shared between them. On the marketing site, Microsoft Clarity sets its own first-party cookies (_clck and _clsk), and Google Analytics sets cookies that start with _ga</li>
+              <li><strong className="text-foreground">Advertising Cookies:</strong> On the marketing site only, and only after you accept, the Meta Pixel sets _fbp and _fbc, as described in section 1.3. Apollo may set a cookie of its own</li>
               <li><strong className="text-foreground">Local Storage:</strong> Runway calculator state and analytics identifiers (persisted locally for convenience)</li>
             </ul>
             <p className="text-foreground/80 mt-3">
-              Server-side operational telemetry is also collected on Google Cloud and Cloudflare. You can disable analytics cookies and session recording through your browser settings without affecting your ability to use the product; disabling essential cookies will prevent you from using authenticated features.
+              Server-side operational telemetry is also collected on Google Cloud and Cloudflare. On the marketing site we ask every visitor before we use analytics or advertising cookies, and you can change your choice at any time with "Cookie settings", below and in the footer of the site. If your browser sends the Global Privacy Control signal and you have not made a choice, we treat that as a "no". Saying no does not affect your ability to use the product; disabling essential cookies will prevent you from using authenticated features.
+            </p>
+            <p className="mt-3">
+              <CookieSettingsButton className="text-primary hover:underline" />
             </p>
           </section>
 
@@ -312,7 +329,7 @@ export default function PrivacyPolicy() {
               <li>Generate aggregated, de-identified statistics</li>
             </ul>
             <p className="text-foreground/80 mt-3">
-              We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude account, Anthropic's terms and your Claude settings apply to what is sent there (section 3.1a). Our AI scenario analysis runs inference on Claude models hosted on AWS Bedrock under our AWS account; in that configuration Anthropic does not access the data we send to Bedrock for inference. This applies to the assistant inside Zensus, not to the optional Claude connector (section 3.1a).
+              We never use your data to train an AI model, and we do not allow our service providers to. If you connect your own Claude or ChatGPT account, the terms of Anthropic or OpenAI and your settings there apply to what is sent there (section 3.1a). Our AI scenario analysis runs inference on Claude models hosted on AWS Bedrock under our AWS account; in that configuration Anthropic does not access the data we send to Bedrock for inference. This applies to the assistant inside Zensus, not to the optional Claude and ChatGPT connections (section 3.1a).
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">2.3 To Communicate With You</h3>
@@ -344,7 +361,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-1 text-foreground/80">
               <li><strong className="text-foreground">Contractual Necessity:</strong> To provide the Services you've requested</li>
               <li><strong className="text-foreground">Legitimate Interests:</strong> To improve our Services and ensure security</li>
-              <li><strong className="text-foreground">Consent:</strong> For marketing communications</li>
+              <li><strong className="text-foreground">Consent:</strong> For marketing communications, and for analytics and advertising cookies</li>
               <li><strong className="text-foreground">Legal Obligation:</strong> To comply with applicable laws</li>
             </ul>
           </section>
@@ -354,7 +371,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-2xl font-semibold text-foreground mb-4">3. Disclosure of Personal Data</h2>
 
             <p className="text-foreground/80 mb-4">
-              We do not sell your Personal Data. We share your data with third parties only as described below:
+              We do not sell your Personal Data for money. We share your data with third parties only as described below:
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.1 Service Providers (Subprocessors)</h3>
@@ -378,7 +395,7 @@ export default function PrivacyPolicy() {
               </div>
               <div>
                 <p className="font-semibold text-foreground">Amazon Web Services (AWS)</p>
-                <p className="text-foreground/80 text-sm">Runs the Claude models our AI features use (Bedrock, below). Sends the results emails you request from our free calculators (SES). Also holds earlier database copies and application logs, from before we moved our main hosting in November 2026, until we delete them.</p>
+                <p className="text-foreground/80 text-sm">Runs the Claude models our AI features use (Bedrock, below). Sends the results emails you request from our free calculators, and the confirmation for support messages (SES). Also holds earlier database copies and application logs, from before we moved our main hosting in November 2026, until we delete them.</p>
               </div>
               <div>
                 <p className="font-semibold text-foreground">Resend</p>
@@ -387,7 +404,7 @@ export default function PrivacyPolicy() {
 
               <div>
                 <p className="font-semibold text-foreground">AWS Bedrock (Claude models)</p>
-                <p className="text-foreground/80 text-sm">AI-powered scenario analysis. Your financial context (cash, MRR, expenses, transaction descriptors and amounts) is sent to Claude models running on Bedrock inside our AWS account. In this configuration, Anthropic (the maker of the Claude models) does not access the data we send to Bedrock. This applies to the assistant inside Zensus, not to the optional Claude connector (section 3.1a).</p>
+                <p className="text-foreground/80 text-sm">AI-powered scenario analysis. Your financial context (cash, MRR, expenses, transaction descriptors and amounts, and the text of documents you attach) is sent to Claude models running on Bedrock inside our AWS account. In this configuration, Anthropic (the maker of the Claude models) does not access the data we send to Bedrock. This applies to the assistant inside Zensus, not to the optional Claude and ChatGPT connections (section 3.1a).</p>
               </div>
 
               <div>
@@ -409,7 +426,7 @@ export default function PrivacyPolicy() {
 
               <div>
                 <p className="font-semibold text-foreground">HubSpot Inc. (Optional)</p>
-                <p className="text-foreground/80 text-sm">If you connect HubSpot, we sync invoices and subscriptions to project recurring billing into your runway forecast. We hold read-only access to contacts, companies, and line items but do not store them.</p>
+                <p className="text-foreground/80 text-sm">If you connect HubSpot, we sync invoices and subscriptions, and the names of the companies they belong to, to project recurring billing into your runway forecast. Access is read-only. We do not store contacts or line items.</p>
               </div>
 
               <div>
@@ -435,6 +452,11 @@ export default function PrivacyPolicy() {
               </div>
 
               <div>
+                <p className="font-semibold text-foreground">Forminit, Calendly and Meta</p>
+                <p className="text-foreground/80 text-sm">Marketing site only. Forminit carries support messages and calculator requests to our team. Calendly handles calls you book with us. Meta measures our ads, only if you accept cookies.</p>
+              </div>
+
+              <div>
                 <p className="font-semibold text-foreground">Apollo.io</p>
                 <p className="text-foreground/80 text-sm">Reverse-IP sales intelligence on the marketing site only (not the product app). Apollo identifies the company an anonymous visitor's IP is associated with for outbound sales, and holds the email address of visitors who start a trial from the homepage signup, for setup follow-ups.</p>
               </div>
@@ -446,12 +468,12 @@ export default function PrivacyPolicy() {
               All service providers are contractually obligated to protect your data and use it only for the purposes we specify.
             </p>
 
-            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.1a Connecting Zensus to Claude (optional)</h3>
+            <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.1a Connecting Zensus to Claude or ChatGPT (optional)</h3>
             <p className="text-foreground/80">
-              The assistant inside the Zensus app does not use this connection. If you choose to connect Zensus to your own Claude account, this section applies.
+              The assistant inside the Zensus app does not use this connection. If you choose to connect Zensus to your own Claude or ChatGPT account, this section applies.
             </p>
             <p className="text-foreground/80 mt-3">
-              <strong className="text-foreground">What Anthropic receives.</strong> When you ask Claude about Zensus, we send the answer to Claude, which is run by Anthropic. Anthropic can therefore receive and process financial information about your business. Depending on what you ask, this can include:
+              <strong className="text-foreground">What Anthropic or OpenAI receives.</strong> When you ask Claude or ChatGPT about Zensus, we send the answer to the one you asked. Anthropic runs Claude, and OpenAI runs ChatGPT. That company can therefore receive and process financial information about your business. Depending on what you ask, this can include:
             </p>
             <ul className="list-disc pl-6 space-y-1 text-foreground/80 mt-2">
               <li>cash balances, runway, burn and cash forecasts;</li>
@@ -461,16 +483,16 @@ export default function PrivacyPolicy() {
               <li>financial metrics, and the results of what-if calculations.</li>
             </ul>
             <p className="text-foreground/80 mt-3">
-              We do not send your bank login details. Nothing is sent until you connect and approve, and only in response to requests from Claude.
+              We do not send your bank login details. Nothing is sent until you connect and approve, and only in response to requests from the assistant you connected.
             </p>
             <p className="text-foreground/80 mt-3">
-              <strong className="text-foreground">Who is responsible.</strong> You direct us to send this information to your Claude account. Anthropic handles it under your agreement with Anthropic and its privacy policy, not under ours. Whether your Claude chats may be used to train Anthropic's models depends on your Claude plan and settings. Please check them before you connect.
+              <strong className="text-foreground">Who is responsible.</strong> You direct us to send this information to your own account. Anthropic or OpenAI handles it under your agreement with them and their privacy policy, not under ours. Whether your chats may be used to train their models depends on your plan and settings there. Please check them before you connect.
             </p>
             <p className="text-foreground/80 mt-3">
               <strong className="text-foreground">What we keep.</strong> For each request we record the account, the connection, the tool used, whether it succeeded, how long it took and when. This record does not include your figures or our answer. We delete it after 90 days.
             </p>
             <p className="text-foreground/80 mt-3">
-              <strong className="text-foreground">Stopping.</strong> You can disconnect Claude at any time in Settings, under Integrations. A connection unused for 30 days expires. Disconnecting stops future access. It does not delete information already in your Claude account.
+              <strong className="text-foreground">Stopping.</strong> You can disconnect either one at any time in Settings, under Integrations. A connection unused for 30 days expires. Disconnecting stops future access. It does not delete information already in your Claude or ChatGPT account.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.2 Business Transfers</h3>
@@ -489,7 +511,7 @@ export default function PrivacyPolicy() {
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.4 With Your Consent</h3>
             <p className="text-foreground/80">
-              We may share your Personal Data with third parties when you explicitly consent, such as when you connect QuickBooks, HubSpot, Plaid, Slack, or your Claude account.
+              We may share your Personal Data with third parties when you explicitly consent, such as when you connect QuickBooks, HubSpot, Plaid, Slack, or your Claude or ChatGPT account.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">3.5 Aggregated Data</h3>
@@ -544,7 +566,7 @@ export default function PrivacyPolicy() {
 
               <div>
                 <p className="font-semibold text-foreground mb-2">Server Logs and Telemetry:</p>
-                <p className="text-foreground/80 text-sm">Typically retained for 30–90 days for operational and security purposes.</p>
+                <p className="text-foreground/80 text-sm">Typically retained for up to 30 days for operational and security purposes.</p>
               </div>
 
               <div>
@@ -566,7 +588,7 @@ export default function PrivacyPolicy() {
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">4.2 Administrative Access to Your Account</h3>
             <div className="rounded-lg border border-border bg-muted/30 p-5 my-4">
               <p className="text-foreground/80 text-sm mb-3">
-                A small number of authorized Zensus employees can access user accounts to provide support, investigate incidents, or comply with legal process. Every such access is recorded in an append-only audit log capturing the admin's identity, the time of access, the originating IP and user agent, and a stated reason. Administrative access requires a second authentication factor (TOTP) and is rate-limited.
+                A small number of authorized Zensus employees can access user accounts to provide support, investigate incidents, or comply with legal process. Every such access is recorded in an audit log capturing the admin's identity, the time of access, the originating IP and user agent, and a stated reason. Administrative access requires a second authentication factor (TOTP) and is rate-limited.
               </p>
               <p className="text-foreground/80 text-sm">
                 To balance our duty to maintain a durable security record with your right to data minimization, the user-identifying fields on each audit record (your email, the IP it was accessed from, the user agent, and the free-text reason) are automatically redacted by a scheduled job 24 months after the access event. The structural metadata (admin email, timestamps, session outcome) is retained as a permanent security record.
@@ -651,10 +673,10 @@ export default function PrivacyPolicy() {
               <div>
                 <p className="font-semibold text-foreground mb-2">Technical Safeguards:</p>
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
-                  <li><strong className="text-foreground">Encryption:</strong> TLS 1.3 in transit; AES-256-GCM at rest for OAuth tokens and TOTP secrets</li>
-                  <li><strong className="text-foreground">Authentication:</strong> JWT tokens in httpOnly cookies, PKCE for OAuth</li>
+                  <li><strong className="text-foreground">Encryption:</strong> TLS 1.2 or later in transit; AES-256-GCM at rest for OAuth tokens and TOTP secrets</li>
+                  <li><strong className="text-foreground">Authentication:</strong> Sign-in tokens in cookies sent over encrypted connections only, PKCE for OAuth</li>
                   <li><strong className="text-foreground">Infrastructure:</strong> Google Cloud, PlanetScale, Cloudflare, and AWS. Our database, its backups, and stored documents are encrypted at rest</li>
-                  <li><strong className="text-foreground">Access Controls:</strong> Role-based access; administrative access protected by TOTP and recorded in an append-only audit log</li>
+                  <li><strong className="text-foreground">Access Controls:</strong> Role-based access; administrative access protected by TOTP and recorded in an audit log</li>
                 </ul>
               </div>
 
@@ -695,7 +717,7 @@ export default function PrivacyPolicy() {
                 <ul className="list-disc pl-6 space-y-1 text-foreground/80 text-sm">
                   <li>Identifiers (email, name, federated identity provider subject)</li>
                   <li>Financial information (data you upload or sync for runway/forecast)</li>
-                  <li>Internet activity (limited server-side telemetry; marketing-site reverse-IP intelligence via Apollo); the email entered in the homepage signup, held in Apollo</li>
+                  <li>Internet activity (limited server-side telemetry; marketing-site analytics, the Meta Pixel and reverse-IP intelligence via Apollo, each only if you accept cookies); the email entered in the homepage signup, held in Apollo</li>
                   <li>Geolocation (general location from IP address)</li>
                 </ul>
               </div>
@@ -706,14 +728,14 @@ export default function PrivacyPolicy() {
                   <li>Right to Know what data we collect and share</li>
                   <li>Right to Delete your Personal Information</li>
                   <li>Right to Correct inaccurate information</li>
-                  <li>Right to Opt-Out of sale (Note: We do not sell your data)</li>
+                  <li>Right to Opt-Out of sale or sharing, with "Cookie settings" in section 1.5</li>
                   <li>Right to Non-Discrimination for exercising your rights</li>
                 </ul>
               </div>
             </div>
 
             <p className="text-foreground/80 mb-3">
-              <strong className="text-foreground">We do not sell or share Personal Information</strong> for cross-context behavioral advertising.
+              <strong className="text-foreground">We do not sell Personal Information for money, and we never share your financial data for advertising.</strong> If you accept cookies on our marketing site, the Meta Pixel sends Meta information about your visit to measure our ads. Some state laws may call this "sharing" for cross-context behavioral advertising. You can stop it at any time with "Cookie settings" in section 1.5 or in the footer of the site, and we honor the Global Privacy Control signal when you have not made a choice.
             </p>
 
             <h3 className="text-lg font-medium text-foreground mt-6 mb-3">8.2 Other State Residents</h3>

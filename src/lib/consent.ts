@@ -13,45 +13,75 @@ import { SITE_HOST } from "@/lib/constants";
 
 export type ConsentDecision = "granted" | "denied";
 
-const COOKIE = "zensus_cookie_consent";
+const COOKIE = "zensus_cookie_choice";
+// The cookie used until January 2027. Outside Europe the site wrote "granted"
+// to it without asking, so that value proves nothing and is ignored. "denied"
+// was only ever written by the Decline button, so it still counts.
+const OLD_COOKIE = "zensus_cookie_consent";
 const MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
-/** Read the stored consent decision, or null if the visitor hasn't chosen. */
-export function readConsent(): ConsentDecision | null {
-  if (typeof document === "undefined") return null;
-  const entry = document.cookie
+function readCookie(name: string): string | undefined {
+  return document.cookie
     .split(";")
     .map((c) => c.trim())
-    .find((c) => c.startsWith(`${COOKIE}=`));
-  const value = entry?.split("=")[1];
-  return value === "granted" || value === "denied" ? value : null;
+    .find((c) => c.startsWith(`${name}=`))
+    ?.split("=")[1];
+}
+
+/** Read the visitor's own choice, or null if they have not made one. */
+export function readConsent(): ConsentDecision | null {
+  if (typeof document === "undefined") return null;
+  const value = readCookie(COOKIE);
+  if (value === "granted" || value === "denied") return value;
+  return readCookie(OLD_COOKIE) === "denied" ? "denied" : null;
+}
+
+/** Domain attribute for SITE_HOST, or "" on any other host. */
+function cookieDomain(): string {
+  const host = window.location.hostname;
+  return host === SITE_HOST || host.endsWith(`.${SITE_HOST}`) ? `; domain=.${SITE_HOST}` : "";
 }
 
 /** Persist the decision, scoped to SITE_HOST (host-only anywhere else). */
 export function writeConsent(decision: ConsentDecision): void {
   if (typeof document === "undefined") return;
-  const host = window.location.hostname;
-  const onSite = host === SITE_HOST || host.endsWith(`.${SITE_HOST}`);
-  const domain = onSite ? `; domain=.${SITE_HOST}` : "";
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `${COOKIE}=${decision}; path=/${domain}; max-age=${MAX_AGE}; SameSite=Lax${secure}`;
+  document.cookie = `${COOKIE}=${decision}; path=/${cookieDomain()}; max-age=${MAX_AGE}; SameSite=Lax${secure}`;
 }
 
 /**
- * True when the visitor is in a jurisdiction that requires prior opt-in
- * (EEA / UK / Switzerland). Resolved server-side via /api/geo (Vercel edge
- * geo). Fails safe to true so a network error never results in an EU visitor
- * being tracked before they consent.
+ * True when the browser sends Global Privacy Control, a legal opt-out in some
+ * US states. A visitor with no stored choice is then treated as declined and
+ * not asked; they can still accept through "Cookie settings" in the footer.
  */
-export async function requiresConsent(): Promise<boolean> {
+export function refusesBySignal(): boolean {
+  return (
+    typeof navigator !== "undefined" &&
+    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+  );
+}
+
+// PostHog, Google, Meta and Clarity. Apollo's cookie belongs to its own domain
+// and cannot be removed from here.
+const TRACKER_KEY = /^(ph_|__ph_|_ga|_gid|_gcl_|_fbp|_fbc|_clck|_clsk)/;
+
+/** Remove what the trackers stored on this site. */
+export function clearTrackingStorage(): void {
+  if (typeof document === "undefined") return;
+  for (const entry of document.cookie.split(";")) {
+    const name = entry.split("=")[0].trim();
+    if (!TRACKER_KEY.test(name)) continue;
+    document.cookie = `${name}=; path=/; max-age=0`;
+    const domain = cookieDomain();
+    if (domain) document.cookie = `${name}=; path=/${domain}; max-age=0`;
+  }
   try {
-    const res = await fetch("/api/geo", {
-      headers: { accept: "application/json" },
-    });
-    if (!res.ok) return true;
-    const data = (await res.json()) as { requiresConsent?: boolean };
-    return data.requiresConsent !== false;
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i));
+    for (const key of keys) if (key && TRACKER_KEY.test(key)) localStorage.removeItem(key);
   } catch {
-    return true;
+    // Storage can be blocked; then there is nothing to remove.
   }
 }
+
+/** Sent by the footer's "Cookie settings" button; ConsentBanner listens. */
+export const COOKIE_SETTINGS_EVENT = "zensus:cookie-settings";

@@ -9,7 +9,9 @@ export type ValidateResult =
   | { ok: true; data: AckInput }
   | { ok: false; error: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// One bare address only. Anything looser lets "x<victim@example.com>" through,
+// which the mail server delivers to the address inside the brackets.
+export const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/;
 const LIMITS = { name: 100, email: 254, subject: 150, message: 5000 } as const;
 
 export function validateInput(body: unknown): ValidateResult {
@@ -33,6 +35,8 @@ export function validateInput(body: unknown): ValidateResult {
     if (trimmed.length > LIMITS[f]) return { ok: false, error: `too_long_${f}` };
     out[f] = trimmed;
   }
+  // The same value is the rate-limit key and the recipient.
+  out.email = out.email.toLowerCase();
   if (!EMAIL_RE.test(out.email)) return { ok: false, error: "bad_email" };
   return { ok: true, data: out };
 }
